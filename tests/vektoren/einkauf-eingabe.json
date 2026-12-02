@@ -1,0 +1,1046 @@
+{
+  "zweck": "Einkauf, Protokoll Abschnitt 45, Eingabe. zerlegen: eine Zeile in name, amount, unit, note nach den Schritten in Abschnitt 45 „Eingabe“; ohne Inhalt erwartet null. anzeige: die Zeile eines Artikels. aufteilen: Text aus Teilen, Einfügen oder Diktat in Zeilen für zerlegen, nach Abschnitt 45 „Mehrere Artikel“. zusammenlegen: zwei offene Artikel, erwartet null, wenn sie nicht zusammengehen. einheiten: Schreibweise, Mehrzahl und Wörter beim Eintippen. ungefaehr: Wörter für ungefähre Mengen, längste zuerst. leerraum: die Zeichen, die als Leerraum gelten. Erzeugt von einkauf_orakel.py.",
+  "einheiten": [
+    {
+      "unit": "Stück",
+      "mehrzahl": "Stück",
+      "woerter": [
+        "stück",
+        "stueck",
+        "stk",
+        "st"
+      ]
+    },
+    {
+      "unit": "g",
+      "mehrzahl": "g",
+      "woerter": [
+        "g",
+        "gr",
+        "gramm"
+      ]
+    },
+    {
+      "unit": "kg",
+      "mehrzahl": "kg",
+      "woerter": [
+        "kg",
+        "kilo",
+        "kilogramm"
+      ]
+    },
+    {
+      "unit": "ml",
+      "mehrzahl": "ml",
+      "woerter": [
+        "ml",
+        "milliliter"
+      ]
+    },
+    {
+      "unit": "l",
+      "mehrzahl": "l",
+      "woerter": [
+        "l",
+        "liter",
+        "ltr"
+      ]
+    },
+    {
+      "unit": "Packung",
+      "mehrzahl": "Packungen",
+      "woerter": [
+        "packung",
+        "packungen",
+        "pck",
+        "pkg",
+        "pack"
+      ]
+    },
+    {
+      "unit": "Dose",
+      "mehrzahl": "Dosen",
+      "woerter": [
+        "dose",
+        "dosen"
+      ]
+    },
+    {
+      "unit": "Flasche",
+      "mehrzahl": "Flaschen",
+      "woerter": [
+        "flasche",
+        "flaschen",
+        "fl"
+      ]
+    },
+    {
+      "unit": "Glas",
+      "mehrzahl": "Gläser",
+      "woerter": [
+        "glas",
+        "gläser"
+      ]
+    },
+    {
+      "unit": "Becher",
+      "mehrzahl": "Becher",
+      "woerter": [
+        "becher"
+      ]
+    },
+    {
+      "unit": "Bund",
+      "mehrzahl": "Bund",
+      "woerter": [
+        "bund"
+      ]
+    },
+    {
+      "unit": "Beutel",
+      "mehrzahl": "Beutel",
+      "woerter": [
+        "beutel"
+      ]
+    },
+    {
+      "unit": "Kasten",
+      "mehrzahl": "Kästen",
+      "woerter": [
+        "kasten",
+        "kästen"
+      ]
+    },
+    {
+      "unit": "Rolle",
+      "mehrzahl": "Rollen",
+      "woerter": [
+        "rolle",
+        "rollen"
+      ]
+    },
+    {
+      "unit": "Netz",
+      "mehrzahl": "Netze",
+      "woerter": [
+        "netz",
+        "netze"
+      ]
+    }
+  ],
+  "ungefaehr": [
+    "ein bisschen",
+    "ein wenig",
+    "ein paar",
+    "etwas",
+    "einige",
+    "viele",
+    "viel"
+  ],
+  "leerraum": [
+    "U+0009",
+    "U+000A",
+    "U+000B",
+    "U+000C",
+    "U+000D",
+    "U+0020",
+    "U+0085",
+    "U+00A0",
+    "U+1680",
+    "U+2000",
+    "U+2001",
+    "U+2002",
+    "U+2003",
+    "U+2004",
+    "U+2005",
+    "U+2006",
+    "U+2007",
+    "U+2008",
+    "U+2009",
+    "U+200A",
+    "U+2028",
+    "U+2029",
+    "U+202F",
+    "U+205F",
+    "U+3000"
+  ],
+  "zerlegen": [
+    {
+      "name": "ohne Menge",
+      "eingabe": "Toastbrot",
+      "erwartet": {
+        "name": "Toastbrot",
+        "amount": null,
+        "unit": null,
+        "note": null
+      }
+    },
+    {
+      "name": "Menge und Einheit",
+      "eingabe": "2 kg Kartoffeln",
+      "erwartet": {
+        "name": "Kartoffeln",
+        "amount": 2,
+        "unit": "kg",
+        "note": null
+      }
+    },
+    {
+      "name": "Mal am Ende",
+      "eingabe": "Milch x3",
+      "erwartet": {
+        "name": "Milch",
+        "amount": 3,
+        "unit": null,
+        "note": null
+      }
+    },
+    {
+      "name": "Mal mit Zeichen",
+      "eingabe": "Milch ×3",
+      "erwartet": {
+        "name": "Milch",
+        "amount": 3,
+        "unit": null,
+        "note": null
+      }
+    },
+    {
+      "name": "Mal davor am Ende",
+      "eingabe": "Eier 10x",
+      "erwartet": {
+        "name": "Eier",
+        "amount": 10,
+        "unit": null,
+        "note": null
+      }
+    },
+    {
+      "name": "Mal am Anfang",
+      "eingabe": "3x Joghurt",
+      "erwartet": {
+        "name": "Joghurt",
+        "amount": 3,
+        "unit": null,
+        "note": null
+      }
+    },
+    {
+      "name": "Mal am Anfang mit Leerzeichen",
+      "eingabe": "3 x Joghurt",
+      "erwartet": {
+        "name": "Joghurt",
+        "amount": 3,
+        "unit": null,
+        "note": null
+      }
+    },
+    {
+      "name": "Mehrzahl der Einheit",
+      "eingabe": "3 Dosen Tomaten",
+      "erwartet": {
+        "name": "Tomaten",
+        "amount": 3,
+        "unit": "Dose",
+        "note": null
+      }
+    },
+    {
+      "name": "Einheit angehängt",
+      "eingabe": "500g Hack, gemischt",
+      "erwartet": {
+        "name": "Hack",
+        "amount": 500,
+        "unit": "g",
+        "note": "gemischt"
+      }
+    },
+    {
+      "name": "Notiz in Klammern",
+      "eingabe": "Eier (Bio)",
+      "erwartet": {
+        "name": "Eier",
+        "amount": null,
+        "unit": null,
+        "note": "Bio"
+      }
+    },
+    {
+      "name": "Komma als Dezimalzeichen",
+      "eingabe": "1,5 l Sprudel",
+      "erwartet": {
+        "name": "Sprudel",
+        "amount": 1.5,
+        "unit": "l",
+        "note": null
+      }
+    },
+    {
+      "name": "Punkt als Dezimalzeichen",
+      "eingabe": "1.5 l Sprudel",
+      "erwartet": {
+        "name": "Sprudel",
+        "amount": 1.5,
+        "unit": "l",
+        "note": null
+      }
+    },
+    {
+      "name": "ungefähre Menge",
+      "eingabe": "ein paar Zitronen",
+      "erwartet": {
+        "name": "Zitronen",
+        "amount": null,
+        "unit": null,
+        "note": "ein paar"
+      }
+    },
+    {
+      "name": "ungefähre Menge groß geschrieben",
+      "eingabe": "Etwas Petersilie",
+      "erwartet": {
+        "name": "Petersilie",
+        "amount": null,
+        "unit": null,
+        "note": "Etwas"
+      }
+    },
+    {
+      "name": "Zahl ohne Einheit",
+      "eingabe": "6 Eier",
+      "erwartet": {
+        "name": "Eier",
+        "amount": 6,
+        "unit": null,
+        "note": null
+      }
+    },
+    {
+      "name": "Einheit mit Punkt",
+      "eingabe": "2 Pck. Butter",
+      "erwartet": {
+        "name": "Butter",
+        "amount": 2,
+        "unit": "Packung",
+        "note": null
+      }
+    },
+    {
+      "name": "Einheit groß geschrieben",
+      "eingabe": "2 KG Mehl",
+      "erwartet": {
+        "name": "Mehl",
+        "amount": 2,
+        "unit": "kg",
+        "note": null
+      }
+    },
+    {
+      "name": "Einheit ausgeschrieben",
+      "eingabe": "1 Liter Milch",
+      "erwartet": {
+        "name": "Milch",
+        "amount": 1,
+        "unit": "l",
+        "note": null
+      }
+    },
+    {
+      "name": "unbekanntes Wort nach der Zahl",
+      "eingabe": "2 große Gurken",
+      "erwartet": {
+        "name": "große Gurken",
+        "amount": 2,
+        "unit": null,
+        "note": null
+      }
+    },
+    {
+      "name": "Name beginnt wie eine Einheit",
+      "eingabe": "2 Lauch",
+      "erwartet": {
+        "name": "Lauch",
+        "amount": 2,
+        "unit": null,
+        "note": null
+      }
+    },
+    {
+      "name": "Klammer und Komma",
+      "eingabe": "Brot, das dunkle (vom Bäcker)",
+      "erwartet": {
+        "name": "Brot",
+        "amount": null,
+        "unit": null,
+        "note": "das dunkle, vom Bäcker"
+      }
+    },
+    {
+      "name": "Notiz in leerer Klammer",
+      "eingabe": "Käse ()",
+      "erwartet": {
+        "name": "Käse",
+        "amount": null,
+        "unit": null,
+        "note": null
+      }
+    },
+    {
+      "name": "nur eine Zahl",
+      "eingabe": "3",
+      "erwartet": {
+        "name": "3",
+        "amount": null,
+        "unit": null,
+        "note": null
+      }
+    },
+    {
+      "name": "nur Zahl und Einheit",
+      "eingabe": "3 kg",
+      "erwartet": {
+        "name": "3 kg",
+        "amount": null,
+        "unit": null,
+        "note": null
+      }
+    },
+    {
+      "name": "null",
+      "eingabe": "0 Eier",
+      "erwartet": {
+        "name": "0 Eier",
+        "amount": null,
+        "unit": null,
+        "note": null
+      }
+    },
+    {
+      "name": "null am Ende",
+      "eingabe": "Milch x0",
+      "erwartet": {
+        "name": "Milch x0",
+        "amount": null,
+        "unit": null,
+        "note": null
+      }
+    },
+    {
+      "name": "zu große Menge",
+      "eingabe": "100000 Eier",
+      "erwartet": {
+        "name": "100000 Eier",
+        "amount": null,
+        "unit": null,
+        "note": null
+      }
+    },
+    {
+      "name": "zwei Kommas",
+      "eingabe": "1,5,5 l Sprudel",
+      "erwartet": {
+        "name": "1,5,5 l Sprudel",
+        "amount": null,
+        "unit": null,
+        "note": null
+      }
+    },
+    {
+      "name": "vier Nachkommastellen",
+      "eingabe": "1,2345 kg Mehl",
+      "erwartet": {
+        "name": "1,2345 kg Mehl",
+        "amount": null,
+        "unit": null,
+        "note": null
+      }
+    },
+    {
+      "name": "Zahl im Namen",
+      "eingabe": "Cola Zero 1,5",
+      "erwartet": {
+        "name": "Cola Zero 1,5",
+        "amount": null,
+        "unit": null,
+        "note": null
+      }
+    },
+    {
+      "name": "Komma am Anfang",
+      "eingabe": ", nur Notiz",
+      "erwartet": {
+        "name": ", nur Notiz",
+        "amount": null,
+        "unit": null,
+        "note": null
+      }
+    },
+    {
+      "name": "Leerraum ringsum",
+      "eingabe": "   Milch \t ",
+      "erwartet": {
+        "name": "Milch",
+        "amount": null,
+        "unit": null,
+        "note": null
+      }
+    },
+    {
+      "name": "Zeilentrenner",
+      "eingabe": "2 kg Mehl",
+      "erwartet": {
+        "name": "Mehl",
+        "amount": 2,
+        "unit": "kg",
+        "note": null
+      }
+    },
+    {
+      "name": "leer",
+      "eingabe": "",
+      "erwartet": null
+    },
+    {
+      "name": "nur Leerraum",
+      "eingabe": " 　 ",
+      "erwartet": null
+    },
+    {
+      "name": "Umlaut zerlegt (NFD)",
+      "eingabe": "2 Käse",
+      "erwartet": {
+        "name": "Käse",
+        "amount": 2,
+        "unit": null,
+        "note": null
+      }
+    },
+    {
+      "name": "andere Ziffern",
+      "eingabe": "٣ Eier",
+      "erwartet": {
+        "name": "٣ Eier",
+        "amount": null,
+        "unit": null,
+        "note": null
+      }
+    },
+    {
+      "name": "zu langer Name",
+      "eingabe": "BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB",
+      "erwartet": {
+        "name": "BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB",
+        "amount": null,
+        "unit": null,
+        "note": null
+      }
+    },
+    {
+      "name": "Prozent",
+      "eingabe": "3,5% Milch",
+      "erwartet": {
+        "name": "3,5% Milch",
+        "amount": null,
+        "unit": null,
+        "note": null
+      }
+    },
+    {
+      "name": "Spanne",
+      "eingabe": "2-3 Zucchini",
+      "erwartet": {
+        "name": "2-3 Zucchini",
+        "amount": null,
+        "unit": null,
+        "note": null
+      }
+    },
+    {
+      "name": "Bruch",
+      "eingabe": "1/2 Gurke",
+      "erwartet": {
+        "name": "1/2 Gurke",
+        "amount": null,
+        "unit": null,
+        "note": null
+      }
+    },
+    {
+      "name": "Emoji an der Grenze",
+      "eingabe": "BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB😀C",
+      "erwartet": {
+        "name": "BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB😀",
+        "amount": null,
+        "unit": null,
+        "note": null
+      }
+    },
+    {
+      "name": "Akzent an der Grenze",
+      "eingabe": "BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBq́C",
+      "erwartet": {
+        "name": "BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBq",
+        "amount": null,
+        "unit": null,
+        "note": null
+      }
+    }
+  ],
+  "anzeige": [
+    {
+      "name": "ohne Menge",
+      "amount": null,
+      "unit": null,
+      "artikel": "Toastbrot",
+      "erwartet": "Toastbrot"
+    },
+    {
+      "name": "ohne Einheit",
+      "amount": 3,
+      "unit": null,
+      "artikel": "Milch",
+      "erwartet": "3 × Milch"
+    },
+    {
+      "name": "eins ohne Einheit",
+      "amount": 1,
+      "unit": null,
+      "artikel": "Toastbrot",
+      "erwartet": "1 × Toastbrot"
+    },
+    {
+      "name": "Kürzel",
+      "amount": 2,
+      "unit": "kg",
+      "artikel": "Kartoffeln",
+      "erwartet": "2 kg Kartoffeln"
+    },
+    {
+      "name": "Mehrzahl",
+      "amount": 3,
+      "unit": "Dose",
+      "artikel": "Tomaten",
+      "erwartet": "3 Dosen Tomaten"
+    },
+    {
+      "name": "Einzahl",
+      "amount": 1,
+      "unit": "Dose",
+      "artikel": "Tomaten",
+      "erwartet": "1 Dose Tomaten"
+    },
+    {
+      "name": "Komma",
+      "amount": 1.5,
+      "unit": "l",
+      "artikel": "Sprudel",
+      "erwartet": "1,5 l Sprudel"
+    },
+    {
+      "name": "Mehrzahl mit Umlaut",
+      "amount": 2,
+      "unit": "Glas",
+      "artikel": "Gurken",
+      "erwartet": "2 Gläser Gurken"
+    },
+    {
+      "name": "freie Einheit",
+      "amount": 2,
+      "unit": "Schale",
+      "artikel": "Erdbeeren",
+      "erwartet": "2 Schale Erdbeeren"
+    },
+    {
+      "name": "Einheit ohne Menge",
+      "amount": null,
+      "unit": "kg",
+      "artikel": "Mehl",
+      "erwartet": "Mehl"
+    },
+    {
+      "name": "drei Stellen",
+      "amount": 0.125,
+      "unit": "kg",
+      "artikel": "Butter",
+      "erwartet": "0,125 kg Butter"
+    }
+  ],
+  "zusammenlegen": [
+    {
+      "name": "gleiche Einheit",
+      "a": {
+        "name": "Milch",
+        "amount": 1,
+        "unit": "l"
+      },
+      "b": {
+        "name": "milch",
+        "amount": 2,
+        "unit": "l"
+      },
+      "erwartet": {
+        "amount": 3,
+        "unit": "l",
+        "note": null
+      }
+    },
+    {
+      "name": "ohne Menge beide",
+      "a": {
+        "name": "Toastbrot",
+        "amount": null,
+        "unit": null
+      },
+      "b": {
+        "name": "Toastbrot",
+        "amount": null,
+        "unit": null
+      },
+      "erwartet": {
+        "amount": 2,
+        "unit": null,
+        "note": null
+      }
+    },
+    {
+      "name": "eine Menge fehlt",
+      "a": {
+        "name": "Eier",
+        "amount": 6,
+        "unit": null
+      },
+      "b": {
+        "name": "Eier",
+        "amount": null,
+        "unit": null
+      },
+      "erwartet": {
+        "amount": 7,
+        "unit": null,
+        "note": null
+      }
+    },
+    {
+      "name": "Einheit verschieden",
+      "a": {
+        "name": "Mehl",
+        "amount": 1,
+        "unit": "kg"
+      },
+      "b": {
+        "name": "Mehl",
+        "amount": 500,
+        "unit": "g"
+      },
+      "erwartet": null
+    },
+    {
+      "name": "Einheit und fehlende Menge",
+      "a": {
+        "name": "Mehl",
+        "amount": 1,
+        "unit": "kg"
+      },
+      "b": {
+        "name": "Mehl",
+        "amount": null,
+        "unit": "kg"
+      },
+      "erwartet": null
+    },
+    {
+      "name": "Name verschieden",
+      "a": {
+        "name": "Milch",
+        "amount": 1,
+        "unit": null
+      },
+      "b": {
+        "name": "Hafermilch",
+        "amount": 1,
+        "unit": null
+      },
+      "erwartet": null
+    },
+    {
+      "name": "Kommazahlen",
+      "a": {
+        "name": "Sprudel",
+        "amount": 0.1,
+        "unit": "l"
+      },
+      "b": {
+        "name": "Sprudel",
+        "amount": 0.2,
+        "unit": "l"
+      },
+      "erwartet": {
+        "amount": 0.3,
+        "unit": "l",
+        "note": null
+      }
+    },
+    {
+      "name": "Notizen",
+      "a": {
+        "name": "Brot",
+        "amount": 1,
+        "unit": null,
+        "note": "dunkel"
+      },
+      "b": {
+        "name": "Brot",
+        "amount": 1,
+        "unit": null,
+        "note": "geschnitten"
+      },
+      "erwartet": {
+        "amount": 2,
+        "unit": null,
+        "note": "dunkel, geschnitten"
+      }
+    },
+    {
+      "name": "gleiche Notiz",
+      "a": {
+        "name": "Brot",
+        "amount": 1,
+        "unit": null,
+        "note": "dunkel"
+      },
+      "b": {
+        "name": "Brot",
+        "amount": 2,
+        "unit": null,
+        "note": "dunkel"
+      },
+      "erwartet": {
+        "amount": 3,
+        "unit": null,
+        "note": "dunkel"
+      }
+    },
+    {
+      "name": "über der Grenze",
+      "a": {
+        "name": "Reis",
+        "amount": 99999,
+        "unit": "g"
+      },
+      "b": {
+        "name": "Reis",
+        "amount": 1,
+        "unit": "g"
+      },
+      "erwartet": null
+    }
+  ],
+  "aufteilen": [
+    {
+      "name": "eine Zeile",
+      "eingabe": "Milch",
+      "diktat": false,
+      "erwartet": [
+        "Milch"
+      ]
+    },
+    {
+      "name": "Zeilen",
+      "eingabe": "Milch\n2 kg Mehl\r\nToastbrot",
+      "diktat": false,
+      "erwartet": [
+        "Milch",
+        "2 kg Mehl",
+        "Toastbrot"
+      ]
+    },
+    {
+      "name": "leere Zeilen fallen weg",
+      "eingabe": "Milch\n\n  \nButter\n",
+      "diktat": false,
+      "erwartet": [
+        "Milch",
+        "Butter"
+      ]
+    },
+    {
+      "name": "Aufzählung",
+      "eingabe": "- Milch\n• Butter\n* Eier\n[ ] Brot\n[x] Käse",
+      "diktat": false,
+      "erwartet": [
+        "Milch",
+        "Butter",
+        "Eier",
+        "Brot",
+        "Käse"
+      ]
+    },
+    {
+      "name": "Komma ohne Diktat bleibt",
+      "eingabe": "500g Hack, gemischt",
+      "diktat": false,
+      "erwartet": [
+        "500g Hack, gemischt"
+      ]
+    },
+    {
+      "name": "Diktat mit Komma und und",
+      "eingabe": "Milch, 2 Packungen Butter und Toastbrot",
+      "diktat": true,
+      "erwartet": [
+        "Milch",
+        "2 Packungen Butter",
+        "Toastbrot"
+      ]
+    },
+    {
+      "name": "Diktat Und groß",
+      "eingabe": "Milch Und Brot",
+      "diktat": true,
+      "erwartet": [
+        "Milch",
+        "Brot"
+      ]
+    },
+    {
+      "name": "Diktat Komma zwischen Ziffern",
+      "eingabe": "1,5 l Sprudel, Eier",
+      "diktat": true,
+      "erwartet": [
+        "1,5 l Sprudel",
+        "Eier"
+      ]
+    },
+    {
+      "name": "Diktat und im Wort",
+      "eingabe": "Hundefutter und Kunde",
+      "diktat": true,
+      "erwartet": [
+        "Hundefutter",
+        "Kunde"
+      ]
+    },
+    {
+      "name": "Diktat nur Trenner",
+      "eingabe": " , und , ",
+      "diktat": true,
+      "erwartet": []
+    },
+    {
+      "name": "Zeilentrenner U+2028",
+      "eingabe": "Milch Brot",
+      "diktat": false,
+      "erwartet": [
+        "Milch",
+        "Brot"
+      ]
+    },
+    {
+      "name": "höchstens hundert",
+      "eingabe": "A0\nA1\nA2\nA3\nA4\nA5\nA6\nA7\nA8\nA9\nA10\nA11\nA12\nA13\nA14\nA15\nA16\nA17\nA18\nA19\nA20\nA21\nA22\nA23\nA24\nA25\nA26\nA27\nA28\nA29\nA30\nA31\nA32\nA33\nA34\nA35\nA36\nA37\nA38\nA39\nA40\nA41\nA42\nA43\nA44\nA45\nA46\nA47\nA48\nA49\nA50\nA51\nA52\nA53\nA54\nA55\nA56\nA57\nA58\nA59\nA60\nA61\nA62\nA63\nA64\nA65\nA66\nA67\nA68\nA69\nA70\nA71\nA72\nA73\nA74\nA75\nA76\nA77\nA78\nA79\nA80\nA81\nA82\nA83\nA84\nA85\nA86\nA87\nA88\nA89\nA90\nA91\nA92\nA93\nA94\nA95\nA96\nA97\nA98\nA99\nA100\nA101\nA102\nA103\nA104",
+      "diktat": false,
+      "erwartet": [
+        "A0",
+        "A1",
+        "A2",
+        "A3",
+        "A4",
+        "A5",
+        "A6",
+        "A7",
+        "A8",
+        "A9",
+        "A10",
+        "A11",
+        "A12",
+        "A13",
+        "A14",
+        "A15",
+        "A16",
+        "A17",
+        "A18",
+        "A19",
+        "A20",
+        "A21",
+        "A22",
+        "A23",
+        "A24",
+        "A25",
+        "A26",
+        "A27",
+        "A28",
+        "A29",
+        "A30",
+        "A31",
+        "A32",
+        "A33",
+        "A34",
+        "A35",
+        "A36",
+        "A37",
+        "A38",
+        "A39",
+        "A40",
+        "A41",
+        "A42",
+        "A43",
+        "A44",
+        "A45",
+        "A46",
+        "A47",
+        "A48",
+        "A49",
+        "A50",
+        "A51",
+        "A52",
+        "A53",
+        "A54",
+        "A55",
+        "A56",
+        "A57",
+        "A58",
+        "A59",
+        "A60",
+        "A61",
+        "A62",
+        "A63",
+        "A64",
+        "A65",
+        "A66",
+        "A67",
+        "A68",
+        "A69",
+        "A70",
+        "A71",
+        "A72",
+        "A73",
+        "A74",
+        "A75",
+        "A76",
+        "A77",
+        "A78",
+        "A79",
+        "A80",
+        "A81",
+        "A82",
+        "A83",
+        "A84",
+        "A85",
+        "A86",
+        "A87",
+        "A88",
+        "A89",
+        "A90",
+        "A91",
+        "A92",
+        "A93",
+        "A94",
+        "A95",
+        "A96",
+        "A97",
+        "A98",
+        "A99"
+      ]
+    }
+  ]
+}

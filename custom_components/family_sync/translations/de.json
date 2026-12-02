@@ -1,0 +1,33 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Family Sync verbinden",
+        "description": "Adresse deines Family-Sync-Servers. Für Family Sync Online bleibt die Vorgabe.",
+        "data": {
+          "server": "Adresse des Servers"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Family Sync neu anmelden",
+        "description": "Home Assistant ist bei {server} abgemeldet. Mit einem neuen Code meldet der Admin der Familie es wieder an."
+      }
+    },
+    "progress": {
+      "bestaetigen": "Öffne [Family Sync]({link}) als Admin der Familie und bestätige dort auf der Seite Familie unter „Home Assistant“ den Code **{code}**. Prüfe, dass dort derselbe Code steht. Der Code gilt zehn Minuten."
+    },
+    "error": {
+      "adresse": "Die Adresse braucht https, ohne https geht nur localhost."
+    },
+    "abort": {
+      "already_configured": "Diese Familie ist schon verbunden.",
+      "reauth_successful": "Home Assistant ist wieder angemeldet.",
+      "andere_familie": "Der Code wurde für eine andere Familie bestätigt.",
+      "nicht_erreichbar": "Der Server ist nicht erreichbar.",
+      "code_abgelehnt": "Der Server gibt keinen Code aus.",
+      "abgelaufen": "Der Code ist abgelaufen. Starte die Einrichtung neu, dann gibt es einen neuen.",
+      "zu_alt": "Dieser Server kennt Home Assistant noch nicht. Er braucht einen neueren Stand.",
+      "unbekannt": "Die Anmeldung ist gescheitert."
+    }
+  }
+}

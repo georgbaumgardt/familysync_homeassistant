@@ -1,0 +1,12 @@
+{
+  "domain": "family_sync",
+  "name": "Family Sync",
+  "codeowners": ["@georgbaumgardt"],
+  "config_flow": true,
+  "documentation": "https://github.com/georgbaumgardt/familysync_homeassistant",
+  "integration_type": "service",
+  "iot_class": "cloud_push",
+  "issue_tracker": "https://github.com/georgbaumgardt/familysync_homeassistant/issues",
+  "requirements": [],
+  "version": "1.0.1"
+}

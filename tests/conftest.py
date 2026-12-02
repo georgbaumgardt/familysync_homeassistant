@@ -1,0 +1,136 @@
+"""Ein kleiner Server im Speicher, der die Pfade aus Abschnitt 49 nachbildet, so weit die Tests
+sie brauchen. Das Warten ist in den Tests aus, sie lesen mit async_refresh nach."""
+
+from __future__ import annotations
+
+import json
+from collections.abc import Generator
+from typing import Any
+from unittest.mock import AsyncMock, patch
+
+import pytest
+from pytest_homeassistant_custom_component.common import MockConfigEntry
+from pytest_homeassistant_custom_component.test_util.aiohttp import (
+    AiohttpClientMocker,
+    AiohttpClientMockResponse,
+)
+
+from custom_components.family_sync.const import CONF_KNOTEN, CONF_SERVER, CONF_TOKEN, DOMAIN
+
+SERVER = "https://fs.example"
+FAMILIE = "fam1"
+SPACE = "sp1"
+
+
+@pytest.fixture(autouse=True)
+def auto_enable_custom_integrations(enable_custom_integrations):
+    yield
+
+
+class FakeServer:
+    def __init__(self) -> None:
+        self.me: dict[str, Any] = {
+            "user": "haus1",
+            "display": "Zuhause",
+            "art": "haus",
+            "family": FAMILIE,
+            "familyName": "Musterfamilie",
+            "access": [
+                {"id": SPACE, "name": "Familie", "kind": "family", "family": FAMILIE, "mode": "write", "write": True}
+            ],
+            "einkauf": True,
+            "einkaufStand": "frei",
+            "device": 7,
+            "now": 1_800_000_000_000,
+        }
+        self.kalender: list[dict[str, Any]] = [
+            {"space": SPACE, "spaceName": "Familie", "id": "k1", "name": "Familie", "color": "blau"}
+        ]
+        self.termine: list[dict[str, Any]] = []
+        self.changes: list[dict[str, Any]] = []
+        self.pushes: list[list[dict[str, Any]]] = []
+        self.push_fehler: list[tuple[int, dict[str, Any]]] = []
+        self.status_me = 200
+        self.token_antworten: list[tuple[int, dict[str, Any]]] = []
+        self.abgemeldet = 0
+        self.uhr_abgelehnt = 0
+
+    def change(self, table: str, ident: str, feld: str, wert: Any) -> None:
+        ts = f"{1_700_000_000_000 + len(self.changes):015d}-00000-aaaaaaaa"
+        self.changes.append({"table": table, "id": ident, "field": feld, "value": wert, "ts": ts})
+
+    def antwort(self, method, url, status, daten):
+        return AiohttpClientMockResponse(method, url, status=status, json=daten)
+
+    async def __call__(self, method, url, data):
+        pfad = url.path
+        q = url.query
+        if pfad == "/v0/devicecode":
+            return self.antwort(method, url, 200, {"user_code": "K7Q4MX", "poll": "p" * 30, "expires": 9_999_999_999_999, "interval": 5})
+        if pfad == "/v0/devicecode/token":
+            status, daten = self.token_antworten.pop(0) if self.token_antworten else (428, {"error": "pending"})
+            return self.antwort(method, url, status, daten)
+        if pfad == "/v0/me":
+            return self.antwort(method, url, self.status_me, self.me if self.status_me == 200 else {"error": "unauthorized"})
+        if pfad == "/v0/logout":
+            self.abgemeldet += 1
+            return self.antwort(method, url, 204, None)
+        if pfad == "/v0/people":
+            return self.antwort(method, url, 200, {"people": [{"user": "haus1", "display": "Zuhause"}, {"user": "anna", "display": "Anna"}]})
+        if pfad == "/v0/haus/kalender":
+            return self.antwort(method, url, 200, {"kalender": self.kalender, "stand": json.dumps([self.kalender, self.termine])})
+        if pfad == "/v0/haus/termine":
+            k = q.get("kalender")
+            return self.antwort(method, url, 200, {"termine": [t for t in self.termine if not k or t["kalender"] == k], "stand": "s"})
+        if pfad == f"/v0/einkauf/{SPACE}/pull":
+            after = int(q.get("after", "0"))
+            neu = self.changes[after:]
+            return self.antwort(method, url, 200, {"changes": neu, "seq": len(self.changes), "more": False, "now": self.me["now"], "epoch": "e1"})
+        if pfad == f"/v0/einkauf/{SPACE}/push":
+            if self.push_fehler:
+                status, daten = self.push_fehler.pop(0)
+                return self.antwort(method, url, status, daten)
+            # Uhr wie Abschnitt 4: mehr als 60 Sekunden voraus heißt 409, nichts gespeichert.
+            if any(int(c["ts"].split("-")[0]) > self.me["now"] + 60_000 for c in data["changes"]):
+                self.uhr_abgelehnt += 1
+                return self.antwort(method, url, 409, {"error": "clock", "now": self.me["now"]})
+            self.pushes.append(data["changes"])
+            self.changes += data["changes"]
+            return self.antwort(method, url, 200, {"seq": len(self.changes), "now": self.me["now"], "epoch": "e1"})
+        raise AssertionError(f"unerwartet: {method} {url}")
+
+
+@pytest.fixture
+def server(aioclient_mock: AiohttpClientMocker) -> FakeServer:
+    s = FakeServer()
+    import re
+
+    for methode in ("get", "post"):
+        aioclient_mock.request(methode, re.compile(re.escape(SERVER) + r"/.*"), side_effect=s)
+    return s
+
+
+@pytest.fixture
+def entry() -> MockConfigEntry:
+    return MockConfigEntry(
+        domain=DOMAIN,
+        title="Musterfamilie",
+        unique_id=f"{SERVER}|{FAMILIE}",
+        data={CONF_SERVER: SERVER, CONF_TOKEN: "t" * 40, CONF_KNOTEN: "testknoten123456"},
+    )
+
+
+@pytest.fixture(autouse=True)
+def kein_warten() -> Generator[None]:
+    with patch(
+        "custom_components.family_sync.coordinator.FamilySyncKoordinator.warten",
+        new=AsyncMock(return_value=None),
+    ):
+        yield
+
+
+@pytest.fixture
+def schnell() -> Generator[None]:
+    """Der Takt beim Abholen des Tokens ohne Wartezeit."""
+    with patch("custom_components.family_sync.config_flow.asyncio.sleep", new=AsyncMock()):
+        yield

@@ -1,0 +1,125 @@
+{
+  "zweck": "Einkauf, Protokoll Abschnitt 45, shopproduct. normalisiert: NFC, Kleinbuchstaben nach Unicode ohne Sprache, danach jedes ς (U+03C2) zu σ (U+03C3), NFC, Leerraum aus einkauf-eingabe.json leerraum am Rand weg und innen zu einem Leerzeichen. kennung: produkt- und die ersten 24 Zeichen von SHA-256 in Hex über die UTF-8-Bytes des normalisierten Namens, null bei leerem. Erzeugt von einkauf_orakel.py.",
+  "faelle": [
+    {
+      "name": "einfach",
+      "eingabe": "Milch",
+      "erwartet": {
+        "normalisiert": "milch",
+        "kennung": "produkt-5490a3321503a84658b4737a"
+      }
+    },
+    {
+      "name": "groß und klein gleich",
+      "eingabe": "MILCH",
+      "erwartet": {
+        "normalisiert": "milch",
+        "kennung": "produkt-5490a3321503a84658b4737a"
+      }
+    },
+    {
+      "name": "Leerraum",
+      "eingabe": "  Milch  ",
+      "erwartet": {
+        "normalisiert": "milch",
+        "kennung": "produkt-5490a3321503a84658b4737a"
+      }
+    },
+    {
+      "name": "innerer Leerraum",
+      "eingabe": "Rote   Bete",
+      "erwartet": {
+        "normalisiert": "rote bete",
+        "kennung": "produkt-e65448b552926092b8e50dbf"
+      }
+    },
+    {
+      "name": "Umlaut",
+      "eingabe": "Käse",
+      "erwartet": {
+        "normalisiert": "käse",
+        "kennung": "produkt-28f37578d68271283cefa0f1"
+      }
+    },
+    {
+      "name": "Umlaut zerlegt (NFD)",
+      "eingabe": "Käse",
+      "erwartet": {
+        "normalisiert": "käse",
+        "kennung": "produkt-28f37578d68271283cefa0f1"
+      }
+    },
+    {
+      "name": "Eszett",
+      "eingabe": "Grieß",
+      "erwartet": {
+        "normalisiert": "grieß",
+        "kennung": "produkt-843c854248be0ecfae5dd763"
+      }
+    },
+    {
+      "name": "großes Eszett",
+      "eingabe": "GRIEẞ",
+      "erwartet": {
+        "normalisiert": "grieß",
+        "kennung": "produkt-843c854248be0ecfae5dd763"
+      }
+    },
+    {
+      "name": "türkisches großes I",
+      "eingabe": "İnci",
+      "erwartet": {
+        "normalisiert": "i̇nci",
+        "kennung": "produkt-0d26c078cc0b5c6070417ab7"
+      }
+    },
+    {
+      "name": "Ziffern",
+      "eingabe": "Cola Zero 1,5",
+      "erwartet": {
+        "normalisiert": "cola zero 1,5",
+        "kennung": "produkt-6f718cd4bf6fe28cded2473c"
+      }
+    },
+    {
+      "name": "Bindestrich",
+      "eingabe": "Pre-Milch",
+      "erwartet": {
+        "normalisiert": "pre-milch",
+        "kennung": "produkt-eb512053fd2bd4b3c9e1e464"
+      }
+    },
+    {
+      "name": "leer",
+      "eingabe": "",
+      "erwartet": {
+        "normalisiert": null,
+        "kennung": null
+      }
+    },
+    {
+      "name": "nur Leerraum",
+      "eingabe": " \t ",
+      "erwartet": {
+        "normalisiert": null,
+        "kennung": null
+      }
+    },
+    {
+      "name": "großes Sigma am Wortende",
+      "eingabe": "ΟΔΟΣ",
+      "erwartet": {
+        "normalisiert": "οδοσ",
+        "kennung": "produkt-15846f275ca06b00e00de9cf"
+      }
+    },
+    {
+      "name": "kleines Schluss-Sigma",
+      "eingabe": "οδος",
+      "erwartet": {
+        "normalisiert": "οδοσ",
+        "kennung": "produkt-15846f275ca06b00e00de9cf"
+      }
+    }
+  ]
+}

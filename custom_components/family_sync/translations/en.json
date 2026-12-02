@@ -1,0 +1,33 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Connect Family Sync",
+        "description": "Address of your Family Sync server. Keep the default for Family Sync Online.",
+        "data": {
+          "server": "Server address"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Sign in to Family Sync again",
+        "description": "Home Assistant was signed out of {server}. The family admin signs it in again with a new code."
+      }
+    },
+    "progress": {
+      "bestaetigen": "Open [Family Sync]({link}) as the family admin and confirm the code **{code}** on the Family page under “Home Assistant”. Check that the same code is shown there. The code is valid for ten minutes."
+    },
+    "error": {
+      "adresse": "The address needs https; without https only localhost works."
+    },
+    "abort": {
+      "already_configured": "This family is already connected.",
+      "reauth_successful": "Home Assistant is signed in again.",
+      "andere_familie": "The code was confirmed for a different family.",
+      "nicht_erreichbar": "The server cannot be reached.",
+      "code_abgelehnt": "The server did not issue a code.",
+      "abgelaufen": "The code has expired. Start the setup again to get a new one.",
+      "zu_alt": "This server does not support Home Assistant yet. It needs a newer version.",
+      "unbekannt": "Signing in failed."
+    }
+  }
+}
