@@ -1,6 +1,10 @@
 {
   "domain": "family_sync",
   "name": "Family Sync",
+  "categories": [
+    "productivity_information.calendars_todos",
+    "productivity_information.shopping_groceries"
+  ],
   "codeowners": ["@georgbaumgardt"],
   "config_flow": true,
   "documentation": "https://github.com/georgbaumgardt/familysync_homeassistant",
