@@ -28,3 +28,6 @@ FARBEN = {
 
 # Fenster für den laufenden oder nächsten Termin (docs/HOME-ASSISTANT.md 6.2).
 NAECHSTE_TAGE = 14
+
+# Optionen: Gruppen von Zuhause, Schlüssel -> Name (docs/HOME-ASSISTANT.md 8.3).
+CONF_GRUPPEN = "gruppen"

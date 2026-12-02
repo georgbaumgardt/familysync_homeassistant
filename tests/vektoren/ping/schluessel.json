@@ -1,0 +1,151 @@
+{
+  "konten": [
+    {
+      "A": "R3ABItzrj/oZUAM2gPISLvJb/FQ0goAm4B8JuNK/xsY=",
+      "konto": "7",
+      "sigSeed": "3jqiYfPPH/Rfbh5L3dOsBLzeFJQ9y0BFXJPwBudPGqw=",
+      "sigPub": "jt4cnXq2FT7Cd8AOcjMuL7XE154R9Yf/KH1pScv8W/o=",
+      "dhSecret": "2iywcpmm8pjC7stUsBmi+9LBdef8Sk4UOQAMGHHkZfo=",
+      "dhPub": "yXNwTiphVa/01AJ33uEEAgzMe/8V6nIqAm/mXefxXlY=",
+      "tresor": "9MX6dYxsG+nGu+T8rG/T1iodpbfHDRQcIQxcz0co49k=",
+      "karte": "AAxQSU5HLUtBUlRFLTEAATcAAAAAjt4cnXq2FT7Cd8AOcjMuL7XE154R9Yf/KH1pScv8W/rJc3BOKmFVr/TUAnfe4QQCDMx7/xXqcioCb+Zd5/FeVgAAAZq8jckAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+      "sig": "9VPzeqB8KA5Ip/EGwe09VrAxUUtdMQwtr1l0s8iGnaCdsGuYEe8m6WEQUKEbxTLBKWKRe3eRnCDkSmNa7VhSCA==",
+      "vorSig": null,
+      "fingerabdruck": "qyXa0XLIlO42K0bkxxatWgWnI+lp8aLGXCZvk5YwSaU="
+    },
+    {
+      "A": "E32sVtfdYpQolHZycbu347Nktty2iMC4/MpY7whBlew=",
+      "konto": "12",
+      "sigSeed": "dQzPjDCYZAMGZfxG1OmzfIUMlVyHBCpRr+OZdOvW8lc=",
+      "sigPub": "0tr/bXDDsyPKoZ6opbCaexDLkUhUDmbegjdCohFk5kU=",
+      "dhSecret": "n1mlqvYKKKZkhkBoYrK3TxePnNoQrXhLJQdSigV40+o=",
+      "dhPub": "MbjEdTUWywyLkjw9M4oSCUnbLdKhFJOCTeEmFSbvVXE=",
+      "tresor": "FYxmp3elTvqQCo4mCzsf1BQnSsyR5LMHH6ZYU/arVsQ=",
+      "karte": "AAxQSU5HLUtBUlRFLTEAAjEyAAAAANLa/21ww7MjyqGeqKWwmnsQy5FIVA5m3oI3QqIRZOZFMbjEdTUWywyLkjw9M4oSCUnbLdKhFJOCTeEmFSbvVXEAAAGavI3JAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "sig": "TJaboDikR+xupj3fjvp0al7J1mHuAb3OyPCQ0NgFBEzA54xzf74FVahdZP5vPMFK0ELu+MSZ+NQASdEgh3OHBA==",
+      "vorSig": null,
+      "fingerabdruck": "CvJdbTIj1HPQ2HnVY3SbDH2+FyGtfOXJLt6X+/WuREo="
+    },
+    {
+      "A": "F+kDxoNg9o7mnGePEI+uqmxkwST9trVYud3OUkuZefg=",
+      "konto": "30",
+      "sigSeed": "6WmyjUQfUnxSEABNlNYr99GRQhQZ2HFa5pQT63sAXhk=",
+      "sigPub": "HAEIlRVFsTrzEJEZ4HKT/tVcT0kJwABefWKSh3DMPac=",
+      "dhSecret": "jQRLfbzjrEeNlva8udGbhCMoZ6Rggso/xVGqrO0BmTU=",
+      "dhPub": "w1T16Ni/ThrbTCFA1ueECLUzdtEQXvpjgFino8rF62c=",
+      "tresor": "fFIyJhcDSfZHShgVJY+np0FS+eIRdcDmnPUsEwKgDxk=",
+      "karte": "AAxQSU5HLUtBUlRFLTEAAjMwAAAAABwBCJUVRbE68xCRGeByk/7VXE9JCcAAXn1ikodwzD2nw1T16Ni/ThrbTCFA1ueECLUzdtEQXvpjgFino8rF62cAAAGavI3JAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "sig": "VDK9lvrvP/jjJepAlPq0uIAaqwRH5eBn2ixXg4eN0J8wwO22RviquKfDmEE53Y7I2SA+RBXGLhZRjYkHNRzBBw==",
+      "vorSig": null,
+      "fingerabdruck": "ydxUUmfiqRFSAynAQX/8HVj+7z1Y6BA4oPjB/FRT7Vs="
+    }
+  ],
+  "nachfolger": {
+    "bekannt": "AAxQSU5HLUtBUlRFLTEAATcAAAAAjt4cnXq2FT7Cd8AOcjMuL7XE154R9Yf/KH1pScv8W/rJc3BOKmFVr/TUAnfe4QQCDMx7/xXqcioCb+Zd5/FeVgAAAZq8jckAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+    "A": "UglpzaenWxvI4iJX7OwTeCt2myZxr3+mF7CPoaZH+gY=",
+    "konto": "7",
+    "sigSeed": "Hx/j+PfsO/6Q4Z5Y0B768Q3esXdZBcxgtGzEMzTS4AM=",
+    "sigPub": "qBWWUcp40bzJGF8e3jWHTNYAFP++Skkv+lKek+Gw28M=",
+    "dhSecret": "fo1q5VBrsCE3lIjVrZunAIlldykOT/hJ/g1g05U8+Do=",
+    "dhPub": "hhbQW9zU1Cdr4RcxNXjNIUpS4KZg1SOT15qQVsGtkRw=",
+    "tresor": "GSnzJ2TvWSwVUizI2SOhYNqt70ojCov+RyZCaXeDj40=",
+    "karte": "AAxQSU5HLUtBUlRFLTEAATcAAAABqBWWUcp40bzJGF8e3jWHTNYAFP++Skkv+lKek+Gw28OGFtBb3NTUJ2vhFzE1eM0hSlLgpmDVI5PXmpBWwa2RHAAAAZq8jckDqyXa0XLIlO42K0bkxxatWgWnI+lp8aLGXCZvk5YwSaU=",
+    "sig": "7TnoBP1vkkF0p1r3OTrAAQ6cIx30NOr7tgGIDNyLPQQzxSMNZo3gjmCAXPsgyQlRCWNLctoSKAfeQMcP37xdBg==",
+    "vorSig": "3XqwFUCgeshWeN9qdb6wNgtZoYcEoTfYs1+WZZgoWrs57wsgH9ok9cZZInjwKGNT0RtUKaFKscvGiNwogImJAA==",
+    "fingerabdruck": "6EjsE6Xgp2K/z7Ap7ncu/GuHeUArr/xYoGW0FaFBxl0="
+  },
+  "neuanfang": {
+    "bekannt": "AAxQSU5HLUtBUlRFLTEAATcAAAABqBWWUcp40bzJGF8e3jWHTNYAFP++Skkv+lKek+Gw28OGFtBb3NTUJ2vhFzE1eM0hSlLgpmDVI5PXmpBWwa2RHAAAAZq8jckDqyXa0XLIlO42K0bkxxatWgWnI+lp8aLGXCZvk5YwSaU=",
+    "generation": 2,
+    "erstellt": 1764100000005,
+    "A": "NdGNw+Xru3H+z4ktCus569UbWecpCXmsdyE2EiKdFos=",
+    "konto": "7",
+    "sigSeed": "JkfK2aWBNxLKGpeENCb0QXf08iRokG9rXskrip/ZdIM=",
+    "sigPub": "jbLJMe21WFTQAwGaM+Q31LQ22CjcKGmFQ6A4G+k5oPA=",
+    "dhSecret": "NhTFY6cu6gYYeOyaToQ4a9QAb3yQIwXAEw7XgQ/ODqI=",
+    "dhPub": "UyQ9r7/D+jmhYXrPSsPwAPT9Y8eGXWLcWx70TfdW5nI=",
+    "tresor": "iiCFfoD3jnHFfVY1Tc/nzuHjVmP8vsYSB87SuZHBwvs=",
+    "karte": "AAxQSU5HLUtBUlRFLTEAATcAAAACjbLJMe21WFTQAwGaM+Q31LQ22CjcKGmFQ6A4G+k5oPBTJD2vv8P6OaFhes9Kw/AA9P1jx4ZdYtxbHvRN91bmcgAAAZq8jckFAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+    "sig": "75EErHiMwowtUpvbJCp0PMQomlcU88JwNv1XVF9f550LFxOeWkKdUKvp+Y1SmQw5bGVUmScIWc6TFpJOsTq+Aw==",
+    "vorSig": null,
+    "fingerabdruck": "qjG6sZxu09d3htGbEAXuj+eCC86yauq7REVEsI7j2k4="
+  },
+  "sicherheitszahl": {
+    "a": "qyXa0XLIlO42K0bkxxatWgWnI+lp8aLGXCZvk5YwSaU=",
+    "b": "CvJdbTIj1HPQ2HnVY3SbDH2+FyGtfOXJLt6X+/WuREo=",
+    "gruppen": [
+      "47486",
+      "32523",
+      "50665",
+      "33598",
+      "54282",
+      "02444"
+    ]
+  },
+  "ahnen": {
+    "tresor": "GSnzJ2TvWSwVUizI2SOhYNqt70ojCov+RyZCaXeDj40=",
+    "konto": "7",
+    "generation": 1,
+    "liste": [
+      {
+        "generation": 0,
+        "A": "R3ABItzrj/oZUAM2gPISLvJb/FQ0goAm4B8JuNK/xsY="
+      }
+    ],
+    "brief": "nQgH9ISCjrW6sHwg8hY0yBQUTAcjk276uHj4uB4If+xx/hKbZhcEuKJj2nzS9xb++oaBTKF5Xcre/V6pD9EJuSdj"
+  },
+  "wiederherstellung": {
+    "R": "FV4TADWd9HRSeKL7naJ2rw==",
+    "text": "2NF1-601N-KQT7-8MKR-MBXS-V8KP-NW3P",
+    "kleinUndOhneStriche": "2nf1 601n kqt7 8mkr mbxs v8kp nw3p",
+    "A": "R3ABItzrj/oZUAM2gPISLvJb/FQ0goAm4B8JuNK/xsY=",
+    "konto": "7",
+    "generation": 0,
+    "brief": "FOLRLVSrVI3nOqGVVzwDkrttmWKxPB7lJJGbuLh9Lxa0RDtpilDb66gJvSJrn9WF6gDedhtpWMookzks",
+    "ungueltig": [
+      {
+        "text": "2NF1-001N-KQT7-8MKR-MBXS-V8KP-NW3P",
+        "grund": "pruefzeichen"
+      },
+      {
+        "text": "2NF1-601N-KQT7-8MKR-MBXS-V8KP-NW3",
+        "grund": "format"
+      }
+    ]
+  },
+  "ungueltigeKarten": [
+    {
+      "karte": "AAxQSU5HLUtBUlRFLTEAATcAAAABjt4cnXq2FT7Cd8AOcjMuL7XE154R9Yf/KH1pScv8W/rJc3BOKmFVr/TUAnfe4QQCDMx7/xXqcioCb+Zd5/FeVgAAAZq8jckAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+      "sig": "9VPzeqB8KA5Ip/EGwe09VrAxUUtdMQwtr1l0s8iGnaCdsGuYEe8m6WEQUKEbxTLBKWKRe3eRnCDkSmNa7VhSCA==",
+      "grund": "signatur"
+    },
+    {
+      "karte": "AAxQSU5HLUtBUlRFLTEAATcAAAAAjt4cnXq2FT7Cd8AOcjMuL7XE154R9Yf/KH1pScv8W/rJc3BOKmFVr/TUAnfe4QQCDMx7/xXqcioCb+Zd5/FeVgAAAZq8jckAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+      "sig": "TJaboDikR+xupj3fjvp0al7J1mHuAb3OyPCQ0NgFBEzA54xzf74FVahdZP5vPMFK0ELu+MSZ+NQASdEgh3OHBA==",
+      "grund": "signatur"
+    }
+  ],
+  "ungueltigeNachfolger": [
+    {
+      "bekannt": "AAxQSU5HLUtBUlRFLTEAAjEyAAAAANLa/21ww7MjyqGeqKWwmnsQy5FIVA5m3oI3QqIRZOZFMbjEdTUWywyLkjw9M4oSCUnbLdKhFJOCTeEmFSbvVXEAAAGavI3JAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "karte": "AAxQSU5HLUtBUlRFLTEAATcAAAABqBWWUcp40bzJGF8e3jWHTNYAFP++Skkv+lKek+Gw28OGFtBb3NTUJ2vhFzE1eM0hSlLgpmDVI5PXmpBWwa2RHAAAAZq8jckDqyXa0XLIlO42K0bkxxatWgWnI+lp8aLGXCZvk5YwSaU=",
+      "sig": "7TnoBP1vkkF0p1r3OTrAAQ6cIx30NOr7tgGIDNyLPQQzxSMNZo3gjmCAXPsgyQlRCWNLctoSKAfeQMcP37xdBg==",
+      "vorSig": "3XqwFUCgeshWeN9qdb6wNgtZoYcEoTfYs1+WZZgoWrs57wsgH9ok9cZZInjwKGNT0RtUKaFKscvGiNwogImJAA==",
+      "erwartet": false
+    },
+    {
+      "bekannt": "AAxQSU5HLUtBUlRFLTEAATcAAAAAjt4cnXq2FT7Cd8AOcjMuL7XE154R9Yf/KH1pScv8W/rJc3BOKmFVr/TUAnfe4QQCDMx7/xXqcioCb+Zd5/FeVgAAAZq8jckAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+      "karte": "AAxQSU5HLUtBUlRFLTEAATcAAAABqBWWUcp40bzJGF8e3jWHTNYAFP++Skkv+lKek+Gw28OGFtBb3NTUJ2vhFzE1eM0hSlLgpmDVI5PXmpBWwa2RHAAAAZq8jckDqyXa0XLIlO42K0bkxxatWgWnI+lp8aLGXCZvk5YwSaU=",
+      "sig": "7TnoBP1vkkF0p1r3OTrAAQ6cIx30NOr7tgGIDNyLPQQzxSMNZo3gjmCAXPsgyQlRCWNLctoSKAfeQMcP37xdBg==",
+      "vorSig": "7TnoBP1vkkF0p1r3OTrAAQ6cIx30NOr7tgGIDNyLPQQzxSMNZo3gjmCAXPsgyQlRCWNLctoSKAfeQMcP37xdBg==",
+      "erwartet": false
+    },
+    {
+      "bekannt": "AAxQSU5HLUtBUlRFLTEAATcAAAABqBWWUcp40bzJGF8e3jWHTNYAFP++Skkv+lKek+Gw28OGFtBb3NTUJ2vhFzE1eM0hSlLgpmDVI5PXmpBWwa2RHAAAAZq8jckDqyXa0XLIlO42K0bkxxatWgWnI+lp8aLGXCZvk5YwSaU=",
+      "karte": "AAxQSU5HLUtBUlRFLTEAATcAAAACjbLJMe21WFTQAwGaM+Q31LQ22CjcKGmFQ6A4G+k5oPBTJD2vv8P6OaFhes9Kw/AA9P1jx4ZdYtxbHvRN91bmcgAAAZq8jckFAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+      "sig": "75EErHiMwowtUpvbJCp0PMQomlcU88JwNv1XVF9f550LFxOeWkKdUKvp+Y1SmQw5bGVUmScIWc6TFpJOsTq+Aw==",
+      "vorSig": "75EErHiMwowtUpvbJCp0PMQomlcU88JwNv1XVF9f550LFxOeWkKdUKvp+Y1SmQw5bGVUmScIWc6TFpJOsTq+Aw==",
+      "erwartet": false
+    }
+  ]
+}

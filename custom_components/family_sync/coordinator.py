@@ -1,5 +1,6 @@
 """Ein Koordinator je Einrichtung: liest Konto, Kalender und Einkauf, wartet auf Änderungen
-mit `GET /v0/wait` und schreibt Einkauf mit `push` (docs/HOME-ASSISTANT.md 6 und 7)."""
+mit `GET /v0/wait`, schreibt Einkauf mit `push` (docs/HOME-ASSISTANT.md 6 und 7) und pflegt
+Ping (8)."""
 
 from __future__ import annotations
 
@@ -18,6 +19,8 @@ from . import abgleich
 from .abgleich import Aenderung, Bereich, Uhr
 from .api import Abgemeldet, FamilySyncApi, FamilySyncFehler, NichtErreichbar
 from .const import CONF_KNOTEN, DOMAIN, LOGGER, NAECHSTE_TAGE
+from .ping import HausSpeicher, PingPflege
+from .ping_dienst import PingDienst
 
 type FamilySyncConfigEntry = ConfigEntry[FamilySyncKoordinator]
 
@@ -53,6 +56,7 @@ class FamilySyncKoordinator(DataUpdateCoordinator[Stand]):
         self.naechste_bis: Any = None
         self.bereiche: dict[str, Bereich] = {}
         self._schreiben = asyncio.Lock()
+        self.ping: PingPflege | None = None
 
     # Konto und Rechte
 
@@ -84,6 +88,7 @@ class FamilySyncKoordinator(DataUpdateCoordinator[Stand]):
     async def _async_update_data(self) -> Stand:
         try:
             await self._lesen()
+            await self._ping_pflegen()
         except Abgemeldet as err:
             raise ConfigEntryAuthFailed("Home Assistant ist bei Family Sync abgemeldet") from err
         except NichtErreichbar as err:
@@ -144,6 +149,16 @@ class FamilySyncKoordinator(DataUpdateCoordinator[Stand]):
             if not r.get("more"):
                 return
 
+    async def _ping_pflegen(self) -> None:
+        """Ping, sobald das Konto eine Familie hat. Scheitert Ping, lesen Kalender und Einkauf weiter."""
+        familie = self.me.get("family")
+        if self.ping is None and familie and self.konto:
+            entry_id = self.config_entry.entry_id
+            dienst = PingDienst(self.api, HausSpeicher(self.hass, entry_id), self.konto, familie)
+            self.ping = PingPflege(self, dienst)
+        if self.ping is not None:
+            await self.ping.pflegen()
+
     def _stand(self) -> Stand:
         listen: dict[str, tuple[str, dict[str, Any]]] = {}
         for space, b in self.bereiche.items():
@@ -157,10 +172,11 @@ class FamilySyncKoordinator(DataUpdateCoordinator[Stand]):
         """Hält `GET /v0/wait` offen und liest nach, sobald sich etwas ändert."""
         seq: str | None = None
         einkauf: str | None = None
+        ping: str | None = None
         pause = 5
         while True:
             try:
-                r = await self.api.warten(seq, einkauf)
+                r = await self.api.warten(seq, einkauf, ping)
                 pause = 5
             except Abgemeldet:
                 self.config_entry.async_start_reauth(self.hass)
@@ -169,13 +185,21 @@ class FamilySyncKoordinator(DataUpdateCoordinator[Stand]):
                 LOGGER.debug("Warten gescheitert: %s, nächster Versuch in %s s", err, pause)
                 await asyncio.sleep(pause)
                 pause = min(pause * 2, 300)
-                seq = einkauf = None
+                seq = einkauf = ping = None
                 continue
-            neu_seq, neu_einkauf = r.get("seq"), r.get("einkauf")
+            neu_seq, neu_einkauf, neu_ping = r.get("seq"), r.get("einkauf"), r.get("ping")
             if seq is not None and (neu_seq != seq or neu_einkauf != einkauf):
                 await self.async_refresh()
                 await asyncio.sleep(1)  # höchstens einmal je Sekunde (docs/HOME-ASSISTANT.md 11)
-            seq, einkauf = neu_seq, neu_einkauf
+            elif seq is not None and neu_ping != ping and self.ping is not None:
+                # Nur Ping, etwa nach dem eigenen Senden: nur die Unterhaltungen.
+                try:
+                    await self.ping.pflegen(nur_unterhaltungen=True)
+                except Abgemeldet:
+                    self.config_entry.async_start_reauth(self.hass)
+                    return
+                await asyncio.sleep(1)
+            seq, einkauf, ping = neu_seq, neu_einkauf, neu_ping
 
     # Schreiben
 

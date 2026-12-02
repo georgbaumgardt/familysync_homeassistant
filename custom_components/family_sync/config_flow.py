@@ -5,23 +5,44 @@
    Web-Client auf der Seite Familie mit dem Code öffnet. Der Admin der Familie bestätigt dort.
 3. Home Assistant fragt im Takt des Servers nach, bis das Token kommt oder der Code abläuft.
 Eine erneute Anmeldung (401) läuft genauso und behält die Einrichtung.
+
+Die Optionen legen Gruppen von Zuhause für Ping an und ändern sie (docs/HOME-ASSISTANT.md 8.3).
+Die Personen gelten, wie das letzte Blatt sie nennt: Wer gegangen ist, fehlt auch hier.
 """
 
 from __future__ import annotations
 
 import asyncio
+import secrets
 import time
 from collections.abc import Mapping
 from typing import Any
 
 import voluptuous as vol
 
-from homeassistant.config_entries import SOURCE_REAUTH, ConfigFlow, ConfigFlowResult
+from homeassistant.config_entries import (
+    SOURCE_REAUTH,
+    ConfigEntry,
+    ConfigEntryState,
+    ConfigFlow,
+    ConfigFlowResult,
+    OptionsFlow,
+    OptionsFlowWithReload,
+)
+from homeassistant.core import callback
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
+from homeassistant.helpers.selector import (
+    SelectOptionDict,
+    SelectSelector,
+    SelectSelectorConfig,
+    TextSelector,
+)
 
 from .abgleich import neuer_knoten
 from .api import Abgemeldet, FamilySyncApi, FamilySyncFehler, NichtErreichbar, pruefe_adresse
-from .const import CONF_KNOTEN, CONF_SERVER, CONF_TOKEN, DOMAIN, LOGGER, STANDARD_SERVER
+from .const import CONF_GRUPPEN, CONF_KNOTEN, CONF_SERVER, CONF_TOKEN, DOMAIN, LOGGER, STANDARD_SERVER
+from .ping_dienst import PingFehler
+from .ping_kern import KryptoFehler
 
 
 class ZuAlt(Exception):
@@ -41,6 +62,11 @@ class FamilySyncConfigFlow(ConfigFlow, domain=DOMAIN):
     """Family Sync über einen Gerätecode anbinden."""
 
     VERSION = 1
+
+    @staticmethod
+    @callback
+    def async_get_options_flow(config_entry: ConfigEntry) -> OptionsFlow:
+        return GruppenFlow()
 
     def __init__(self) -> None:
         self._server: str = STANDARD_SERVER
@@ -170,3 +196,94 @@ def _grund(err: BaseException) -> str:
         return "nicht_erreichbar"
     LOGGER.warning("Anmeldung gescheitert: %s", err)
     return "unbekannt"
+
+
+class GruppenFlow(OptionsFlowWithReload):
+    """Gruppen von Zuhause: anlegen, Name und Personen ändern, vergessen."""
+
+    def __init__(self) -> None:
+        self._schluessel: str | None = None
+
+    def _pflege(self):
+        if self.config_entry.state is not ConfigEntryState.LOADED:
+            return None
+        p = self.config_entry.runtime_data.ping
+        return p if p is not None and p.dienst.bereit else None
+
+    def _gruppen(self) -> dict[str, str]:
+        return dict(self.config_entry.options.get(CONF_GRUPPEN, {}))
+
+    async def async_step_init(self, user_input: dict[str, Any] | None = None) -> ConfigFlowResult:
+        if self._pflege() is None:
+            return self.async_abort(reason="ping_aus")
+        if not self._gruppen():
+            return await self.async_step_neu()
+        return self.async_show_menu(step_id="init", menu_options=["neu", "bearbeiten"])
+
+    async def async_step_bearbeiten(self, user_input: dict[str, Any] | None = None) -> ConfigFlowResult:
+        gruppen = self._gruppen()
+        if user_input is not None:
+            self._schluessel = user_input["gruppe"]
+            return await self.async_step_gruppe()
+        auswahl = [SelectOptionDict(value=k, label=n) for k, n in gruppen.items()]
+        return self.async_show_form(
+            step_id="bearbeiten",
+            data_schema=vol.Schema({vol.Required("gruppe"): SelectSelector(SelectSelectorConfig(options=auswahl))}),
+        )
+
+    async def async_step_neu(self, user_input: dict[str, Any] | None = None) -> ConfigFlowResult:
+        self._schluessel = None
+        return await self.async_step_gruppe(user_input)
+
+    async def async_step_gruppe(self, user_input: dict[str, Any] | None = None) -> ConfigFlowResult:
+        pflege = self._pflege()
+        if pflege is None:
+            return self.async_abort(reason="ping_aus")
+        k = self.config_entry.runtime_data
+        dienst = pflege.dienst
+        gruppen = self._gruppen()
+        schluessel = self._schluessel
+        fehler: dict[str, str] = {}
+        if user_input is not None:
+            if schluessel and user_input.get("entfernen"):
+                await dienst.gruppe_vergessen(schluessel)
+                gruppen.pop(schluessel, None)
+                return self.async_create_entry(data={**self.config_entry.options, CONF_GRUPPEN: gruppen})
+            name = user_input["name"].strip()
+            personen = user_input.get("personen") or []
+            if not name:
+                fehler["name"] = "name_fehlt"
+            elif not personen:
+                fehler["personen"] = "keine_personen"
+            else:
+                neu = schluessel or secrets.token_hex(6)
+                try:
+                    await dienst.gruppe_setzen(neu, name, personen)
+                except PingFehler as err:
+                    fehler["base"] = {"karteFehlt": "ohne_ping", "karteGeaendert": "schluessel"}.get(err.grund, "unbekannt")
+                    pflege.reparaturen()
+                except NichtErreichbar:
+                    fehler["base"] = "nicht_erreichbar"
+                except (FamilySyncFehler, KryptoFehler) as err:
+                    LOGGER.warning("Ping: Gruppe nicht gesetzt: %s", err)
+                    fehler["base"] = "unbekannt"
+                else:
+                    gruppen[neu] = name
+                    return self.async_create_entry(data={**self.config_entry.options, CONF_GRUPPEN: gruppen})
+        if not dienst.personen:
+            try:
+                await dienst.karten_abgleichen()
+            except (FamilySyncFehler, NichtErreichbar):
+                fehler.setdefault("base", "nicht_erreichbar")
+        auswahl = [SelectOptionDict(value=p, label=k.name_von(p) or p) for p in dienst.personen]
+        name = (user_input or {}).get("name") or (gruppen.get(schluessel, "") if schluessel else "")
+        personen = (user_input or {}).get("personen") or (dienst.gruppe_mitglieder(schluessel) if schluessel else [])
+        schema: dict[Any, Any] = {
+            vol.Required("name", default=name): TextSelector(),
+            vol.Required("personen", default=personen): SelectSelector(
+                SelectSelectorConfig(options=auswahl, multiple=True)
+            ),
+        }
+        if schluessel:
+            schema[vol.Optional("entfernen", default=False)] = bool
+        return self.async_show_form(step_id="gruppe", data_schema=vol.Schema(schema), errors=fehler)

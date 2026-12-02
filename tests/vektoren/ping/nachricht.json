@@ -1,0 +1,295 @@
+{
+  "auffuellen": [
+    {
+      "laenge": 0,
+      "groesse": 256
+    },
+    {
+      "laenge": 1,
+      "groesse": 256
+    },
+    {
+      "laenge": 255,
+      "groesse": 256
+    },
+    {
+      "laenge": 256,
+      "groesse": 512
+    },
+    {
+      "laenge": 4095,
+      "groesse": 4096
+    },
+    {
+      "laenge": 65535,
+      "groesse": 65536
+    },
+    {
+      "laenge": 65536,
+      "groesse": 131072
+    },
+    {
+      "laenge": 200000,
+      "groesse": 262144
+    }
+  ],
+  "gueltig": [
+    {
+      "name": "Text",
+      "kopf": "ATEz4AyuPKo40mtgqaKS3C0AAAAAAAE3KDla+qr8BsFu6IeJaD1DdwAAAAAAAAABGDP9GgzVSYd+FCFNRgvF1AAAAZq8jclkAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHi/t1gVzrY3+XsNug==",
+      "geheim": "6NKvOpscr5EwHBRn1xa0bpg5w69OBKldhG65igdf8OWoAcfG5+ss1Uzca2MNzhWijxLSL+QLjUWPwHlPNOd23TB4G/RhGLjyXwRNQPte1pZGLkuPZYCMQnrIvTMhI+5S5XZXRqN0G0RRPbNZ1k1s4iJjyz2N1AS78n5WaSkWLHdzmP+vDa8YkWXRTGMrFQI7j+g+ZiXAnPNR/Lgkt94Iw01oG1DSzTKK/AcXUgRw3lDpovxn7l5JdMJ7AzpyWhfGtie3F2UDVuqjQBh0Y8MLdJBHreYDrgrgQdp+vNF3jjoKvZ6t4FFkuwnOZF5zSGYeq9BVz57pmHxhj6Sx1M58kSeoCSO9sOoN6EI4QzKevhA=",
+      "sig": "6pEObVZwQjCw7PHohsNekkS+YL4z8rvQVFaMoO1bbGMNoyR3ThAHyfCz9H1yrcZfr8z9e+C6IFRaLW+YKeWHBQ==",
+      "K": "E2yY9FQf/4tH9LdkRMdhggqpmz1Lwr69yvJ5tC7mWaA=",
+      "sigPub": "jt4cnXq2FT7Cd8AOcjMuL7XE154R9Yf/KH1pScv8W/o=",
+      "unterhaltung": "MTPgDK48qjjSa2CpopLcLQ==",
+      "epoche": 0,
+      "absender": "7",
+      "inhalt": {
+        "t": "text",
+        "text": "Hallo, ich bin gleich da. Grüße 🙂"
+      },
+      "kopfFelder": {
+        "unterhaltung": "MTPgDK48qjjSa2CpopLcLQ==",
+        "epoche": 0,
+        "absender": "7",
+        "geraet": "KDla+qr8BsFu6IeJaD1Ddw==",
+        "zaehler": 1,
+        "nachricht": "GDP9GgzVSYd+FCFNRgvF1A==",
+        "gesendet": 1764100000100,
+        "laeuftAb": 0,
+        "art": 0,
+        "ziel": "AAAAAAAAAAAAAAAAAAAAAA==",
+        "nonce": "eL+3WBXOtjf5ew26"
+      }
+    },
+    {
+      "name": "Länger als 256 Byte",
+      "kopf": "ATEz4AyuPKo40mtgqaKS3C0AAAAAAAE3KDla+qr8BsFu6IeJaD1DdwAAAAAAAAACT8lqD4K9ek83pB+UgJqWQgAAAZq8jclkAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIHbEeGfe/vrrDObgg==",
+      "geheim": "vm9fn0HKxpKhNmwFxlHl0RUOMqeOkuKiq8Mh45zvllJfH06Xlz2S7FvTxtXL1tRnT3bRgxlVi13P4+uTTox3s/r6Kd3zt0I+d35oM7OmH73hhzK9AF+4KRG9foZZYjIZCO5eXR0UKJFC8HkCbQJQNSK5mwNgYKnqHal2DNQ8i0Nht2JZbegdFQy4kYKe8o+IlqRKbD1/VL+zhUlJM+3lFPU+r/+hsyobFBLYt/AhoNnuD4obQN6MA46dbtz5+dD3XdtczIvx8DdX0aTS+97/qBFfQscWQl125v8qvgysOBo+Ql9e2/H6Pfbud0ktdnrkJ6E8Tzj3sERv4ZV+82ZCnVJQTEXGG8MR9Uzsg77csJv6mj7vBEMu2YkkdfC7AaOIxzlONIb6wDrDZxMFTc2ije44TUx1rIZyDQBtWHMI/7+jfZ+PXfOdut4BQQ2ZW0IFxyWQkfY5eZwzQTz8O28HI4Ta3nZpA1G97GEL96V52+3PKQPHh6IxvRPWY4TX1tt1IO90tNZMW41wDe/U69GXniuJ3E3ayd5zHgDkKQYc4UhWgMbXvpY8p1Vw/JPjOgU8zs/O44Mtc38jDTG5X0l7lrDj/e6qRxqm97x/LUhSt8HVxKzHl+qdZvArGQ7inub9OIxcsbM2DD/F3Ho/fE95WF9swBHHG9lSKggSb89tdQyuLJrdDeVZhh5c4ZhKgJGt",
+      "sig": "9e0yF/J8Pj46uFHaCyrybP2WwfDp5BLmsOwiNgmvswOZkPk3jeRCuKFoJZfFB22XeJcFkqG2SlXHSHFns34jCg==",
+      "K": "E2yY9FQf/4tH9LdkRMdhggqpmz1Lwr69yvJ5tC7mWaA=",
+      "sigPub": "jt4cnXq2FT7Cd8AOcjMuL7XE154R9Yf/KH1pScv8W/o=",
+      "unterhaltung": "MTPgDK48qjjSa2CpopLcLQ==",
+      "epoche": 0,
+      "absender": "7",
+      "inhalt": {
+        "t": "text",
+        "text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+      }
+    },
+    {
+      "name": "Von B, verschwindet, unbekanntes Feld",
+      "kopf": "ATEz4AyuPKo40mtgqaKS3C0AAAAAAAIxMtAZWYQ1NGFwUzBmvioWCAkAAAAAAAAAAVNS55e+TuNjpXA2mz3GbO8AAAGavI3JZAAAAZrBtCUAAAAAAAAAAAAAAAAAAAAAAADe/2sdrlVUfxFEV1M=",
+      "geheim": "lR2SGmr7CcBiWeo0KuHs4DQ4NgNL43+lMlMNPDebur6exgfLjt4AouJDdl0Fhj6JCwpkMvlS93RxfrdJcERxgCIxv8juV1oDKvIk2jTkW/xzfIvhI9akJ6W/QGtX2AkSGFTi0+w4A5EhoxVaJU1W36m77VGuIniCZa4Gpz0NFGFkh4osPBgtat3I3RPJUTxwXr6YdRl4sN8WB8Bc03q70Kl8qFgN84eRT5xHtwk2w4mCX5h5d6YhDpAxYzCh/2jOiG0hW+kNomnZdQQjRZPjDHAKx5L71IqpO13CIFNIO9Vjs21WLKvpqCQdzy7nILId9nSz8oRiz0iJpxMd6eG3tlFNXWD+68vgxr7lmJlrU30=",
+      "sig": "KfsFZ76SEpwbxh4YyUXewBt8azLrSI4WR83dc550qXb0fM6C+uw9lpCxW6JbQbhXYEkJYa7APwsF0tG8u4DkCw==",
+      "K": "E2yY9FQf/4tH9LdkRMdhggqpmz1Lwr69yvJ5tC7mWaA=",
+      "sigPub": "0tr/bXDDsyPKoZ6opbCaexDLkUhUDmbegjdCohFk5kU=",
+      "unterhaltung": "MTPgDK48qjjSa2CpopLcLQ==",
+      "epoche": 0,
+      "absender": "12",
+      "inhalt": {
+        "t": "text",
+        "text": "Bis später",
+        "neuesFeld": 1
+      }
+    },
+    {
+      "name": "Für alle löschen",
+      "kopf": "ATEz4AyuPKo40mtgqaKS3C0AAAAAAAE3KDla+qr8BsFu6IeJaD1DdwAAAAAAAAADgx7HqTDUqz3pY3sbC8Wp9AAAAZq8jclkAAAAAAAAAAABGDP9GgzVSYd+FCFNRgvF1Mino0csh8kmXaLw1A==",
+      "geheim": "9pxXKmvlTrDhNffX+Zor8/0f9d3UU1CPuN+OwlBreNvUHYGA2a3IYuxCw12oN8YnYarMAZD0+jA+wv1htaADyY8A3yMxMSQL+SkvB/3sWkU02+00p5l/BlPQpQy6bzMKatsr+taiOKhprViSnDASAYGFqQF1aTFyPXpwLw6pUT4Xqk/pUeohK6ZUCyx8Ulwoc/uZ4aUiUrcid2D7PVffmETxr/xki5C4T8U1e5d6VS4OLdVZ6lwAG96X0h22bMSWhcwUZ97MkSGQsqBUGNXiCRhxIHtJOK6H12AXdSJAPhZVpJKCpOaVFjdeJqUKaaYHhN3dMozasavGSfkbolUFl1VgRsNk8B4pcVMjy9vzWKE=",
+      "sig": "O7mY/e038lW79P9yUgY4I5IpQC0hn1sRRv2D5BuzbrKSnNUYmA3dgv+OSS2kYMzazaqA/5PG8o0qCi2RcHDFCA==",
+      "K": "E2yY9FQf/4tH9LdkRMdhggqpmz1Lwr69yvJ5tC7mWaA=",
+      "sigPub": "jt4cnXq2FT7Cd8AOcjMuL7XE154R9Yf/KH1pScv8W/o=",
+      "unterhaltung": "MTPgDK48qjjSa2CpopLcLQ==",
+      "epoche": 0,
+      "absender": "7",
+      "inhalt": {
+        "t": "geloescht"
+      }
+    },
+    {
+      "name": "Unbekannte Art",
+      "kopf": "ATEz4AyuPKo40mtgqaKS3C0AAAAAAAE3KDla+qr8BsFu6IeJaD1DdwAAAAAAAAAEC5Rc8H1ZsBORO1yPicMLpAAAAZq8jclkAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADpdi+y+p07EYzU+EQ==",
+      "geheim": "4uNsMa2galOMPsiVK5Ujy8UXKh3ccIAxb0sChkasWtx1+/Nt1YSi9XTgSUFVwYQmc4+PGT550LnI1v//xz+iYlFM12NCeACtOP4ireCaOwxhza6Tg4CCgRAIJ8h9/9NHiKdUVuiTqT+z9AVUvdlH6hEPGicNrpfY20pCw+9/KCCYTGkURQbOrIdof2iD1+TSjImVAMUdKekQwcUuP45AuHcNbenqEjKOfLAxfuiPTNN37ig1xabZI+1H180F5fatixwG6Pu3o9p85Sc6Eiw3k1bCSepcjq6iAcot2QjaoLQxa1mdXSo159+GvFUwaoYKPfFG7AJkzThY0ZKlDcB0Vxx/Sz7QEgS7T1W18USZvjI=",
+      "sig": "UdSaqYfaa/W+cNhhyfo7J+BAbNVlbH9TNCuiupAnVJpbd1U3Iw7UE3f//h74DWAhqGUR1aSDooVQZcSgrbKtAg==",
+      "K": "E2yY9FQf/4tH9LdkRMdhggqpmz1Lwr69yvJ5tC7mWaA=",
+      "sigPub": "jt4cnXq2FT7Cd8AOcjMuL7XE154R9Yf/KH1pScv8W/o=",
+      "unterhaltung": "MTPgDK48qjjSa2CpopLcLQ==",
+      "epoche": 0,
+      "absender": "7",
+      "inhalt": {
+        "t": "kommtnoch",
+        "x": [
+          1,
+          2
+        ]
+      }
+    },
+    {
+      "name": "Aufbewahrung ändern",
+      "kopf": "ATEz4AyuPKo40mtgqaKS3C0AAAAAAAE3KDla+qr8BsFu6IeJaD1DdwAAAAAAAAAFge6q6jJ5vvgRB3wNic6rQwAAAZq8jclkAAAAAAAAAAACAAABbQAAALQAAAGbBKbRAD2yGnd/DO77RKSt1A==",
+      "geheim": "4bRj2HFmy8LdEPKJT77izmM86d0dF8uMe7gBBitRbNHNce3iDGI0Uq80Fq5nRjAqMYrnWdkNb8Z0k5C7H0BerJAusTGCYPbJ9X8HcDkxq6shWE1X0zTE23nI53Cj5UzLLYZF5sy4eiud5DHUzqrTe3Yjw/1sXdE/53y3qUHtHzzfYZpRnvFNfAlFJk8lZuKRDuqemzWSe/cEUJPyWjT+4+DocKgqStZgh18t1fcsDDASnoBXWgyTm4Xvu2rin1ocbnIipn1LMTwTHkJAq5XtqRfHDYfuAXdv4Vbbr0IeeBfwGUF9Ab4/TezvrC4YgufUboRjtK5UXomGUC9RC3VxHNcQLj46gMNDOpYiNS0d6v8=",
+      "sig": "V8tv7Vc7SGnhSdLIu9wbXnTLaFsZOsoxavEyebdwl85lcjeLqU4bmho4L5itt8tfsPmARxsAq3c1ahop7omFAQ==",
+      "K": "E2yY9FQf/4tH9LdkRMdhggqpmz1Lwr69yvJ5tC7mWaA=",
+      "sigPub": "jt4cnXq2FT7Cd8AOcjMuL7XE154R9Yf/KH1pScv8W/o=",
+      "unterhaltung": "MTPgDK48qjjSa2CpopLcLQ==",
+      "epoche": 0,
+      "absender": "7",
+      "inhalt": {
+        "t": "aufbewahrung"
+      },
+      "aufbewahrung": {
+        "verlauf": 365,
+        "anhaenge": 180,
+        "ab": 1765309600000
+      }
+    }
+  ],
+  "kaputt": [
+    {
+      "name": "Abgeschnitten",
+      "kopf": "ATEz4AyuPKo40mtgqaKS3C0AAAAAAAE3KDla+qr8BsFu6IeJaD1DdwAAAAAAAAABGDP9GgzVSYd+FCFNRgvF1AAAAZq8jclkAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHi/t1gVzrY3+XsN",
+      "grund": "kurz"
+    },
+    {
+      "name": "Ein Byte zu viel",
+      "kopf": "ATEz4AyuPKo40mtgqaKS3C0AAAAAAAE3KDla+qr8BsFu6IeJaD1DdwAAAAAAAAABGDP9GgzVSYd+FCFNRgvF1AAAAZq8jclkAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHi/t1gVzrY3+XsNugA=",
+      "grund": "rest"
+    },
+    {
+      "name": "Fassung 2",
+      "kopf": "AjEz4AyuPKo40mtgqaKS3C0AAAAAAAE3KDla+qr8BsFu6IeJaD1DdwAAAAAAAAABGDP9GgzVSYd+FCFNRgvF1AAAAZq8jclkAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHi/t1gVzrY3+XsNug==",
+      "grund": "fassung"
+    },
+    {
+      "name": "Art 3",
+      "kopf": "ATEz4AyuPKo40mtgqaKS3C0AAAAAAAE3KDla+qr8BsFu6IeJaD1DdwAAAAAAAAABGDP9GgzVSYd+FCFNRgvF1AAAAZq8jclkAAAAAAAAAAADAAAAAAAAAAAAAAAAAAAAAHi/t1gVzrY3+XsNug==",
+      "grund": "art"
+    },
+    {
+      "name": "Zähler 0",
+      "kopf": "ATEz4AyuPKo40mtgqaKS3C0AAAAAAAE3KDla+qr8BsFu6IeJaD1DdwAAAAAAAAAAGDP9GgzVSYd+FCFNRgvF1AAAAZq8jclkAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHi/t1gVzrY3+XsNug==",
+      "grund": "zaehler"
+    },
+    {
+      "name": "Ziel bei Art 0",
+      "kopf": "ATEz4AyuPKo40mtgqaKS3C0AAAAAAAE3KDla+qr8BsFu6IeJaD1DdwAAAAAAAAABGDP9GgzVSYd+FCFNRgvF1AAAAZq8jclkAAAAAAAAAAAAAQAAAAAAAAAAAAAAAAAAAHi/t1gVzrY3+XsNug==",
+      "grund": "ziel"
+    },
+    {
+      "name": "u64 über 2^53 − 1",
+      "kopf": "ATEz4AyuPKo40mtgqaKS3C0AAAAAAAE3KDla+qr8BsFu6IeJaD1DdwAAAAAAAAABGDP9GgzVSYd+FCFNRgvF1AAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHi/t1gVzrY3+XsNug==",
+      "grund": "u64"
+    },
+    {
+      "name": "Absender kein UTF-8",
+      "kopf": "ATEz4AyuPKo40mtgqaKS3C0AAAAAAAH/KDla+qr8BsFu6IeJaD1DdwAAAAAAAAABGDP9GgzVSYd+FCFNRgvF1AAAAZq8jclkAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHi/t1gVzrY3+XsNug==",
+      "grund": "utf8"
+    }
+  ],
+  "grabstein": {
+    "name": "Text nach Für alle löschen",
+    "kopf": "ATEz4AyuPKo40mtgqaKS3C0AAAAAAAE3KDla+qr8BsFu6IeJaD1DdwAAAAAAAAABGDP9GgzVSYd+FCFNRgvF1AAAAZq8jclkAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHi/t1gVzrY3+XsNug==",
+    "geheimHash": "j3p3mArNQqc8IDufHIf0/npdLaak3haa+Z5yuQwT0X4=",
+    "sig": "6pEObVZwQjCw7PHohsNekkS+YL4z8rvQVFaMoO1bbGMNoyR3ThAHyfCz9H1yrcZfr8z9e+C6IFRaLW+YKeWHBQ==",
+    "sigPub": "jt4cnXq2FT7Cd8AOcjMuL7XE154R9Yf/KH1pScv8W/o="
+  },
+  "ungueltig": [
+    {
+      "name": "Kopf gekippt",
+      "kopf": "ATEz4AyuPKo40mtgqaKS3C0AAAAAAAE3KDla+qr8B8Fu6IeJaD1DdwAAAAAAAAABGDP9GgzVSYd+FCFNRgvF1AAAAZq8jclkAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHi/t1gVzrY3+XsNug==",
+      "geheim": "6NKvOpscr5EwHBRn1xa0bpg5w69OBKldhG65igdf8OWoAcfG5+ss1Uzca2MNzhWijxLSL+QLjUWPwHlPNOd23TB4G/RhGLjyXwRNQPte1pZGLkuPZYCMQnrIvTMhI+5S5XZXRqN0G0RRPbNZ1k1s4iJjyz2N1AS78n5WaSkWLHdzmP+vDa8YkWXRTGMrFQI7j+g+ZiXAnPNR/Lgkt94Iw01oG1DSzTKK/AcXUgRw3lDpovxn7l5JdMJ7AzpyWhfGtie3F2UDVuqjQBh0Y8MLdJBHreYDrgrgQdp+vNF3jjoKvZ6t4FFkuwnOZF5zSGYeq9BVz57pmHxhj6Sx1M58kSeoCSO9sOoN6EI4QzKevhA=",
+      "sig": "6pEObVZwQjCw7PHohsNekkS+YL4z8rvQVFaMoO1bbGMNoyR3ThAHyfCz9H1yrcZfr8z9e+C6IFRaLW+YKeWHBQ==",
+      "K": "E2yY9FQf/4tH9LdkRMdhggqpmz1Lwr69yvJ5tC7mWaA=",
+      "sigPub": "jt4cnXq2FT7Cd8AOcjMuL7XE154R9Yf/KH1pScv8W/o=",
+      "unterhaltung": "MTPgDK48qjjSa2CpopLcLQ==",
+      "epoche": 0,
+      "absender": "7",
+      "grund": "signatur"
+    },
+    {
+      "name": "Geheimtext gekippt",
+      "kopf": "ATEz4AyuPKo40mtgqaKS3C0AAAAAAAE3KDla+qr8BsFu6IeJaD1DdwAAAAAAAAABGDP9GgzVSYd+FCFNRgvF1AAAAZq8jclkAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHi/t1gVzrY3+XsNug==",
+      "geheim": "6NKvOpsdr5EwHBRn1xa0bpg5w69OBKldhG65igdf8OWoAcfG5+ss1Uzca2MNzhWijxLSL+QLjUWPwHlPNOd23TB4G/RhGLjyXwRNQPte1pZGLkuPZYCMQnrIvTMhI+5S5XZXRqN0G0RRPbNZ1k1s4iJjyz2N1AS78n5WaSkWLHdzmP+vDa8YkWXRTGMrFQI7j+g+ZiXAnPNR/Lgkt94Iw01oG1DSzTKK/AcXUgRw3lDpovxn7l5JdMJ7AzpyWhfGtie3F2UDVuqjQBh0Y8MLdJBHreYDrgrgQdp+vNF3jjoKvZ6t4FFkuwnOZF5zSGYeq9BVz57pmHxhj6Sx1M58kSeoCSO9sOoN6EI4QzKevhA=",
+      "sig": "6pEObVZwQjCw7PHohsNekkS+YL4z8rvQVFaMoO1bbGMNoyR3ThAHyfCz9H1yrcZfr8z9e+C6IFRaLW+YKeWHBQ==",
+      "K": "E2yY9FQf/4tH9LdkRMdhggqpmz1Lwr69yvJ5tC7mWaA=",
+      "sigPub": "jt4cnXq2FT7Cd8AOcjMuL7XE154R9Yf/KH1pScv8W/o=",
+      "unterhaltung": "MTPgDK48qjjSa2CpopLcLQ==",
+      "epoche": 0,
+      "absender": "7",
+      "grund": "signatur"
+    },
+    {
+      "name": "Signiert von B, Absender A",
+      "kopf": "ATEz4AyuPKo40mtgqaKS3C0AAAAAAAE3KDla+qr8BsFu6IeJaD1DdwAAAAAAAAABvj4u0aDdDKwPqAtGMWX9VgAAAZq8jclkAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGkBSEoLAyjbIdV5KA==",
+      "geheim": "0+e1TU60Q8FpK/bfVns/g/lWXagtF1CSPZ6lx5S6ATF3syEadZbHIpVH8kvFlzUwQJDIbLwFemkWwpXC+tGLDukUKHKCfoEefbHgVyrYi83nJ+UV/UXOl+M2ZpKwn6Qd/aQpJex22eGvallPR4t5izDZsrczcty5h7ensLLrHKDciNMAXwxPhUB53OfQrZ3xGX9uxNlNZi0uQgm18cghqgMRuZDJV+HOY47Fndx/eV1PF/IH5yiDEegiL91Tl9rY5hAIXA/O8JiK0S06Tm0mlhecO+R8vGw89jVsVdDwCMWR/YfC4B/dAkMd9+NAnlDvbLH6tmBj5270dCThKinLWNT8wgVuluHfSNLLYqvdcE8=",
+      "sig": "eGv9qHO5eN04Aud94+Do2kiCcBl73x9T4r4U4icJytDHzo/MU96X+4w3+JQBtOGHxzjy989fc8dzINi7qqueAg==",
+      "K": "E2yY9FQf/4tH9LdkRMdhggqpmz1Lwr69yvJ5tC7mWaA=",
+      "sigPub": "jt4cnXq2FT7Cd8AOcjMuL7XE154R9Yf/KH1pScv8W/o=",
+      "unterhaltung": "MTPgDK48qjjSa2CpopLcLQ==",
+      "epoche": 0,
+      "absender": "7",
+      "grund": "signatur"
+    },
+    {
+      "name": "Andere Epoche erwartet",
+      "kopf": "ATEz4AyuPKo40mtgqaKS3C0AAAAAAAE3KDla+qr8BsFu6IeJaD1DdwAAAAAAAAABGDP9GgzVSYd+FCFNRgvF1AAAAZq8jclkAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHi/t1gVzrY3+XsNug==",
+      "geheim": "6NKvOpscr5EwHBRn1xa0bpg5w69OBKldhG65igdf8OWoAcfG5+ss1Uzca2MNzhWijxLSL+QLjUWPwHlPNOd23TB4G/RhGLjyXwRNQPte1pZGLkuPZYCMQnrIvTMhI+5S5XZXRqN0G0RRPbNZ1k1s4iJjyz2N1AS78n5WaSkWLHdzmP+vDa8YkWXRTGMrFQI7j+g+ZiXAnPNR/Lgkt94Iw01oG1DSzTKK/AcXUgRw3lDpovxn7l5JdMJ7AzpyWhfGtie3F2UDVuqjQBh0Y8MLdJBHreYDrgrgQdp+vNF3jjoKvZ6t4FFkuwnOZF5zSGYeq9BVz57pmHxhj6Sx1M58kSeoCSO9sOoN6EI4QzKevhA=",
+      "sig": "6pEObVZwQjCw7PHohsNekkS+YL4z8rvQVFaMoO1bbGMNoyR3ThAHyfCz9H1yrcZfr8z9e+C6IFRaLW+YKeWHBQ==",
+      "K": "E2yY9FQf/4tH9LdkRMdhggqpmz1Lwr69yvJ5tC7mWaA=",
+      "sigPub": "jt4cnXq2FT7Cd8AOcjMuL7XE154R9Yf/KH1pScv8W/o=",
+      "unterhaltung": "MTPgDK48qjjSa2CpopLcLQ==",
+      "epoche": 1,
+      "absender": "7",
+      "grund": "epoche"
+    },
+    {
+      "name": "Anderer Absender erwartet",
+      "kopf": "ATEz4AyuPKo40mtgqaKS3C0AAAAAAAIxMtAZWYQ1NGFwUzBmvioWCAkAAAAAAAAAAVNS55e+TuNjpXA2mz3GbO8AAAGavI3JZAAAAZrBtCUAAAAAAAAAAAAAAAAAAAAAAADe/2sdrlVUfxFEV1M=",
+      "geheim": "lR2SGmr7CcBiWeo0KuHs4DQ4NgNL43+lMlMNPDebur6exgfLjt4AouJDdl0Fhj6JCwpkMvlS93RxfrdJcERxgCIxv8juV1oDKvIk2jTkW/xzfIvhI9akJ6W/QGtX2AkSGFTi0+w4A5EhoxVaJU1W36m77VGuIniCZa4Gpz0NFGFkh4osPBgtat3I3RPJUTxwXr6YdRl4sN8WB8Bc03q70Kl8qFgN84eRT5xHtwk2w4mCX5h5d6YhDpAxYzCh/2jOiG0hW+kNomnZdQQjRZPjDHAKx5L71IqpO13CIFNIO9Vjs21WLKvpqCQdzy7nILId9nSz8oRiz0iJpxMd6eG3tlFNXWD+68vgxr7lmJlrU30=",
+      "sig": "KfsFZ76SEpwbxh4YyUXewBt8azLrSI4WR83dc550qXb0fM6C+uw9lpCxW6JbQbhXYEkJYa7APwsF0tG8u4DkCw==",
+      "K": "E2yY9FQf/4tH9LdkRMdhggqpmz1Lwr69yvJ5tC7mWaA=",
+      "sigPub": "0tr/bXDDsyPKoZ6opbCaexDLkUhUDmbegjdCohFk5kU=",
+      "unterhaltung": "MTPgDK48qjjSa2CpopLcLQ==",
+      "epoche": 0,
+      "absender": "7",
+      "grund": "absender"
+    },
+    {
+      "name": "Falscher Schlüssel der Epoche",
+      "kopf": "ATEz4AyuPKo40mtgqaKS3C0AAAAAAAE3KDla+qr8BsFu6IeJaD1DdwAAAAAAAAABGDP9GgzVSYd+FCFNRgvF1AAAAZq8jclkAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHi/t1gVzrY3+XsNug==",
+      "geheim": "6NKvOpscr5EwHBRn1xa0bpg5w69OBKldhG65igdf8OWoAcfG5+ss1Uzca2MNzhWijxLSL+QLjUWPwHlPNOd23TB4G/RhGLjyXwRNQPte1pZGLkuPZYCMQnrIvTMhI+5S5XZXRqN0G0RRPbNZ1k1s4iJjyz2N1AS78n5WaSkWLHdzmP+vDa8YkWXRTGMrFQI7j+g+ZiXAnPNR/Lgkt94Iw01oG1DSzTKK/AcXUgRw3lDpovxn7l5JdMJ7AzpyWhfGtie3F2UDVuqjQBh0Y8MLdJBHreYDrgrgQdp+vNF3jjoKvZ6t4FFkuwnOZF5zSGYeq9BVz57pmHxhj6Sx1M58kSeoCSO9sOoN6EI4QzKevhA=",
+      "sig": "6pEObVZwQjCw7PHohsNekkS+YL4z8rvQVFaMoO1bbGMNoyR3ThAHyfCz9H1yrcZfr8z9e+C6IFRaLW+YKeWHBQ==",
+      "K": "3fVfJhB7NrTPYsutuHL62H8k3K5tf3bVKmKCs/hyWWI=",
+      "sigPub": "jt4cnXq2FT7Cd8AOcjMuL7XE154R9Yf/KH1pScv8W/o=",
+      "unterhaltung": "MTPgDK48qjjSa2CpopLcLQ==",
+      "epoche": 0,
+      "absender": "7",
+      "grund": "aead"
+    },
+    {
+      "name": "Auffüllung fehlt",
+      "kopf": "ATEz4AyuPKo40mtgqaKS3C0AAAAAAAE3KDla+qr8BsFu6IeJaD1DdwAAAAAAAAABfaA0q9f7vItrHejEgAkTPgAAAZq8jclkAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABobfl0XVOUn5OMIjg==",
+      "geheim": "scUggq9/3fMf18CyvrypFKS/y8YgaQIZd7ETPGSXZ5EtTpgaRJkRfPmr5Gnj2qm/w5lSLM7ke52QGZEFqxW04m026QzMxQToJrDfRuvcSLG74u6MNsSbEbRj0zbaIws45zO7cCPe9/NgiZ6xzGWLs3/SF6VsU8+5tAAebhDOaFl8F0/CVWQ92XuHbhbhK4lyaa701cwXEXGpl3GEwMGPl+dYXvhoWZt0guytLxw3UyNqbuextvfAp71RFHQJkHG+TI65VWcanacjtaKRKsX+Zt18AHc0mK0ZCxJ8hoxPb0UI/UCEMQuEFmcv4QMNPLLbdGaQMJQuepmPbJpnyCOAwJow9sM+RKA0xiBXiNrTaC0=",
+      "sig": "HYzItpRzQyNk0rrwgOhJxgnkWdHCvKVt6xVbjTnnQ8UV53MS7SCp+1j94GQNAAYMHYM/yuXAM6zZRvXWfodoBA==",
+      "K": "E2yY9FQf/4tH9LdkRMdhggqpmz1Lwr69yvJ5tC7mWaA=",
+      "sigPub": "jt4cnXq2FT7Cd8AOcjMuL7XE154R9Yf/KH1pScv8W/o=",
+      "unterhaltung": "MTPgDK48qjjSa2CpopLcLQ==",
+      "epoche": 0,
+      "absender": "7",
+      "grund": "auffuellung"
+    },
+    {
+      "name": "Inhalt kein Objekt",
+      "kopf": "ATEz4AyuPKo40mtgqaKS3C0AAAAAAAE3KDla+qr8BsFu6IeJaD1DdwAAAAAAAAABj5qnXrhw2RWzt4g07VWiCgAAAZq8jclkAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABobfl0XVOUn5OMIjg==",
+      "geheim": "1IjnFeJHTaExj1wDmt4ez+biwMQbG12ly5Otgdmyu2XL5WQ5SyLHgUzj49JoCKf4Ftppoh6ZL6qyRjWkWJg/DsESSJB7yhJ98um0RLvhPMM44DghY4D82guB1kJQlX3qbCHRqfOufV4+zOcQhJ6mbOqLDc0M6tvJmq9SgFQUxjPKRdRny0Fcu46js02DTIAD8dydBRCbL06JSdHEJ51RjEl60SiAk+vLqT5xeIsA1xFRrSVusziANJBGtrnxd//KjDq3+7ihxZG+Nms2PtYXRe/FaH6ZdXJ7LpkCx2cMi1xfdwyAs6buX6sFlAbV1d1yXWcyIpkpKAuboRmPivOZoBfGMDTuSJYPz6la+Lpzz6k=",
+      "sig": "qSN9ySXqTGRwNRJ8D3ZcMxMy9f5UjJhS+cvK0MddRmBzWxxgnXr+GEyQqspWFC/F+gkgi+WA1bMJEXvjL1iKAQ==",
+      "K": "E2yY9FQf/4tH9LdkRMdhggqpmz1Lwr69yvJ5tC7mWaA=",
+      "sigPub": "jt4cnXq2FT7Cd8AOcjMuL7XE154R9Yf/KH1pScv8W/o=",
+      "unterhaltung": "MTPgDK48qjjSa2CpopLcLQ==",
+      "epoche": 0,
+      "absender": "7",
+      "grund": "inhalt"
+    }
+  ]
+}

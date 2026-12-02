@@ -1,12 +1,16 @@
 # Family Sync für Home Assistant
 
-Kalender und Einkaufslisten aus [Family Sync](https://family-sync.de) in Home Assistant.
+Kalender, Einkaufslisten und Nachrichten mit Ping aus [Family Sync](https://family-sync.de) in
+Home Assistant.
 
 - **Kalender**: Je Kalender der Familie eine Kalender-Entität mit der Farbe aus Family Sync.
   Serien löst der Server auf. Nur lesen.
 - **Einkaufslisten**: Je Liste eine To-do-Liste. Artikel eintragen, auch per Sprache, als
   gekauft abhaken, zurücknehmen, entfernen. Eingaben wie „2 l Milch und Toastbrot“ werden wie
   in den Apps zerlegt, gleiche offene Artikel zusammengelegt.
+- **Ping**: Home Assistant schreibt als „Zuhause“ Ende zu Ende verschlüsselt an Personen der
+  Familie oder an Gruppen, etwa aus einer Automation. Je Person eine Benachrichtigung, dazu die
+  Aktion `family_sync.ping_senden`. Nur, wenn Ping für die Familie eingeschaltet ist.
 
 ## Einrichten
 
@@ -35,11 +39,38 @@ und keine Kontakte. Der Admin trennt es auf der Seite Familie wieder.
 Eine Liste, die nur ihr Besitzer ändert („Nur ich ändere“), lässt in Home Assistant nur das
 Abhaken zu. Ist Einkauf für die Familie auf „nur lesen“ gestellt, sind alle Listen nur lesbar.
 
+## Ping
+
+- **An eine Person**: die Benachrichtigung „Ping an Anna“ oder die Aktion
+  `family_sync.ping_senden` mit `an: Anna` (Anzeigename oder Kontoname, auch mehrere). Jede
+  Person bekommt die Nachricht in ihrer eigenen Unterhaltung mit Zuhause.
+- **An eine Gruppe**: In den Optionen der Integration eine Gruppe mit Name und Personen anlegen.
+  Dann gibt es „Ping-Gruppe Eltern“ und `gruppe: Eltern` in der Aktion. Wer die Gruppe in der App
+  verlässt, ist auch in den Optionen nicht mehr gewählt.
+- Höchstens 30 Nachrichten je Stunde an dieselbe Unterhaltung.
+- **Geänderter Schlüssel**: Richtet eine Person Ping neu ein, meldet Home Assistant das unter
+  Reparaturen. Frag die Person, bevor du bestätigst. Bis dahin bekommt sie nichts von Zuhause.
+- **Neu einrichten**: Wird die Integration entfernt und neu eingerichtet, beginnt Zuhause neue
+  Unterhaltungen. Die alten bleiben bei den Menschen.
+
+```yaml
+action: family_sync.ping_senden
+data:
+  an: [Anna, Ben]
+  titel: Waschmaschine
+  text: ist fertig
+```
+
 ## Datenschutz
 
 Was Home Assistant zeigt, sieht jeder vor dem Bildschirm. Wer in Home Assistant einen
 Sprachdienst in der Cloud nutzt, schickt diktierte Artikel dorthin. Die Diagnose nennt nie das
 Token.
+
+Den Schlüssel für Ping erzeugt Home Assistant selbst. Er liegt im Speicher von Home Assistant
+und damit in jeder Sicherung, nicht beim Server. Wer eine Sicherung hat, kann lesen, was an
+Zuhause ging, und als Zuhause schreiben, mehr nicht. Klartext von Nachrichten speichert Home
+Assistant nicht. Beim Entfernen der Integration wird der Schlüssel gelöscht.
 
 ## Entwicklung
 
@@ -60,4 +91,6 @@ Lizenz: Apache 2.0.
 Calendars and shopping lists from Family Sync in Home Assistant. Install through HACS as a
 custom repository, add the **Family Sync** integration and have the family admin confirm the
 code shown in Home Assistant. Calendars are read only. Shopping lists can be added to and
-checked off; checking off marks an item as bought.
+checked off; checking off marks an item as bought. With Ping enabled for the family, Home
+Assistant writes end-to-end encrypted messages as “Home” to people (one notify entity each, or
+the `family_sync.ping_senden` action) and to groups set up in the integration options.

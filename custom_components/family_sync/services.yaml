@@ -1,0 +1,24 @@
+ping_senden:
+  fields:
+    an:
+      example: anna
+      selector:
+        text:
+          multiple: true
+    gruppe:
+      example: Eltern
+      selector:
+        text:
+    text:
+      required: true
+      example: Die Waschmaschine ist fertig.
+      selector:
+        text:
+          multiline: true
+    titel:
+      selector:
+        text:
+    config_entry_id:
+      selector:
+        config_entry:
+          integration: family_sync

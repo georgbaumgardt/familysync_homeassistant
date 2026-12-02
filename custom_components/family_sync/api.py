@@ -1,8 +1,9 @@
 """Die Schnittstelle des Servers für Home Assistant (docs/SYNC-PROTOKOLL.md Abschnitt 49).
 
 Nur die Pfade, die ein Token der Art `haus` darf: Gerätecode, `GET /v0/me`, `POST /v0/logout`,
-`GET /v0/wait`, `GET /v0/people`, `GET /v0/haus/kalender`, `GET /v0/haus/termine` und
-`pull`/`push` unter `/v0/einkauf/`.
+`GET /v0/wait`, `GET /v0/people`, `GET /v0/haus/kalender`, `GET /v0/haus/termine`,
+`pull`/`push` unter `/v0/einkauf/` und seit H3 die Pfade von Ping für Karten, Unterhaltungen,
+Epochen und Nachrichten (ping/docs/PING-PROTOKOLL.md Abschnitte 8 und 12).
 """
 
 from __future__ import annotations
@@ -129,7 +130,7 @@ class FamilySyncApi:
         _, daten = await self._anfrage("GET", "/v0/people")
         return {p["user"]: p.get("display") or p["user"] for p in daten.get("people", [])}
 
-    async def warten(self, seq: str | None, einkauf: str | None) -> dict[str, Any]:
+    async def warten(self, seq: str | None, einkauf: str | None, ping: str | None = None) -> dict[str, Any]:
         """Wartet bis zu 25 Sekunden auf eine Änderung (Abschnitt 21)."""
         params: dict[str, str] = {}
         if seq is not None:
@@ -137,6 +138,8 @@ class FamilySyncApi:
             params["timeout"] = str(WARTEN_S)
         if einkauf is not None:
             params["einkauf"] = einkauf
+        if ping is not None:
+            params["ping"] = ping
         _, daten = await self._anfrage("GET", "/v0/wait", params=params, zeit=WARTEN_S + 15)
         return daten
 
@@ -168,5 +171,47 @@ class FamilySyncApi:
     async def einkauf_push(self, space: str, changes: list[dict[str, Any]]) -> dict[str, Any]:
         _, daten = await self._anfrage(
             "POST", f"/v0/einkauf/{quote(space, safe='')}/push", {"changes": changes}
+        )
+        return daten
+
+    # Ping (ping/docs/PING-PROTOKOLL.md Abschnitt 8)
+
+    async def ping_karte(self) -> dict[str, Any]:
+        """Die eigenen Karten. `404 karte` ohne Karte, `404 not-found` ohne Ping."""
+        _, daten = await self._anfrage("GET", "/v0/ping/card")
+        return daten
+
+    async def ping_karte_ablegen(self, body: dict[str, Any]) -> None:
+        await self._anfrage("PUT", "/v0/ping/card", body)
+
+    async def ping_karten(self, familie: str) -> list[dict[str, Any]]:
+        _, daten = await self._anfrage("GET", "/v0/ping/cards", params={"family": familie})
+        return daten.get("konten", [])
+
+    async def ping_unterhaltungen(self) -> list[dict[str, Any]]:
+        _, daten = await self._anfrage("GET", "/v0/ping/conv")
+        return daten.get("unterhaltungen", [])
+
+    async def ping_anlegen(self, body: dict[str, Any]) -> None:
+        await self._anfrage("POST", "/v0/ping/conv", body)
+
+    async def ping_epoche(self, conv: str, body: dict[str, Any]) -> None:
+        await self._anfrage("POST", f"/v0/ping/conv/{conv}/epoch", body)
+
+    async def ping_epochen(self, conv: str, ab: int) -> list[dict[str, Any]]:
+        _, daten = await self._anfrage("GET", f"/v0/ping/conv/{conv}/epochs", params={"from": str(ab)})
+        return daten.get("epochen", [])
+
+    async def ping_conv_karten(self, conv: str) -> list[dict[str, Any]]:
+        _, daten = await self._anfrage("GET", f"/v0/ping/conv/{conv}/cards")
+        return daten.get("karten", [])
+
+    async def ping_senden(self, conv: str, body: dict[str, Any]) -> dict[str, Any]:
+        _, daten = await self._anfrage("POST", f"/v0/ping/conv/{conv}/msg", body)
+        return daten or {}
+
+    async def ping_nachrichten(self, conv: str, nach: int) -> dict[str, Any]:
+        _, daten = await self._anfrage(
+            "GET", f"/v0/ping/conv/{conv}/msg", params={"after": str(nach), "limit": "200"}
         )
         return daten

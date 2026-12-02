@@ -1,0 +1,411 @@
+{
+  "karten": [
+    "AAxQSU5HLUtBUlRFLTEAATcAAAAAjt4cnXq2FT7Cd8AOcjMuL7XE154R9Yf/KH1pScv8W/rJc3BOKmFVr/TUAnfe4QQCDMx7/xXqcioCb+Zd5/FeVgAAAZq8jckAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+    "AAxQSU5HLUtBUlRFLTEAAjEyAAAAANLa/21ww7MjyqGeqKWwmnsQy5FIVA5m3oI3QqIRZOZFMbjEdTUWywyLkjw9M4oSCUnbLdKhFJOCTeEmFSbvVXEAAAGavI3JAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+    "AAxQSU5HLUtBUlRFLTEAAjMwAAAAABwBCJUVRbE68xCRGeByk/7VXE9JCcAAXn1ikodwzD2nw1T16Ni/ThrbTCFA1ueECLUzdtEQXvpjgFino8rF62cAAAGavI3JAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+    "AAxQSU5HLUtBUlRFLTEAATcAAAABqBWWUcp40bzJGF8e3jWHTNYAFP++Skkv+lKek+Gw28OGFtBb3NTUJ2vhFzE1eM0hSlLgpmDVI5PXmpBWwa2RHAAAAZq8jckDqyXa0XLIlO42K0bkxxatWgWnI+lp8aLGXCZvk5YwSaU=",
+    "AAxQSU5HLUtBUlRFLTEAAjEyAAAAADIlzl7s6//aqpBkcpBmOl4jvNfmfadX2Cu9eaROdis3FkOs6/TzbdgQcqVF7AU4e0e+zb9CHQJ+AYkoYeiBoTwAAAGavI3JBAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+  ],
+  "nachfolger": [
+    {
+      "alt": "qyXa0XLIlO42K0bkxxatWgWnI+lp8aLGXCZvk5YwSaU=",
+      "neu": "6EjsE6Xgp2K/z7Ap7ncu/GuHeUArr/xYoGW0FaFBxl0="
+    }
+  ],
+  "gueltig": [
+    {
+      "name": "Epoche 0, von A, geöffnet von B",
+      "blatt": "AA1QSU5HLUVQT0NIRS0xMTPgDK48qjjSa2CpopLcLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABN6sl2tFyyJTuNitG5McWrVoFpyPpafGixlwmb5OWMEmlAAIAAjEyCvJdbTIj1HPQ2HnVY3SbDH2+FyGtfOXJLt6X+/WuREoAATerJdrRcsiU7jYrRuTHFq1aBacj6WnxosZcJm+TljBJpeIGFX2KZNIiFhhb1ggIkoYJrLT2+6XNVSxO0k9h+yHjAAABmryNyQo=",
+      "sig": "k4qF7F7XXrDTQSpGp/2tNNC8yRogTKIF5/VNzQZn9JnYgFcca3jjZ+J9wMTvXQNN/b9pfVCosvC+ImmZED6ODg==",
+      "hash": "sz0gd512yTKv951sB1Mme2aisler4IZsCge+gLO9xtU=",
+      "brief": {
+        "enc": "JAAOvEDjagApF/8Bz6t9CpgxuOFEf9h3HtTfNnMIykU=",
+        "ct": "roT7u8MfG3ZOi7FS9ZdyKph6iqJoDgAr7ZTB8QlMSV5l/TkQLf6FO56f//SD/ed9"
+      },
+      "ich": "12",
+      "eigene": [
+        {
+          "fingerabdruck": "CvJdbTIj1HPQ2HnVY3SbDH2+FyGtfOXJLt6X+/WuREo=",
+          "dhSecret": "n1mlqvYKKKZkhkBoYrK3TxePnNoQrXhLJQdSigV40+o="
+        }
+      ],
+      "voriges": null,
+      "K": "E2yY9FQf/4tH9LdkRMdhggqpmz1Lwr69yvJ5tC7mWaA="
+    },
+    {
+      "name": "Epoche 0, von A, geöffnet von A",
+      "blatt": "AA1QSU5HLUVQT0NIRS0xMTPgDK48qjjSa2CpopLcLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABN6sl2tFyyJTuNitG5McWrVoFpyPpafGixlwmb5OWMEmlAAIAAjEyCvJdbTIj1HPQ2HnVY3SbDH2+FyGtfOXJLt6X+/WuREoAATerJdrRcsiU7jYrRuTHFq1aBacj6WnxosZcJm+TljBJpeIGFX2KZNIiFhhb1ggIkoYJrLT2+6XNVSxO0k9h+yHjAAABmryNyQo=",
+      "sig": "k4qF7F7XXrDTQSpGp/2tNNC8yRogTKIF5/VNzQZn9JnYgFcca3jjZ+J9wMTvXQNN/b9pfVCosvC+ImmZED6ODg==",
+      "hash": "sz0gd512yTKv951sB1Mme2aisler4IZsCge+gLO9xtU=",
+      "brief": {
+        "enc": "aKOiFrKwgc4bwr+XanEricC8JrW8YtlI/hu0QeVLzBg=",
+        "ct": "Hii2hvYGD3fsC+ZtmUi4ySr+qV14x7xcq665Y+8UQisSvBWHHFrClurpX5sKovqS"
+      },
+      "ich": "7",
+      "eigene": [
+        {
+          "fingerabdruck": "qyXa0XLIlO42K0bkxxatWgWnI+lp8aLGXCZvk5YwSaU=",
+          "dhSecret": "2iywcpmm8pjC7stUsBmi+9LBdef8Sk4UOQAMGHHkZfo="
+        }
+      ],
+      "voriges": null,
+      "K": "E2yY9FQf/4tH9LdkRMdhggqpmz1Lwr69yvJ5tC7mWaA="
+    },
+    {
+      "name": "Epoche 1, von B, C kommt dazu, geöffnet von C",
+      "blatt": "AA1QSU5HLUVQT0NIRS0xMTPgDK48qjjSa2CpopLcLQAAAAGzPSB3nXbJMq/3nWwHUyZ7ZqKyV6vghmwKB76As73G1QACMTIK8l1tMiPUc9DYedVjdJsMfb4XIa185cku3pf79a5ESgADAAIxMgryXW0yI9Rz0Nh51WN0mwx9vhchrXzlyS7el/v1rkRKAAIzMMncVFJn4qkRUgMpwEF//B1Y/u89WOgQOKD4wfxUU+1bAAE3qyXa0XLIlO42K0bkxxatWgWnI+lp8aLGXCZvk5YwSaWF9EmZO9KG1UQBjERPx+EfZxXMFwvif+jvgalwt6JWQQAAAZq8jckU",
+      "sig": "Tl3QcSGQx2o3vdjqWdZmzeLtAq3hAzXK4NEDF7peL71bGMIKemLVa/09+okgKZXuslxaj7wQoQmfibjkV4YJAg==",
+      "hash": "gzNn7RRXSFe3nqNEdKZD5BUJzuHqvUu95XYxLJ0PccQ=",
+      "brief": {
+        "enc": "W4hjuxgU9KFLS0Uu4Z6au47A78SlkHXYqiOxTAj411M=",
+        "ct": "njHjFW7WjV2t1F3MtQx1H3UGI3nk8DDZcPLaF8p/2WCeP7SQl0cxVBpMrSw/Z3gM"
+      },
+      "ich": "30",
+      "eigene": [
+        {
+          "fingerabdruck": "ydxUUmfiqRFSAynAQX/8HVj+7z1Y6BA4oPjB/FRT7Vs=",
+          "dhSecret": "jQRLfbzjrEeNlva8udGbhCMoZ6Rggso/xVGqrO0BmTU="
+        }
+      ],
+      "voriges": {
+        "hash": "sz0gd512yTKv951sB1Mme2aisler4IZsCge+gLO9xtU=",
+        "bytes": "AA1QSU5HLUVQT0NIRS0xMTPgDK48qjjSa2CpopLcLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABN6sl2tFyyJTuNitG5McWrVoFpyPpafGixlwmb5OWMEmlAAIAAjEyCvJdbTIj1HPQ2HnVY3SbDH2+FyGtfOXJLt6X+/WuREoAATerJdrRcsiU7jYrRuTHFq1aBacj6WnxosZcJm+TljBJpeIGFX2KZNIiFhhb1ggIkoYJrLT2+6XNVSxO0k9h+yHjAAABmryNyQo="
+      },
+      "K": "3fVfJhB7NrTPYsutuHL62H8k3K5tf3bVKmKCs/hyWWI="
+    },
+    {
+      "name": "Ersteller mit Nachfolgekarte",
+      "blatt": "AA1QSU5HLUVQT0NIRS0xMTPgDK48qjjSa2CpopLcLQAAAAGzPSB3nXbJMq/3nWwHUyZ7ZqKyV6vghmwKB76As73G1QABN+hI7BOl4Kdiv8+wKe53Lvxrh3lAK6/8WKBltBWhQcZdAAIAAjEyCvJdbTIj1HPQ2HnVY3SbDH2+FyGtfOXJLt6X+/WuREoAATfoSOwTpeCnYr/PsCnudy78a4d5QCuv/FigZbQVoUHGXT462C3wNO5hNY0CiA6TvqsJxhDavI2BUfiPa9WIfqCRAAABmryNyRc=",
+      "sig": "DXL8ttIE6rXII/wOx2oajMJ0iltnduA6Oxg2HMQeXmoScqLOfaV31FuczYaUv7yMgNsOR5mRFqGBfdsyeIP1CQ==",
+      "hash": "SHXRKsyDryGlMO2hZd/7fLXhcKqBf8NSAX+QWgfiHwU=",
+      "brief": {
+        "enc": "4THZcZrzC+fN95oShmo89IDHXC9sLjL+WehRKUujpCA=",
+        "ct": "P28NUKrlcS19Jm6JjkK+KasDy3DHBietzT8Iy4Z0eeFzF05xW/WMjNpT5dKcLYGG"
+      },
+      "ich": "12",
+      "eigene": [
+        {
+          "fingerabdruck": "CvJdbTIj1HPQ2HnVY3SbDH2+FyGtfOXJLt6X+/WuREo=",
+          "dhSecret": "n1mlqvYKKKZkhkBoYrK3TxePnNoQrXhLJQdSigV40+o="
+        }
+      ],
+      "voriges": {
+        "hash": "sz0gd512yTKv951sB1Mme2aisler4IZsCge+gLO9xtU=",
+        "bytes": "AA1QSU5HLUVQT0NIRS0xMTPgDK48qjjSa2CpopLcLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABN6sl2tFyyJTuNitG5McWrVoFpyPpafGixlwmb5OWMEmlAAIAAjEyCvJdbTIj1HPQ2HnVY3SbDH2+FyGtfOXJLt6X+/WuREoAATerJdrRcsiU7jYrRuTHFq1aBacj6WnxosZcJm+TljBJpeIGFX2KZNIiFhhb1ggIkoYJrLT2+6XNVSxO0k9h+yHjAAABmryNyQo="
+      },
+      "K": "ScxQoG+0PgvVeaY4HBBRwoD4mdhSl5DjQAl0HSScZz4="
+    },
+    {
+      "name": "Alte Epoche nach Schlüssel erneuern",
+      "blatt": "AA1QSU5HLUVQT0NIRS0xMTPgDK48qjjSa2CpopLcLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABN6sl2tFyyJTuNitG5McWrVoFpyPpafGixlwmb5OWMEmlAAIAAjEyCvJdbTIj1HPQ2HnVY3SbDH2+FyGtfOXJLt6X+/WuREoAATerJdrRcsiU7jYrRuTHFq1aBacj6WnxosZcJm+TljBJpeIGFX2KZNIiFhhb1ggIkoYJrLT2+6XNVSxO0k9h+yHjAAABmryNyQo=",
+      "sig": "k4qF7F7XXrDTQSpGp/2tNNC8yRogTKIF5/VNzQZn9JnYgFcca3jjZ+J9wMTvXQNN/b9pfVCosvC+ImmZED6ODg==",
+      "hash": "sz0gd512yTKv951sB1Mme2aisler4IZsCge+gLO9xtU=",
+      "brief": {
+        "enc": "aKOiFrKwgc4bwr+XanEricC8JrW8YtlI/hu0QeVLzBg=",
+        "ct": "Hii2hvYGD3fsC+ZtmUi4ySr+qV14x7xcq665Y+8UQisSvBWHHFrClurpX5sKovqS"
+      },
+      "ich": "7",
+      "eigene": [
+        {
+          "fingerabdruck": "6EjsE6Xgp2K/z7Ap7ncu/GuHeUArr/xYoGW0FaFBxl0=",
+          "dhSecret": "fo1q5VBrsCE3lIjVrZunAIlldykOT/hJ/g1g05U8+Do="
+        },
+        {
+          "fingerabdruck": "qyXa0XLIlO42K0bkxxatWgWnI+lp8aLGXCZvk5YwSaU=",
+          "dhSecret": "2iywcpmm8pjC7stUsBmi+9LBdef8Sk4UOQAMGHHkZfo="
+        }
+      ],
+      "voriges": null,
+      "K": "E2yY9FQf/4tH9LdkRMdhggqpmz1Lwr69yvJ5tC7mWaA="
+    }
+  ],
+  "ungueltig": [
+    {
+      "name": "Ersteller war in der vorigen Epoche nicht Mitglied",
+      "blatt": "AA1QSU5HLUVQT0NIRS0xMTPgDK48qjjSa2CpopLcLQAAAAGzPSB3nXbJMq/3nWwHUyZ7ZqKyV6vghmwKB76As73G1QACMzDJ3FRSZ+KpEVIDKcBBf/wdWP7vPVjoEDig+MH8VFPtWwADAAIxMgryXW0yI9Rz0Nh51WN0mwx9vhchrXzlyS7el/v1rkRKAAIzMMncVFJn4qkRUgMpwEF//B1Y/u89WOgQOKD4wfxUU+1bAAE3qyXa0XLIlO42K0bkxxatWgWnI+lp8aLGXCZvk5YwSaW9L5ZDNlPBuuQkCKiFzhuRys1L+6yPlb+iZwjptsOCMgAAAZq8jckV",
+      "sig": "xjO6fYKGKvmCY2ovO38CVghR98mCyGwLyFFg6n7m9TvtHJPk6AuE0fkB+dMYuHT/2kSMtMkXB6BjFu9WYYA7Cg==",
+      "hash": "49mNfTmjLT9Avl2dDjeVW9eslPRTQMAdAN+RZ5ZyMG8=",
+      "brief": {
+        "enc": "jlYrttINn/gD04tL10TlWh5mr9sN5V2lLgG20bskSk4=",
+        "ct": "iMHjddKZ4liLMYW0V+wcfxdp3hqPXwcQjJ9xVS+eKC21niHJCc/meia1uWRY0k2Q"
+      },
+      "ich": "7",
+      "eigene": [
+        {
+          "fingerabdruck": "qyXa0XLIlO42K0bkxxatWgWnI+lp8aLGXCZvk5YwSaU=",
+          "dhSecret": "2iywcpmm8pjC7stUsBmi+9LBdef8Sk4UOQAMGHHkZfo="
+        }
+      ],
+      "voriges": {
+        "hash": "sz0gd512yTKv951sB1Mme2aisler4IZsCge+gLO9xtU=",
+        "bytes": "AA1QSU5HLUVQT0NIRS0xMTPgDK48qjjSa2CpopLcLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABN6sl2tFyyJTuNitG5McWrVoFpyPpafGixlwmb5OWMEmlAAIAAjEyCvJdbTIj1HPQ2HnVY3SbDH2+FyGtfOXJLt6X+/WuREoAATerJdrRcsiU7jYrRuTHFq1aBacj6WnxosZcJm+TljBJpeIGFX2KZNIiFhhb1ggIkoYJrLT2+6XNVSxO0k9h+yHjAAABmryNyQo="
+      },
+      "grund": "ersteller"
+    },
+    {
+      "name": "Server legt Epoche mit eigener Karte für ein Mitglied an",
+      "blatt": "AA1QSU5HLUVQT0NIRS0xMTPgDK48qjjSa2CpopLcLQAAAAGzPSB3nXbJMq/3nWwHUyZ7ZqKyV6vghmwKB76As73G1QACMTJudAU1vhh/ws9Ovp7UfcKA5RONGP77aaSi9o+y2K9iUgACAAIxMm50BTW+GH/Cz06+ntR9woDlE40Y/vtppKL2j7LYr2JSAAE3qyXa0XLIlO42K0bkxxatWgWnI+lp8aLGXCZvk5YwSaWQfEdiheCV9rF8zmxihfMHMkYpwe54TgVSoUnfaM2xEwAAAZq8jckW",
+      "sig": "ay+tC81mU5RdBnlbsemK9YUIA1fGBiNlcLBH8MiHnzkHeVjxUp72JrpmLPACFDs/XyB8kvmxjSf4po4+eHAYAg==",
+      "hash": "9tHLieCpVwR9REDkApQo4wvbs1mA3KRfu8mD9CoQ4B4=",
+      "brief": {
+        "enc": "kmaFuOmGErKmnwivnX3ZBYK1v8a4SOCyjCKe9i2QGF0=",
+        "ct": "c4jhKpY4h5miKz5uaIp5F+QPXhW40xY+VfAdzJIgh1S9fvwCdh2Bs1oz3ZzcTvfO"
+      },
+      "ich": "7",
+      "eigene": [
+        {
+          "fingerabdruck": "qyXa0XLIlO42K0bkxxatWgWnI+lp8aLGXCZvk5YwSaU=",
+          "dhSecret": "2iywcpmm8pjC7stUsBmi+9LBdef8Sk4UOQAMGHHkZfo="
+        }
+      ],
+      "voriges": {
+        "hash": "sz0gd512yTKv951sB1Mme2aisler4IZsCge+gLO9xtU=",
+        "bytes": "AA1QSU5HLUVQT0NIRS0xMTPgDK48qjjSa2CpopLcLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABN6sl2tFyyJTuNitG5McWrVoFpyPpafGixlwmb5OWMEmlAAIAAjEyCvJdbTIj1HPQ2HnVY3SbDH2+FyGtfOXJLt6X+/WuREoAATerJdrRcsiU7jYrRuTHFq1aBacj6WnxosZcJm+TljBJpeIGFX2KZNIiFhhb1ggIkoYJrLT2+6XNVSxO0k9h+yHjAAABmryNyQo="
+      },
+      "grund": "ersteller"
+    },
+    {
+      "name": "erstellerKarte passt nicht zur Liste",
+      "blatt": "AA1QSU5HLUVQT0NIRS0xMTPgDK48qjjSa2CpopLcLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABN8ncVFJn4qkRUgMpwEF//B1Y/u89WOgQOKD4wfxUU+1bAAIAAjEyCvJdbTIj1HPQ2HnVY3SbDH2+FyGtfOXJLt6X+/WuREoAATerJdrRcsiU7jYrRuTHFq1aBacj6WnxosZcJm+TljBJpeVyDJEqwlhVzFZn5wWbeEgHVSLKLZJL1LFlOKoepzeAAAABmryNyQw=",
+      "sig": "WoDWJkpESV9lahW0srh5qkI0/VqyY5kkTOeKTrOBFe7MJu9oQ4Esf/lZG/nfS6QS6GlDKj9axCqktw8+b8xVBQ==",
+      "hash": "dxSvrH+zWS74num64zkDmHUsxTVWNp3uqdOBZpxKPZ0=",
+      "brief": {
+        "enc": "Keev2b6gm8ogNSJoe6WX8+sKLF/KFtK0pyJ92CbhpQ0=",
+        "ct": "4Vc8JqgDGHE5iexIqg+xMTEZzoZO78BmQCUVLFPQhOK7UPJhCfB4A+iA2wPVqsCt"
+      },
+      "ich": "12",
+      "eigene": [
+        {
+          "fingerabdruck": "CvJdbTIj1HPQ2HnVY3SbDH2+FyGtfOXJLt6X+/WuREo=",
+          "dhSecret": "n1mlqvYKKKZkhkBoYrK3TxePnNoQrXhLJQdSigV40+o="
+        }
+      ],
+      "voriges": null,
+      "grund": "ersteller"
+    },
+    {
+      "name": "Brief einer anderen Epoche",
+      "blatt": "AA1QSU5HLUVQT0NIRS0xMTPgDK48qjjSa2CpopLcLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABN6sl2tFyyJTuNitG5McWrVoFpyPpafGixlwmb5OWMEmlAAIAAjEyCvJdbTIj1HPQ2HnVY3SbDH2+FyGtfOXJLt6X+/WuREoAATerJdrRcsiU7jYrRuTHFq1aBacj6WnxosZcJm+TljBJpeIGFX2KZNIiFhhb1ggIkoYJrLT2+6XNVSxO0k9h+yHjAAABmryNyQo=",
+      "sig": "k4qF7F7XXrDTQSpGp/2tNNC8yRogTKIF5/VNzQZn9JnYgFcca3jjZ+J9wMTvXQNN/b9pfVCosvC+ImmZED6ODg==",
+      "hash": "sz0gd512yTKv951sB1Mme2aisler4IZsCge+gLO9xtU=",
+      "brief": {
+        "enc": "4ZeaO57e1JMzLb+dVZSa9OEilU/PBdmMmoozGRp59w4=",
+        "ct": "I4SSryLQo9qeHrCogURfO1TL5ElmP0zJ4uI4pitU5BP4IySdO/1ZMy7JpC2MSo/o"
+      },
+      "ich": "12",
+      "eigene": [
+        {
+          "fingerabdruck": "CvJdbTIj1HPQ2HnVY3SbDH2+FyGtfOXJLt6X+/WuREo=",
+          "dhSecret": "n1mlqvYKKKZkhkBoYrK3TxePnNoQrXhLJQdSigV40+o="
+        }
+      ],
+      "voriges": null,
+      "grund": "aead"
+    },
+    {
+      "name": "Server versiegelt eigenen Schlüssel passend zum Blatt",
+      "blatt": "AA1QSU5HLUVQT0NIRS0xMTPgDK48qjjSa2CpopLcLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABN6sl2tFyyJTuNitG5McWrVoFpyPpafGixlwmb5OWMEmlAAIAAjEyCvJdbTIj1HPQ2HnVY3SbDH2+FyGtfOXJLt6X+/WuREoAATerJdrRcsiU7jYrRuTHFq1aBacj6WnxosZcJm+TljBJpeIGFX2KZNIiFhhb1ggIkoYJrLT2+6XNVSxO0k9h+yHjAAABmryNyQo=",
+      "sig": "k4qF7F7XXrDTQSpGp/2tNNC8yRogTKIF5/VNzQZn9JnYgFcca3jjZ+J9wMTvXQNN/b9pfVCosvC+ImmZED6ODg==",
+      "hash": "sz0gd512yTKv951sB1Mme2aisler4IZsCge+gLO9xtU=",
+      "brief": {
+        "enc": "1rmGem3qeKjZ0CQ+4Mf24HGFGcfsLjIRkmCtSc0B2R4=",
+        "ct": "yb+dBHntci1r7WNZDPvhZndbHhDIMlsKlorEk0dJIJSqupqn8pLGJvTdQwO8IrYt"
+      },
+      "ich": "12",
+      "eigene": [
+        {
+          "fingerabdruck": "CvJdbTIj1HPQ2HnVY3SbDH2+FyGtfOXJLt6X+/WuREo=",
+          "dhSecret": "n1mlqvYKKKZkhkBoYrK3TxePnNoQrXhLJQdSigV40+o="
+        }
+      ],
+      "voriges": null,
+      "grund": "bindung"
+    },
+    {
+      "name": "Signatur gekippt",
+      "blatt": "AA1QSU5HLUVQT0NIRS0xMTPgDK48qjjSa2CpopLcLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABN6sl2tFyyJTuNitG5McWrVoFpyPpafGixlwmb5OWMEmlAAIAAjEyCvJdbTIj1HPQ2HnVY3SbDH2+FyGtfOXJLt6X+/WuREoAATerJdrRcsiU7jYrRuTHFq1aBacj6WnxosZcJm+TljBJpeIGFX2KZNIiFhhb1ggIkoYJrLT2+6XNVSxO0k9h+yHjAAABmryNyQo=",
+      "sig": "k4qF7V7XXrDTQSpGp/2tNNC8yRogTKIF5/VNzQZn9JnYgFcca3jjZ+J9wMTvXQNN/b9pfVCosvC+ImmZED6ODg==",
+      "hash": "sz0gd512yTKv951sB1Mme2aisler4IZsCge+gLO9xtU=",
+      "brief": {
+        "enc": "JAAOvEDjagApF/8Bz6t9CpgxuOFEf9h3HtTfNnMIykU=",
+        "ct": "roT7u8MfG3ZOi7FS9ZdyKph6iqJoDgAr7ZTB8QlMSV5l/TkQLf6FO56f//SD/ed9"
+      },
+      "ich": "12",
+      "eigene": [
+        {
+          "fingerabdruck": "CvJdbTIj1HPQ2HnVY3SbDH2+FyGtfOXJLt6X+/WuREo=",
+          "dhSecret": "n1mlqvYKKKZkhkBoYrK3TxePnNoQrXhLJQdSigV40+o="
+        }
+      ],
+      "voriges": null,
+      "grund": "signatur"
+    },
+    {
+      "name": "Blatt gekippt",
+      "blatt": "AA1QSU5HLUVQT0NIRS0xMTPgDK48qjjSa2CpopLcLQAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABN6sl2tFyyJTuNitG5McWrVoFpyPpafGixlwmb5OWMEmlAAIAAjEyCvJdbTIj1HPQ2HnVY3SbDH2+FyGtfOXJLt6X+/WuREoAATerJdrRcsiU7jYrRuTHFq1aBacj6WnxosZcJm+TljBJpeIGFX2KZNIiFhhb1ggIkoYJrLT2+6XNVSxO0k9h+yHjAAABmryNyQo=",
+      "sig": "k4qF7F7XXrDTQSpGp/2tNNC8yRogTKIF5/VNzQZn9JnYgFcca3jjZ+J9wMTvXQNN/b9pfVCosvC+ImmZED6ODg==",
+      "hash": "sz0gd512yTKv951sB1Mme2aisler4IZsCge+gLO9xtU=",
+      "brief": {
+        "enc": "JAAOvEDjagApF/8Bz6t9CpgxuOFEf9h3HtTfNnMIykU=",
+        "ct": "roT7u8MfG3ZOi7FS9ZdyKph6iqJoDgAr7ZTB8QlMSV5l/TkQLf6FO56f//SD/ed9"
+      },
+      "ich": "12",
+      "eigene": [
+        {
+          "fingerabdruck": "CvJdbTIj1HPQ2HnVY3SbDH2+FyGtfOXJLt6X+/WuREo=",
+          "dhSecret": "n1mlqvYKKKZkhkBoYrK3TxePnNoQrXhLJQdSigV40+o="
+        }
+      ],
+      "voriges": null,
+      "grund": "signatur"
+    },
+    {
+      "name": "Vorgänger fehlt",
+      "blatt": "AA1QSU5HLUVQT0NIRS0xMTPgDK48qjjSa2CpopLcLQAAAAGzPSB3nXbJMq/3nWwHUyZ7ZqKyV6vghmwKB76As73G1QACMTIK8l1tMiPUc9DYedVjdJsMfb4XIa185cku3pf79a5ESgADAAIxMgryXW0yI9Rz0Nh51WN0mwx9vhchrXzlyS7el/v1rkRKAAIzMMncVFJn4qkRUgMpwEF//B1Y/u89WOgQOKD4wfxUU+1bAAE3qyXa0XLIlO42K0bkxxatWgWnI+lp8aLGXCZvk5YwSaWF9EmZO9KG1UQBjERPx+EfZxXMFwvif+jvgalwt6JWQQAAAZq8jckU",
+      "sig": "Tl3QcSGQx2o3vdjqWdZmzeLtAq3hAzXK4NEDF7peL71bGMIKemLVa/09+okgKZXuslxaj7wQoQmfibjkV4YJAg==",
+      "hash": "gzNn7RRXSFe3nqNEdKZD5BUJzuHqvUu95XYxLJ0PccQ=",
+      "brief": {
+        "enc": "W4hjuxgU9KFLS0Uu4Z6au47A78SlkHXYqiOxTAj411M=",
+        "ct": "njHjFW7WjV2t1F3MtQx1H3UGI3nk8DDZcPLaF8p/2WCeP7SQl0cxVBpMrSw/Z3gM"
+      },
+      "ich": "30",
+      "eigene": [
+        {
+          "fingerabdruck": "ydxUUmfiqRFSAynAQX/8HVj+7z1Y6BA4oPjB/FRT7Vs=",
+          "dhSecret": "jQRLfbzjrEeNlva8udGbhCMoZ6Rggso/xVGqrO0BmTU="
+        }
+      ],
+      "voriges": null,
+      "grund": "vorgaenger"
+    },
+    {
+      "name": "Epoche übersprungen",
+      "blatt": "AA1QSU5HLUVQT0NIRS0xMTPgDK48qjjSa2CpopLcLQAAAAKDM2ftFFdIV7eeo0R0pkPkFQnO4eq9S73ldjEsnQ9xxAABN6sl2tFyyJTuNitG5McWrVoFpyPpafGixlwmb5OWMEmlAAMAAjEyCvJdbTIj1HPQ2HnVY3SbDH2+FyGtfOXJLt6X+/WuREoAAjMwydxUUmfiqRFSAynAQX/8HVj+7z1Y6BA4oPjB/FRT7VsAATerJdrRcsiU7jYrRuTHFq1aBacj6WnxosZcJm+TljBJpWF+5I6uext6PJk76+1L63kljkz9rs8s3xZ7rCrgAE7VAAABmryNyR4=",
+      "sig": "8WU0iphQw8LWx4JV7AGFKdGZHuFEj0YI9P8p5UQ75Ak6aqdQp0iPC6NM3i1a4zCV1kIhPJ8DiTbYeDegP5zoAw==",
+      "hash": "2HMY8JEm0A9U2b60AcW3HurTePFvHGgsQ3cVKE4w6jQ=",
+      "brief": {
+        "enc": "mCCwMg/UQAW8izSsooAQ+iefWiT3OeMgilyQVVc1IWQ=",
+        "ct": "5zicNXC1dVXf4wxfwIn/A+PuPOpZGv8TyVEPSaqmiDGEwEAnay1j+0c7o2H3+KHi"
+      },
+      "ich": "30",
+      "eigene": [
+        {
+          "fingerabdruck": "ydxUUmfiqRFSAynAQX/8HVj+7z1Y6BA4oPjB/FRT7Vs=",
+          "dhSecret": "jQRLfbzjrEeNlva8udGbhCMoZ6Rggso/xVGqrO0BmTU="
+        }
+      ],
+      "voriges": {
+        "hash": "sz0gd512yTKv951sB1Mme2aisler4IZsCge+gLO9xtU=",
+        "bytes": "AA1QSU5HLUVQT0NIRS0xMTPgDK48qjjSa2CpopLcLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABN6sl2tFyyJTuNitG5McWrVoFpyPpafGixlwmb5OWMEmlAAIAAjEyCvJdbTIj1HPQ2HnVY3SbDH2+FyGtfOXJLt6X+/WuREoAATerJdrRcsiU7jYrRuTHFq1aBacj6WnxosZcJm+TljBJpeIGFX2KZNIiFhhb1ggIkoYJrLT2+6XNVSxO0k9h+yHjAAABmryNyQo="
+      },
+      "grund": "vorgaenger"
+    },
+    {
+      "name": "Eigener Fingerabdruck gehört nicht zu mir",
+      "blatt": "AA1QSU5HLUVQT0NIRS0xMTPgDK48qjjSa2CpopLcLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABN6sl2tFyyJTuNitG5McWrVoFpyPpafGixlwmb5OWMEmlAAIAAjEyydxUUmfiqRFSAynAQX/8HVj+7z1Y6BA4oPjB/FRT7VsAATerJdrRcsiU7jYrRuTHFq1aBacj6WnxosZcJm+TljBJpYyYoTehJ362aD99hZ7fgT5Jxf6okKZ/uHjNfACmr/OWAAABmryNyQs=",
+      "sig": "UWCBsyZM+Q98+aOwfFyyYD09NhbS23F4FgHtDQnAMxMgBg+Nf5TYnj3Lg7KTNt3JG/cR5tnUmceS8HyFUKmIBg==",
+      "hash": "mk6VVizuhWfXWjDrOm+fvR9KDL4sVyWO4FQAlALLMeo=",
+      "brief": {
+        "enc": "WaMqO6v4ir16YWe+ajOhgE/4rZI8J3hQ4pOB7v1/IEU=",
+        "ct": "+V5CQgpb8OgxYrMqjwMH3MlTPa5bDkpc08Jyf22S8LCvvuwLv5ty8w5AIQzelGpk"
+      },
+      "ich": "12",
+      "eigene": [
+        {
+          "fingerabdruck": "CvJdbTIj1HPQ2HnVY3SbDH2+FyGtfOXJLt6X+/WuREo=",
+          "dhSecret": "n1mlqvYKKKZkhkBoYrK3TxePnNoQrXhLJQdSigV40+o="
+        }
+      ],
+      "voriges": null,
+      "grund": "mitglied"
+    },
+    {
+      "name": "Nicht Mitglied",
+      "blatt": "AA1QSU5HLUVQT0NIRS0xMTPgDK48qjjSa2CpopLcLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABN6sl2tFyyJTuNitG5McWrVoFpyPpafGixlwmb5OWMEmlAAIAAjEyCvJdbTIj1HPQ2HnVY3SbDH2+FyGtfOXJLt6X+/WuREoAATerJdrRcsiU7jYrRuTHFq1aBacj6WnxosZcJm+TljBJpeIGFX2KZNIiFhhb1ggIkoYJrLT2+6XNVSxO0k9h+yHjAAABmryNyQo=",
+      "sig": "k4qF7F7XXrDTQSpGp/2tNNC8yRogTKIF5/VNzQZn9JnYgFcca3jjZ+J9wMTvXQNN/b9pfVCosvC+ImmZED6ODg==",
+      "hash": "sz0gd512yTKv951sB1Mme2aisler4IZsCge+gLO9xtU=",
+      "brief": {
+        "enc": "JAAOvEDjagApF/8Bz6t9CpgxuOFEf9h3HtTfNnMIykU=",
+        "ct": "roT7u8MfG3ZOi7FS9ZdyKph6iqJoDgAr7ZTB8QlMSV5l/TkQLf6FO56f//SD/ed9"
+      },
+      "ich": "30",
+      "eigene": [
+        {
+          "fingerabdruck": "ydxUUmfiqRFSAynAQX/8HVj+7z1Y6BA4oPjB/FRT7Vs=",
+          "dhSecret": "jQRLfbzjrEeNlva8udGbhCMoZ6Rggso/xVGqrO0BmTU="
+        }
+      ],
+      "voriges": null,
+      "grund": "mitglied"
+    }
+  ],
+  "ohneBrief": {
+    "gueltig": [
+      {
+        "name": "Epoche 0, C war nicht dabei",
+        "blatt": "AA1QSU5HLUVQT0NIRS0xMTPgDK48qjjSa2CpopLcLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABN6sl2tFyyJTuNitG5McWrVoFpyPpafGixlwmb5OWMEmlAAIAAjEyCvJdbTIj1HPQ2HnVY3SbDH2+FyGtfOXJLt6X+/WuREoAATerJdrRcsiU7jYrRuTHFq1aBacj6WnxosZcJm+TljBJpeIGFX2KZNIiFhhb1ggIkoYJrLT2+6XNVSxO0k9h+yHjAAABmryNyQo=",
+        "sig": "k4qF7F7XXrDTQSpGp/2tNNC8yRogTKIF5/VNzQZn9JnYgFcca3jjZ+J9wMTvXQNN/b9pfVCosvC+ImmZED6ODg==",
+        "voriges": null,
+        "hash": "sz0gd512yTKv951sB1Mme2aisler4IZsCge+gLO9xtU="
+      },
+      {
+        "name": "Epoche 2 nach Epoche 1",
+        "blatt": "AA1QSU5HLUVQT0NIRS0xMTPgDK48qjjSa2CpopLcLQAAAAKDM2ftFFdIV7eeo0R0pkPkFQnO4eq9S73ldjEsnQ9xxAABN6sl2tFyyJTuNitG5McWrVoFpyPpafGixlwmb5OWMEmlAAMAAjEyCvJdbTIj1HPQ2HnVY3SbDH2+FyGtfOXJLt6X+/WuREoAAjMwydxUUmfiqRFSAynAQX/8HVj+7z1Y6BA4oPjB/FRT7VsAATerJdrRcsiU7jYrRuTHFq1aBacj6WnxosZcJm+TljBJpWF+5I6uext6PJk76+1L63kljkz9rs8s3xZ7rCrgAE7VAAABmryNyR4=",
+        "sig": "8WU0iphQw8LWx4JV7AGFKdGZHuFEj0YI9P8p5UQ75Ak6aqdQp0iPC6NM3i1a4zCV1kIhPJ8DiTbYeDegP5zoAw==",
+        "voriges": {
+          "hash": "gzNn7RRXSFe3nqNEdKZD5BUJzuHqvUu95XYxLJ0PccQ=",
+          "bytes": "AA1QSU5HLUVQT0NIRS0xMTPgDK48qjjSa2CpopLcLQAAAAGzPSB3nXbJMq/3nWwHUyZ7ZqKyV6vghmwKB76As73G1QACMTIK8l1tMiPUc9DYedVjdJsMfb4XIa185cku3pf79a5ESgADAAIxMgryXW0yI9Rz0Nh51WN0mwx9vhchrXzlyS7el/v1rkRKAAIzMMncVFJn4qkRUgMpwEF//B1Y/u89WOgQOKD4wfxUU+1bAAE3qyXa0XLIlO42K0bkxxatWgWnI+lp8aLGXCZvk5YwSaWF9EmZO9KG1UQBjERPx+EfZxXMFwvif+jvgalwt6JWQQAAAZq8jckU"
+        },
+        "hash": "2HMY8JEm0A9U2b60AcW3HurTePFvHGgsQ3cVKE4w6jQ="
+      }
+    ],
+    "ungueltig": [
+      {
+        "name": "Server legt Epoche mit eigener Karte an",
+        "blatt": "AA1QSU5HLUVQT0NIRS0xMTPgDK48qjjSa2CpopLcLQAAAAGzPSB3nXbJMq/3nWwHUyZ7ZqKyV6vghmwKB76As73G1QACMTJudAU1vhh/ws9Ovp7UfcKA5RONGP77aaSi9o+y2K9iUgACAAIxMm50BTW+GH/Cz06+ntR9woDlE40Y/vtppKL2j7LYr2JSAAE3qyXa0XLIlO42K0bkxxatWgWnI+lp8aLGXCZvk5YwSaWQfEdiheCV9rF8zmxihfMHMkYpwe54TgVSoUnfaM2xEwAAAZq8jckW",
+        "sig": "ay+tC81mU5RdBnlbsemK9YUIA1fGBiNlcLBH8MiHnzkHeVjxUp72JrpmLPACFDs/XyB8kvmxjSf4po4+eHAYAg==",
+        "voriges": {
+          "hash": "sz0gd512yTKv951sB1Mme2aisler4IZsCge+gLO9xtU=",
+          "bytes": "AA1QSU5HLUVQT0NIRS0xMTPgDK48qjjSa2CpopLcLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABN6sl2tFyyJTuNitG5McWrVoFpyPpafGixlwmb5OWMEmlAAIAAjEyCvJdbTIj1HPQ2HnVY3SbDH2+FyGtfOXJLt6X+/WuREoAATerJdrRcsiU7jYrRuTHFq1aBacj6WnxosZcJm+TljBJpeIGFX2KZNIiFhhb1ggIkoYJrLT2+6XNVSxO0k9h+yHjAAABmryNyQo="
+        },
+        "grund": "ersteller"
+      },
+      {
+        "name": "Epoche 1 ohne Epoche 0",
+        "blatt": "AA1QSU5HLUVQT0NIRS0xMTPgDK48qjjSa2CpopLcLQAAAAGzPSB3nXbJMq/3nWwHUyZ7ZqKyV6vghmwKB76As73G1QACMTIK8l1tMiPUc9DYedVjdJsMfb4XIa185cku3pf79a5ESgADAAIxMgryXW0yI9Rz0Nh51WN0mwx9vhchrXzlyS7el/v1rkRKAAIzMMncVFJn4qkRUgMpwEF//B1Y/u89WOgQOKD4wfxUU+1bAAE3qyXa0XLIlO42K0bkxxatWgWnI+lp8aLGXCZvk5YwSaWF9EmZO9KG1UQBjERPx+EfZxXMFwvif+jvgalwt6JWQQAAAZq8jckU",
+        "sig": "Tl3QcSGQx2o3vdjqWdZmzeLtAq3hAzXK4NEDF7peL71bGMIKemLVa/09+okgKZXuslxaj7wQoQmfibjkV4YJAg==",
+        "voriges": null,
+        "grund": "vorgaenger"
+      },
+      {
+        "name": "Signatur gekippt",
+        "blatt": "AA1QSU5HLUVQT0NIRS0xMTPgDK48qjjSa2CpopLcLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABN6sl2tFyyJTuNitG5McWrVoFpyPpafGixlwmb5OWMEmlAAIAAjEyCvJdbTIj1HPQ2HnVY3SbDH2+FyGtfOXJLt6X+/WuREoAATerJdrRcsiU7jYrRuTHFq1aBacj6WnxosZcJm+TljBJpeIGFX2KZNIiFhhb1ggIkoYJrLT2+6XNVSxO0k9h+yHjAAABmryNyQo=",
+        "sig": "k4uF7F7XXrDTQSpGp/2tNNC8yRogTKIF5/VNzQZn9JnYgFcca3jjZ+J9wMTvXQNN/b9pfVCosvC+ImmZED6ODg==",
+        "voriges": null,
+        "grund": "signatur"
+      }
+    ]
+  },
+  "kaputt": [
+    {
+      "name": "Mitglieder unsortiert",
+      "blatt": "AA1QSU5HLUVQT0NIRS0xMTPgDK48qjjSa2CpopLcLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABN6sl2tFyyJTuNitG5McWrVoFpyPpafGixlwmb5OWMEmlAAIAATerJdrRcsiU7jYrRuTHFq1aBacj6WnxosZcJm+TljBJpQACMTIK8l1tMiPUc9DYedVjdJsMfb4XIa185cku3pf79a5ESgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABmryNyQA=",
+      "grund": "reihenfolge"
+    },
+    {
+      "name": "Mitglied doppelt",
+      "blatt": "AA1QSU5HLUVQT0NIRS0xMTPgDK48qjjSa2CpopLcLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABN6sl2tFyyJTuNitG5McWrVoFpyPpafGixlwmb5OWMEmlAAIAAjEyCvJdbTIj1HPQ2HnVY3SbDH2+FyGtfOXJLt6X+/WuREoAAjEyCvJdbTIj1HPQ2HnVY3SbDH2+FyGtfOXJLt6X+/WuREoAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAZq8jckA",
+      "grund": "doppelt"
+    },
+    {
+      "name": "Ein Byte zu viel",
+      "blatt": "AA1QSU5HLUVQT0NIRS0xMTPgDK48qjjSa2CpopLcLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABN6sl2tFyyJTuNitG5McWrVoFpyPpafGixlwmb5OWMEmlAAIAAjEyCvJdbTIj1HPQ2HnVY3SbDH2+FyGtfOXJLt6X+/WuREoAATerJdrRcsiU7jYrRuTHFq1aBacj6WnxosZcJm+TljBJpeIGFX2KZNIiFhhb1ggIkoYJrLT2+6XNVSxO0k9h+yHjAAABmryNyQoA",
+      "grund": "rest"
+    },
+    {
+      "name": "Abgeschnitten",
+      "blatt": "AA1QSU5HLUVQT0NIRS0xMTPgDK48qjjSa2CpopLcLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABN6sl2tFyyJTuNitG5McWrVoFpyPpafGixlwmb5OWMEmlAAIAAjEyCvJdbTIj1HPQ2HnVY3SbDH2+FyGtfOXJLt6X+/WuREoAATerJdrRcsiU7jYrRuTHFq1aBacj6WnxosZcJm+TljBJpeIGFX2KZNIiFhhb1ggIkoYJrLT2+6XNVSxO0k9h+yHjAAABmryNyQ==",
+      "grund": "kurz"
+    }
+  ]
+}

@@ -26,4 +26,13 @@ async def async_get_config_entry_diagnostics(
         "kalender": len(k.data.kalender) if k.data else 0,
         "listen": len(k.data.listen) if k.data else 0,
         "termine_im_fenster": len(k.naechste),
+        # Ping ohne Schlüssel, Epochen und Kennungen: nur Zustand und Zahlen.
+        "ping": None if k.ping is None else {
+            "zustand": k.ping.dienst.zustand,
+            "generation": k.ping.dienst.generation,
+            "personen_mit_ping": len(k.ping.dienst.personen),
+            "unterhaltungen": len(k.ping.dienst.d.get("unterh", {})),
+            "gruppen": len(k.ping.dienst.d.get("gruppen", {})),
+            "geaenderte_schluessel": len(k.ping.dienst.geaenderte()),
+        },
     }

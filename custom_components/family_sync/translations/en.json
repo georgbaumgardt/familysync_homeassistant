@@ -29,5 +29,100 @@
       "zu_alt": "This server does not support Home Assistant yet. It needs a newer version.",
       "unbekannt": "Signing in failed."
     }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Ping groups from Home",
+        "menu_options": {
+          "neu": "New group",
+          "bearbeiten": "Edit a group"
+        }
+      },
+      "bearbeiten": {
+        "title": "Edit a group",
+        "data": {
+          "gruppe": "Group"
+        }
+      },
+      "gruppe": {
+        "title": "Ping group from Home",
+        "description": "Home Assistant writes to these people in one Ping group. Whoever leaves the group in the app is no longer selected here.",
+        "data": {
+          "name": "Name",
+          "personen": "People",
+          "entfernen": "Stop writing to this group"
+        }
+      }
+    },
+    "error": {
+      "name_fehlt": "The group needs a name.",
+      "keine_personen": "Choose at least one person.",
+      "ohne_ping": "One of the people has not set up Ping.",
+      "schluessel": "The key of one of the people has changed. Confirm it under Repairs first.",
+      "nicht_erreichbar": "The server cannot be reached.",
+      "unbekannt": "The group could not be saved."
+    },
+    "abort": {
+      "ping_aus": "Ping is not available for this family, or Home Assistant is not connected yet."
+    }
+  },
+  "entity": {
+    "notify": {
+      "person": {
+        "name": "Ping to {name}"
+      },
+      "gruppe": {
+        "name": "Ping group {name}"
+      }
+    }
+  },
+  "issues": {
+    "ping_schluessel": {
+      "title": "Ping key of {name} has changed",
+      "fix_flow": {
+        "step": {
+          "confirm": {
+            "title": "Confirm the new key of {name}",
+            "description": "{name} set up Ping again, or someone else is posing as {name}. Ask {name} in person before you confirm. Until then Home Assistant sends {name} nothing."
+          }
+        },
+        "abort": {
+          "nicht_geladen": "Family Sync is not loaded."
+        }
+      }
+    },
+    "ping_abgeloest": {
+      "title": "Another Home Assistant sends as Home",
+      "description": "A newer setup of Family Sync took over Ping for this family. This one no longer sends. If that is wrong, remove the integration and set it up again."
+    }
+  },
+  "services": {
+    "ping_senden": {
+      "name": "Send a Ping message",
+      "description": "Sends a message as Home to people of the family or to a Ping group from Home.",
+      "fields": {
+        "an": {
+          "name": "To",
+          "description": "People by account name or display name. Each gets the message in their own conversation with Home."
+        },
+        "gruppe": {
+          "name": "Group",
+          "description": "Name of a Ping group from the integration options, instead of people."
+        },
+        "text": {
+          "name": "Text",
+          "description": "The message."
+        },
+        "titel": {
+          "name": "Title",
+          "description": "Optional first line."
+        },
+        "config_entry_id": {
+          "name": "Family",
+          "description": "Only needed with more than one connected family."
+        }
+      }
+    }
   }
 }

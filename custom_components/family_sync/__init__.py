@@ -1,21 +1,87 @@
-"""Family Sync für Home Assistant: Kalender und Einkaufslisten der Familie.
+"""Family Sync für Home Assistant: Kalender und Einkaufslisten der Familie, Ping als Kanal.
 
 Home Assistant meldet sich mit einem Gerätecode als Hauskonto der Familie an und sieht nur die
-Bereiche, die der Admin dabei wählt (docs/HOME-ASSISTANT.md, Protokoll Abschnitt 49).
+Bereiche, die der Admin dabei wählt (docs/HOME-ASSISTANT.md, Protokoll Abschnitt 49). Mit Ping
+schreibt es als „Zuhause“ an Personen und Gruppen (ping/docs/PING-PROTOKOLL.md Abschnitt 12).
 """
 
 from __future__ import annotations
 
-from homeassistant.const import Platform
-from homeassistant.core import HomeAssistant
-from homeassistant.helpers.aiohttp_client import async_get_clientsession
+import voluptuous as vol
 
-from . import einkauf
+from homeassistant.config_entries import ConfigEntryState
+from homeassistant.const import Platform
+from homeassistant.core import HomeAssistant, ServiceCall
+from homeassistant.exceptions import ServiceValidationError
+from homeassistant.helpers import config_validation as cv
+from homeassistant.helpers.aiohttp_client import async_get_clientsession
+from homeassistant.helpers.typing import ConfigType
+
+from . import einkauf, ping
 from .api import FamilySyncApi, FamilySyncFehler, NichtErreichbar
-from .const import CONF_SERVER, CONF_TOKEN
+from .const import CONF_GRUPPEN, CONF_SERVER, CONF_TOKEN, DOMAIN
 from .coordinator import FamilySyncConfigEntry, FamilySyncKoordinator
 
-PLATFORMS = [Platform.CALENDAR, Platform.TODO]
+PLATFORMS = [Platform.CALENDAR, Platform.NOTIFY, Platform.TODO]
+CONFIG_SCHEMA = cv.config_entry_only_config_schema(DOMAIN)
+
+AKTION_SENDEN = "ping_senden"
+SCHEMA_SENDEN = vol.All(
+    vol.Schema(
+        {
+            vol.Optional("config_entry_id"): cv.string,
+            vol.Exclusive("an", "ziel"): vol.All(cv.ensure_list, [cv.string]),
+            vol.Exclusive("gruppe", "ziel"): cv.string,
+            vol.Required("text"): cv.string,
+            vol.Optional("titel"): cv.string,
+        }
+    ),
+    cv.has_at_least_one_key("an", "gruppe"),
+)
+
+
+async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
+    async def senden(call: ServiceCall) -> None:
+        k = _koordinator(hass, call.data.get("config_entry_id"))
+        an = [_person(k, x) for x in call.data.get("an", [])] or None
+        gruppe = _gruppe(k, call.data["gruppe"]) if "gruppe" in call.data else None
+        await ping.senden(k, an, gruppe, ping.nachricht(call.data["text"], call.data.get("titel")))
+
+    hass.services.async_register(DOMAIN, AKTION_SENDEN, senden, schema=SCHEMA_SENDEN)
+    return True
+
+
+def _koordinator(hass: HomeAssistant, entry_id: str | None) -> FamilySyncKoordinator:
+    geladen = [
+        e for e in hass.config_entries.async_entries(DOMAIN)
+        if e.state is ConfigEntryState.LOADED and (entry_id is None or e.entry_id == entry_id)
+    ]
+    if len(geladen) != 1:
+        raise ServiceValidationError(
+            "Wähle die Einrichtung von Family Sync mit config_entry_id." if geladen
+            else "Keine geladene Einrichtung von Family Sync gefunden."
+        )
+    return geladen[0].runtime_data
+
+
+def _person(k: FamilySyncKoordinator, wer: str) -> str:
+    """Kontoname oder Anzeigename, Groß und Klein egal."""
+    if wer in k.personen:
+        return wer
+    for konto, anzeige in k.personen.items():
+        if anzeige.casefold() == wer.strip().casefold():
+            return konto
+    raise ServiceValidationError(f"Keine Person „{wer}“ in der Familie.")
+
+
+def _gruppe(k: FamilySyncKoordinator, welche: str) -> str:
+    gruppen: dict[str, str] = k.config_entry.options.get(CONF_GRUPPEN, {})
+    if welche in gruppen:
+        return welche
+    for schluessel, name in gruppen.items():
+        if name.casefold() == welche.strip().casefold():
+            return schluessel
+    raise ServiceValidationError(f"Keine Gruppe „{welche}“. Gruppen legst du in den Optionen der Integration an.")
 
 
 async def async_setup_entry(hass: HomeAssistant, entry: FamilySyncConfigEntry) -> bool:
@@ -35,7 +101,9 @@ async def async_unload_entry(hass: HomeAssistant, entry: FamilySyncConfigEntry) 
 
 
 async def async_remove_entry(hass: HomeAssistant, entry: FamilySyncConfigEntry) -> None:
-    """Beim Entfernen das Gerät am Server abmelden, damit kein Token zurückbleibt."""
+    """Beim Entfernen das Gerät am Server abmelden, damit kein Token zurückbleibt, und den
+    Schlüssel von Ping löschen. Eine neue Einrichtung macht einen Neuanfang."""
+    await ping.speicher_loeschen(hass, entry.entry_id)
     api = FamilySyncApi(async_get_clientsession(hass), entry.data[CONF_SERVER], entry.data[CONF_TOKEN])
     try:
         await api.abmelden()

@@ -15,7 +15,10 @@ from pytest_homeassistant_custom_component.test_util.aiohttp import (
     AiohttpClientMockResponse,
 )
 
+from custom_components.family_sync.api import FamilySyncFehler
 from custom_components.family_sync.const import CONF_KNOTEN, CONF_SERVER, CONF_TOKEN, DOMAIN
+
+from .ping_fake import PingServer
 
 SERVER = "https://fs.example"
 FAMILIE = "fam1"
@@ -54,6 +57,9 @@ class FakeServer:
         self.token_antworten: list[tuple[int, dict[str, Any]]] = []
         self.abgemeldet = 0
         self.uhr_abgelehnt = 0
+        # Ping ist aus, bis ein Test es einschaltet (ping_fake.PingServer, Konto haus1).
+        self.ping = PingServer()
+        self.ping.ping_an = False
 
     def change(self, table: str, ident: str, feld: str, wert: Any) -> None:
         ts = f"{1_700_000_000_000 + len(self.changes):015d}-00000-aaaaaaaa"
@@ -76,7 +82,15 @@ class FakeServer:
             self.abgemeldet += 1
             return self.antwort(method, url, 204, None)
         if pfad == "/v0/people":
-            return self.antwort(method, url, 200, {"people": [{"user": "haus1", "display": "Zuhause"}, {"user": "anna", "display": "Anna"}]})
+            return self.antwort(method, url, 200, {"people": [
+                {"user": "haus1", "display": "Zuhause"}, {"user": "anna", "display": "Anna"}, {"user": "ben", "display": "Ben"},
+            ]})
+        if pfad.startswith("/v0/ping/"):
+            try:
+                status, daten = await self._ping(method.upper(), pfad, q, data)
+            except FamilySyncFehler as err:
+                status, daten = err.status, {"error": err.fehler}
+            return self.antwort(method, url, status, daten)
         if pfad == "/v0/haus/kalender":
             return self.antwort(method, url, 200, {"kalender": self.kalender, "stand": json.dumps([self.kalender, self.termine])})
         if pfad == "/v0/haus/termine":
@@ -99,13 +113,43 @@ class FakeServer:
             return self.antwort(method, url, 200, {"seq": len(self.changes), "now": self.me["now"], "epoch": "e1"})
         raise AssertionError(f"unerwartet: {method} {url}")
 
+    async def _ping(self, methode: str, pfad: str, q, body) -> tuple[int, Any]:
+        """Die Pfade von Ping auf den prüfenden PingServer, angemeldet als Hauskonto."""
+        c = self.ping.als("haus1")
+        teile = pfad.removeprefix("/v0/ping/").split("/")
+        match methode, teile:
+            case "GET", ["card"]:
+                return 200, await c.ping_karte()
+            case "PUT", ["card"]:
+                await c.ping_karte_ablegen(body)
+                return 204, None
+            case "GET", ["cards"]:
+                return 200, {"konten": await c.ping_karten(q["family"])}
+            case "GET", ["conv"]:
+                return 200, {"unterhaltungen": await c.ping_unterhaltungen()}
+            case "POST", ["conv"]:
+                await c.ping_anlegen(body)
+                return 201, {"seq": "0"}
+            case "POST", ["conv", conv, "epoch"]:
+                await c.ping_epoche(conv, body)
+                return 201, {}
+            case "GET", ["conv", conv, "epochs"]:
+                return 200, {"epochen": await c.ping_epochen(conv, int(q.get("from", "0")))}
+            case "GET", ["conv", conv, "cards"]:
+                return 200, {"karten": await c.ping_conv_karten(conv)}
+            case "POST", ["conv", conv, "msg"]:
+                return 201, await c.ping_senden(conv, body)
+            case "GET", ["conv", conv, "msg"]:
+                return 200, await c.ping_nachrichten(conv, int(q.get("after", "0")))
+        raise AssertionError(f"unerwartet: {methode} {pfad}")
+
 
 @pytest.fixture
 def server(aioclient_mock: AiohttpClientMocker) -> FakeServer:
     s = FakeServer()
     import re
 
-    for methode in ("get", "post"):
+    for methode in ("get", "post", "put"):
         aioclient_mock.request(methode, re.compile(re.escape(SERVER) + r"/.*"), side_effect=s)
     return s
 
