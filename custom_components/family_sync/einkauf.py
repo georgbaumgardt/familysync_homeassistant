@@ -167,8 +167,9 @@ def zerlege(eingabe: str) -> dict[str, Any] | None:
     }
 
 
-def aufteilen(text: str, diktat: bool) -> list[str]:
-    """Text in Zeilen für zerlege, beim Diktat auch an Komma und „und“."""
+def aufteilen(text: str, diktat: bool, komma: bool = True) -> list[str]:
+    """Text in Zeilen für zerlege, beim Diktat auch an „und“ und, mit komma, an Kommas.
+    Home Assistant teilt ohne Komma (Protokoll Abschnitt 49, „Einkauf“)."""
     teile: list[str] = []
     zeile = ""
     for c in unicodedata.normalize("NFC", text):
@@ -190,7 +191,7 @@ def aufteilen(text: str, diktat: bool) -> list[str]:
             stuecke = []
             anfang = 0
             for i, c in enumerate(z):
-                if c == "," and not (
+                if komma and c == "," and not (
                     0 < i < len(z) - 1 and z[i - 1] in ZIFFERN and z[i + 1] in ZIFFERN
                 ):
                     stuecke.append(z[anfang:i])

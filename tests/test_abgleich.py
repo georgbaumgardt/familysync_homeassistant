@@ -125,6 +125,27 @@ def test_eintragen_neu_mit_kategorie_und_produkt():
     assert toast["order"] > milch["order"]
 
 
+@pytest.mark.parametrize(
+    ("text", "namen"),
+    [
+        ("Hack, gemischt", ["Hack"]),
+        ("Milch und Toastbrot", ["Milch", "Toastbrot"]),
+        ("500 g Hack, gemischt und 2 Brötchen", ["Hack", "Brötchen"]),
+        ("Milch\n- Butter", ["Milch", "Butter"]),
+        ("Salz, Pfeffer", ["Salz"]),
+    ],
+)
+def test_eintragen_teilt_an_zeilen_und_und_nicht_am_komma(text, namen):
+    _, ergebnis = abgleich.eintragen(Bereich(), "l", text, "haus1")
+    assert ergebnis == namen
+
+
+def test_eintragen_komma_wird_notiz():
+    aus, _ = abgleich.eintragen(Bereich(), "l", "Hack, gemischt", "haus1")
+    item = next(v for (t, _), v in als_felder(aus).items() if t == "shopitem")
+    assert item["name"] == "Hack" and item["note"] == "gemischt"
+
+
 def test_eintragen_nimmt_kategorie_des_produkts():
     from custom_components.family_sync import einkauf
 

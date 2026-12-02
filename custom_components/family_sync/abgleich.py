@@ -185,10 +185,11 @@ Aenderung = tuple[str, str, str, Any]  # Tabelle, Kennung, Feld, Wert
 def eintragen(
     b: Bereich, liste: str, text: str, konto: str, notiz: str | None = None, due: str | None = None
 ) -> tuple[list[Aenderung], list[str]]:
-    """Text auf eine Liste: teilen wie ein Diktat, zerlegen, mit gleichen offenen zusammenlegen,
-    sonst neuer Artikel mit Kategorie und Produkt. Gibt die Änderungen und die Namen zurück."""
+    """Text auf eine Liste: teilen an Zeilen und „und“, nicht am Komma (Protokoll Abschnitt 49),
+    zerlegen, mit gleichen offenen zusammenlegen, sonst neuer Artikel mit Kategorie und Produkt.
+    Gibt die Änderungen und die Namen zurück."""
     jetzt = jetzt_ms()
-    zeilen = [z for z in (einkauf.zerlege(t) for t in einkauf.aufteilen(text, True)) if z]
+    zeilen = [z for z in (einkauf.zerlege(t) for t in einkauf.aufteilen(text, True, komma=False)) if z]
     notiz = einkauf.saeubere(notiz or "")
     if notiz and len(zeilen) == 1 and notiz != zeilen[0]["note"]:
         zeilen[0]["note"] = ", ".join(n for n in (zeilen[0]["note"], notiz) if n)[: einkauf.NOTIZ_MAX]
