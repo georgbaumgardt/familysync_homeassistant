@@ -1,5 +1,5 @@
 {
-  "zweck": "Familiengerichte, Protokoll Abschnitt 45 „Familiengerichte“. familienbereich: Bereich der Familie aus den Bereichen (created in ms), null ohne. zaehlt: ob eine Notiz ein Familiengericht ist, enc nennt verschlüsselte Felder. aktiv: Einstellung des Admins, Bereich der Familie da, Stand von Einkauf. liste: Antwort von GET /v0/familiengerichte ohne space, gerichte nach normalisiertem Titel (Codepunkte), dann Kennung. tag: ob day in der Woche liegt. tagRecht: Antwort auf eine Änderung von day nach Recht auf den Bereich und Stand. terminKennung: Kennung des Termins aus Tag, Notiz oder Gericht. termin: was der Server nach einem gespeicherten day schreibt, null für nichts, termin \"bleibt\", wenn er lebt. karte: Karte und Topf eines Vorschlags in Ping. zutatKennung: Kennung des Blocks einer übernommenen Zutat. uebernahme: was ein Gerät mit einem dish tut, notizen nach <Bereich>/<Kennung>, nur die das Gerät lesen kann. topfPaar: Wünsche im Topf, ein alter Eintrag mit dish und ein neuer mit note derselben Woche als einer, gerichte nach <Bereich>/<Kennung> mit migrated, geplant: planned lebt. Erzeugt von familiengerichte_orakel.py.",
+  "zweck": "Familiengerichte, Protokoll Abschnitt 45 „Familiengerichte“. familienbereich: Bereich der Familie aus den Bereichen (created in ms), null ohne. zaehlt: ob eine Notiz ein Familiengericht ist, enc nennt verschlüsselte Felder. aktiv: Einstellung des Admins, Bereich der Familie da, Stand von Einkauf. liste: Antwort von GET /v0/familiengerichte ohne space, gerichte nach normalisiertem Titel (Codepunkte), dann Kennung. tag: ob day in der Woche liegt. tagRecht: Antwort auf eine Änderung von day nach Recht auf den Bereich und Stand. terminKennung: Kennung des Termins aus Tag, Notiz oder Gericht. termin: was der Server nach einem gespeicherten day schreibt, null für nichts, termin \"bleibt\", wenn er lebt. karte: Karte und Topf eines Vorschlags in Ping. zutatKennung: Kennung des Blocks einer übernommenen Zutat. uebernahme: was ein Gerät mit einem dish tut, notizen nach <Bereich>/<Kennung>, nur die das Gerät lesen kann. topfPaar: Wünsche im Topf, ein alter Eintrag mit dish und ein neuer mit note derselben Woche als einer, gerichte nach <Bereich>/<Kennung> mit migrated, geplant: planned lebt. ja: was ein Ja auf die Frage aus Fall 3 beim Antworten schreibt, notizen zur Zeit der Antwort, gelesen die vollständig geholten Bereiche. zustand: Zustand aus Schalter, an und aktiv. stand: was das Gerät nach einer Antwort von /v0/me und GET /v0/families weiß, antwort null ohne Antwort, familien null, wenn die Familien scheiterten, wunsch ist storage.family, bekannt die Bereiche des Geräts. zutatFehlt: ob eine Zutat von Hand an das Rezept kommt, vorhandene sind lebende Blöcke ingredient. Erzeugt von familiengerichte_orakel.py.",
   "familienbereich": [
     {
       "name": "zuerst angelegt, nicht nur lesen, ohne Vertraute",
@@ -4103,6 +4103,959 @@
           "geplant": false
         }
       ]
+    }
+  ],
+  "ja": [
+    {
+      "name": "ohne Rezept",
+      "familienbereich": "s-b",
+      "notizen": {
+        "s-b/n1": {
+          "recipe": {
+            "servings": 4
+          }
+        },
+        "s-b/n9": {
+          "deleted": true
+        },
+        "anna-privat/n2": {
+          "recipe": {
+            "servings": 2
+          }
+        },
+        "anna-privat/n3": {
+          "deleted": true
+        },
+        "s-g/n4": {
+          "recipe": {
+            "servings": 4
+          }
+        }
+      },
+      "gelesen": [
+        "s-b",
+        "anna-privat",
+        "s-g"
+      ],
+      "dish": {
+        "id": "g-4",
+        "space": "anna-privat",
+        "title": "Nudeln"
+      },
+      "ja": "anlegen",
+      "erwartet": {
+        "art": "anlegen",
+        "notiz": "g-4"
+      }
+    },
+    {
+      "name": "Rezept lebt in der Familie",
+      "familienbereich": "s-b",
+      "notizen": {
+        "s-b/n1": {
+          "recipe": {
+            "servings": 4
+          }
+        },
+        "s-b/n9": {
+          "deleted": true
+        },
+        "anna-privat/n2": {
+          "recipe": {
+            "servings": 2
+          }
+        },
+        "anna-privat/n3": {
+          "deleted": true
+        },
+        "s-g/n4": {
+          "recipe": {
+            "servings": 4
+          }
+        }
+      },
+      "gelesen": [
+        "s-b",
+        "anna-privat",
+        "s-g"
+      ],
+      "dish": {
+        "id": "g-14",
+        "space": "anna-privat",
+        "title": "Lasagne",
+        "recipe": {
+          "note": "n1",
+          "space": "s-b"
+        }
+      },
+      "ja": "markieren",
+      "erwartet": {
+        "art": "markieren",
+        "notiz": "n1"
+      }
+    },
+    {
+      "name": "Rezept in der Familie inzwischen gelöscht",
+      "familienbereich": "s-b",
+      "notizen": {
+        "s-b/n1": {
+          "recipe": {
+            "servings": 4
+          }
+        },
+        "s-b/n9": {
+          "deleted": true
+        },
+        "anna-privat/n2": {
+          "recipe": {
+            "servings": 2
+          }
+        },
+        "anna-privat/n3": {
+          "deleted": true
+        },
+        "s-g/n4": {
+          "recipe": {
+            "servings": 4
+          }
+        }
+      },
+      "gelesen": [
+        "s-b",
+        "anna-privat",
+        "s-g"
+      ],
+      "dish": {
+        "id": "g-16",
+        "space": "anna-privat",
+        "title": "Alt",
+        "recipe": {
+          "note": "n9",
+          "space": "s-b"
+        }
+      },
+      "ja": "markieren",
+      "erwartet": {
+        "art": "anlegen",
+        "notiz": "g-16"
+      }
+    },
+    {
+      "name": "Rezept lebt privat",
+      "familienbereich": "s-b",
+      "notizen": {
+        "s-b/n1": {
+          "recipe": {
+            "servings": 4
+          }
+        },
+        "s-b/n9": {
+          "deleted": true
+        },
+        "anna-privat/n2": {
+          "recipe": {
+            "servings": 2
+          }
+        },
+        "anna-privat/n3": {
+          "deleted": true
+        },
+        "s-g/n4": {
+          "recipe": {
+            "servings": 4
+          }
+        }
+      },
+      "gelesen": [
+        "s-b",
+        "anna-privat",
+        "s-g"
+      ],
+      "dish": {
+        "id": "g-3",
+        "space": "s-b",
+        "title": "Curry",
+        "recipe": {
+          "note": "n2",
+          "space": "anna-privat"
+        }
+      },
+      "ja": "verschieben",
+      "erwartet": {
+        "art": "verschieben",
+        "notiz": "n2",
+        "von": "anna-privat"
+      }
+    },
+    {
+      "name": "Rezept privat gelöscht, Bereich gelesen",
+      "familienbereich": "s-b",
+      "notizen": {
+        "s-b/n1": {
+          "recipe": {
+            "servings": 4
+          }
+        },
+        "s-b/n9": {
+          "deleted": true
+        },
+        "anna-privat/n2": {
+          "recipe": {
+            "servings": 2
+          }
+        },
+        "anna-privat/n3": {
+          "deleted": true
+        },
+        "s-g/n4": {
+          "recipe": {
+            "servings": 4
+          }
+        }
+      },
+      "gelesen": [
+        "s-b",
+        "anna-privat",
+        "s-g"
+      ],
+      "dish": {
+        "id": "g-17",
+        "space": "s-b",
+        "title": "Eintopf",
+        "recipe": {
+          "note": "n3",
+          "space": "anna-privat"
+        }
+      },
+      "ja": "verschieben",
+      "erwartet": {
+        "art": "anlegen",
+        "notiz": "g-17"
+      }
+    },
+    {
+      "name": "Rezept fehlt privat, Bereich gelesen",
+      "familienbereich": "s-b",
+      "notizen": {
+        "s-b/n1": {
+          "recipe": {
+            "servings": 4
+          }
+        },
+        "s-b/n9": {
+          "deleted": true
+        },
+        "anna-privat/n2": {
+          "recipe": {
+            "servings": 2
+          }
+        },
+        "anna-privat/n3": {
+          "deleted": true
+        },
+        "s-g/n4": {
+          "recipe": {
+            "servings": 4
+          }
+        }
+      },
+      "gelesen": [
+        "s-b",
+        "anna-privat",
+        "s-g"
+      ],
+      "dish": {
+        "id": "g-18",
+        "space": "s-b",
+        "title": "Eintopf",
+        "recipe": {
+          "note": "nx",
+          "space": "anna-privat"
+        }
+      },
+      "ja": "verschieben",
+      "erwartet": {
+        "art": "anlegen",
+        "notiz": "g-18"
+      }
+    },
+    {
+      "name": "Rezept privat, Bereich nicht gelesen",
+      "familienbereich": "s-b",
+      "notizen": {
+        "s-b/n1": {
+          "recipe": {
+            "servings": 4
+          }
+        },
+        "s-b/n9": {
+          "deleted": true
+        },
+        "anna-privat/n2": {
+          "recipe": {
+            "servings": 2
+          }
+        },
+        "anna-privat/n3": {
+          "deleted": true
+        },
+        "s-g/n4": {
+          "recipe": {
+            "servings": 4
+          }
+        }
+      },
+      "gelesen": [
+        "s-b",
+        "anna-privat",
+        "s-g"
+      ],
+      "dish": {
+        "id": "g-13",
+        "space": "s-b",
+        "title": "Chili",
+        "recipe": {
+          "note": "nx",
+          "space": "ben-privat"
+        }
+      },
+      "ja": "verschieben",
+      "erwartet": {
+        "art": "offen"
+      }
+    },
+    {
+      "name": "nach unterbrochenem Verschieben schon in der Familie",
+      "familienbereich": "s-b",
+      "notizen": {
+        "s-b/n1": {
+          "recipe": {
+            "servings": 4
+          }
+        },
+        "s-b/n9": {
+          "deleted": true
+        },
+        "anna-privat/n2": {
+          "recipe": {
+            "servings": 2
+          }
+        },
+        "anna-privat/n3": {
+          "deleted": true
+        },
+        "s-g/n4": {
+          "recipe": {
+            "servings": 4
+          }
+        }
+      },
+      "gelesen": [
+        "s-b",
+        "anna-privat",
+        "s-g"
+      ],
+      "dish": {
+        "id": "g-19",
+        "space": "s-b",
+        "title": "Lasagne",
+        "recipe": {
+          "note": "n1",
+          "space": "anna-privat"
+        }
+      },
+      "ja": "verschieben",
+      "erwartet": {
+        "art": "markieren",
+        "notiz": "n1"
+      }
+    },
+    {
+      "name": "Rezept im Bereich des Gerichts, ohne space",
+      "familienbereich": "s-b",
+      "notizen": {
+        "s-b/n1": {
+          "recipe": {
+            "servings": 4
+          }
+        },
+        "s-b/n9": {
+          "deleted": true
+        },
+        "anna-privat/n2": {
+          "recipe": {
+            "servings": 2
+          }
+        },
+        "anna-privat/n3": {
+          "deleted": true
+        },
+        "s-g/n4": {
+          "recipe": {
+            "servings": 4
+          }
+        }
+      },
+      "gelesen": [
+        "s-b",
+        "anna-privat",
+        "s-g"
+      ],
+      "dish": {
+        "id": "g-5",
+        "space": "s-g",
+        "title": "Nudeln",
+        "recipe": {
+          "note": "n4"
+        }
+      },
+      "ja": "verschieben",
+      "erwartet": {
+        "art": "verschieben",
+        "notiz": "n4",
+        "von": "s-g"
+      }
+    },
+    {
+      "name": "Rezept im Bereich des Gerichts gelöscht, Bereich nicht gelesen",
+      "familienbereich": "s-b",
+      "notizen": {
+        "s-b/n1": {
+          "recipe": {
+            "servings": 4
+          }
+        },
+        "s-b/n9": {
+          "deleted": true
+        },
+        "anna-privat/n2": {
+          "recipe": {
+            "servings": 2
+          }
+        },
+        "anna-privat/n3": {
+          "deleted": true
+        },
+        "s-g/n4": {
+          "recipe": {
+            "servings": 4
+          }
+        }
+      },
+      "gelesen": [
+        "s-b"
+      ],
+      "dish": {
+        "id": "g-20",
+        "space": "s-g",
+        "title": "Nudeln",
+        "recipe": {
+          "note": "nx"
+        }
+      },
+      "ja": "verschieben",
+      "erwartet": {
+        "art": "offen"
+      }
+    }
+  ],
+  "zustand": [
+    {
+      "schalter": false,
+      "an": false,
+      "aktiv": false,
+      "erwartet": "ohneSchalter"
+    },
+    {
+      "schalter": false,
+      "an": false,
+      "aktiv": true,
+      "erwartet": "ohneSchalter"
+    },
+    {
+      "schalter": false,
+      "an": true,
+      "aktiv": false,
+      "erwartet": "ohneSchalter"
+    },
+    {
+      "schalter": false,
+      "an": true,
+      "aktiv": true,
+      "erwartet": "ohneSchalter"
+    },
+    {
+      "schalter": true,
+      "an": false,
+      "aktiv": false,
+      "erwartet": "aus"
+    },
+    {
+      "schalter": true,
+      "an": false,
+      "aktiv": true,
+      "erwartet": "aus"
+    },
+    {
+      "schalter": true,
+      "an": true,
+      "aktiv": false,
+      "erwartet": "nichtFreigeschaltet"
+    },
+    {
+      "schalter": true,
+      "an": true,
+      "aktiv": true,
+      "erwartet": "aktiv"
+    }
+  ],
+  "stand": [
+    {
+      "name": "erster Start ohne Antwort",
+      "vorher": {
+        "schalter": null,
+        "familien": {},
+        "heimat": null
+      },
+      "antwort": null,
+      "wunsch": null,
+      "bekannt": [],
+      "erwartet": {
+        "zustand": "nichtFreigeschaltet",
+        "raum": null,
+        "heimat": null
+      }
+    },
+    {
+      "name": "ohne Antwort bleibt der gemerkte Stand",
+      "vorher": {
+        "schalter": true,
+        "familien": {
+          "f1": {
+            "an": true,
+            "aktiv": true,
+            "space": "s-b"
+          }
+        },
+        "heimat": "f1"
+      },
+      "antwort": null,
+      "wunsch": null,
+      "bekannt": [],
+      "erwartet": {
+        "zustand": "aktiv",
+        "raum": "s-b",
+        "heimat": "f1"
+      }
+    },
+    {
+      "name": "Server ohne Schalter",
+      "vorher": {
+        "schalter": null,
+        "familien": {},
+        "heimat": null
+      },
+      "antwort": {
+        "schalter": false,
+        "familien": [
+          {
+            "id": "f1"
+          }
+        ]
+      },
+      "wunsch": null,
+      "bekannt": [
+        "s-b"
+      ],
+      "erwartet": {
+        "zustand": "ohneSchalter",
+        "raum": null,
+        "heimat": "f1"
+      }
+    },
+    {
+      "name": "aktiv",
+      "vorher": {
+        "schalter": null,
+        "familien": {},
+        "heimat": null
+      },
+      "antwort": {
+        "schalter": true,
+        "familien": [
+          {
+            "id": "f1",
+            "familiengerichte": {
+              "an": true,
+              "aktiv": true,
+              "space": "s-b"
+            }
+          }
+        ]
+      },
+      "wunsch": null,
+      "bekannt": [
+        "s-b"
+      ],
+      "erwartet": {
+        "zustand": "aktiv",
+        "raum": "s-b",
+        "heimat": "f1"
+      }
+    },
+    {
+      "name": "Admin hat abgeschaltet",
+      "vorher": {
+        "schalter": null,
+        "familien": {},
+        "heimat": null
+      },
+      "antwort": {
+        "schalter": true,
+        "familien": [
+          {
+            "id": "f1",
+            "familiengerichte": {
+              "an": false,
+              "aktiv": false,
+              "space": "s-b"
+            }
+          }
+        ]
+      },
+      "wunsch": null,
+      "bekannt": [
+        "s-b"
+      ],
+      "erwartet": {
+        "zustand": "aus",
+        "raum": null,
+        "heimat": "f1"
+      }
+    },
+    {
+      "name": "Einkauf nicht freigeschaltet",
+      "vorher": {
+        "schalter": null,
+        "familien": {},
+        "heimat": null
+      },
+      "antwort": {
+        "schalter": true,
+        "familien": [
+          {
+            "id": "f1",
+            "familiengerichte": {
+              "an": true,
+              "aktiv": false,
+              "space": "s-b"
+            }
+          }
+        ]
+      },
+      "wunsch": null,
+      "bekannt": [
+        "s-b"
+      ],
+      "erwartet": {
+        "zustand": "nichtFreigeschaltet",
+        "raum": null,
+        "heimat": "f1"
+      }
+    },
+    {
+      "name": "Familien scheitern, Schalter neu",
+      "vorher": {
+        "schalter": true,
+        "familien": {
+          "f1": {
+            "an": true,
+            "aktiv": true,
+            "space": "s-b"
+          }
+        },
+        "heimat": "f1"
+      },
+      "antwort": {
+        "schalter": true,
+        "familien": null
+      },
+      "wunsch": null,
+      "bekannt": [
+        "s-b"
+      ],
+      "erwartet": {
+        "zustand": "aktiv",
+        "raum": "s-b",
+        "heimat": "f1"
+      }
+    },
+    {
+      "name": "Familien scheitern, Schalter weg",
+      "vorher": {
+        "schalter": true,
+        "familien": {
+          "f1": {
+            "an": true,
+            "aktiv": true,
+            "space": "s-b"
+          }
+        },
+        "heimat": "f1"
+      },
+      "antwort": {
+        "schalter": false,
+        "familien": null
+      },
+      "wunsch": null,
+      "bekannt": [
+        "s-b"
+      ],
+      "erwartet": {
+        "zustand": "ohneSchalter",
+        "raum": null,
+        "heimat": "f1"
+      }
+    },
+    {
+      "name": "keine Familie",
+      "vorher": {
+        "schalter": true,
+        "familien": {
+          "f1": {
+            "an": true,
+            "aktiv": true,
+            "space": "s-b"
+          }
+        },
+        "heimat": "f1"
+      },
+      "antwort": {
+        "schalter": true,
+        "familien": []
+      },
+      "wunsch": null,
+      "bekannt": [],
+      "erwartet": {
+        "zustand": "nichtFreigeschaltet",
+        "raum": null,
+        "heimat": null
+      }
+    },
+    {
+      "name": "Heimat aus storage.family",
+      "vorher": {
+        "schalter": null,
+        "familien": {},
+        "heimat": null
+      },
+      "antwort": {
+        "schalter": true,
+        "familien": [
+          {
+            "id": "f1",
+            "familiengerichte": {
+              "an": true,
+              "aktiv": true,
+              "space": "s-b"
+            }
+          },
+          {
+            "id": "f2",
+            "familiengerichte": {
+              "an": true,
+              "aktiv": true,
+              "space": "s-c"
+            }
+          }
+        ]
+      },
+      "wunsch": "f2",
+      "bekannt": [
+        "s-b",
+        "s-c"
+      ],
+      "erwartet": {
+        "zustand": "aktiv",
+        "raum": "s-c",
+        "heimat": "f2"
+      }
+    },
+    {
+      "name": "Heimat fehlt, erste mit bekanntem Bereich",
+      "vorher": {
+        "schalter": null,
+        "familien": {},
+        "heimat": null
+      },
+      "antwort": {
+        "schalter": true,
+        "familien": [
+          {
+            "id": "f1",
+            "familiengerichte": {
+              "an": true,
+              "aktiv": true,
+              "space": "s-b"
+            }
+          },
+          {
+            "id": "f2",
+            "familiengerichte": {
+              "an": true,
+              "aktiv": true,
+              "space": "s-c"
+            }
+          }
+        ]
+      },
+      "wunsch": "f9",
+      "bekannt": [
+        "s-c"
+      ],
+      "erwartet": {
+        "zustand": "aktiv",
+        "raum": "s-c",
+        "heimat": "f2"
+      }
+    },
+    {
+      "name": "Heimat fehlt, Familie ohne Bereich zählt",
+      "vorher": {
+        "schalter": null,
+        "familien": {},
+        "heimat": null
+      },
+      "antwort": {
+        "schalter": true,
+        "familien": [
+          {
+            "id": "f1"
+          },
+          {
+            "id": "f2",
+            "familiengerichte": {
+              "an": true,
+              "aktiv": false,
+              "space": null
+            }
+          }
+        ]
+      },
+      "wunsch": null,
+      "bekannt": [],
+      "erwartet": {
+        "zustand": "nichtFreigeschaltet",
+        "raum": null,
+        "heimat": "f2"
+      }
+    },
+    {
+      "name": "Heimat fehlt, kein Bereich bekannt, die erste",
+      "vorher": {
+        "schalter": null,
+        "familien": {},
+        "heimat": null
+      },
+      "antwort": {
+        "schalter": true,
+        "familien": [
+          {
+            "id": "f1",
+            "familiengerichte": {
+              "an": true,
+              "aktiv": true,
+              "space": "s-b"
+            }
+          },
+          {
+            "id": "f2",
+            "familiengerichte": {
+              "an": true,
+              "aktiv": true,
+              "space": "s-c"
+            }
+          }
+        ]
+      },
+      "wunsch": null,
+      "bekannt": [],
+      "erwartet": {
+        "zustand": "aktiv",
+        "raum": "s-b",
+        "heimat": "f1"
+      }
+    },
+    {
+      "name": "Heimat ohne familiengerichte",
+      "vorher": {
+        "schalter": null,
+        "familien": {},
+        "heimat": null
+      },
+      "antwort": {
+        "schalter": true,
+        "familien": [
+          {
+            "id": "f1"
+          },
+          {
+            "id": "f2",
+            "familiengerichte": {
+              "an": true,
+              "aktiv": true,
+              "space": "s-b"
+            }
+          }
+        ]
+      },
+      "wunsch": "f1",
+      "bekannt": [
+        "s-b"
+      ],
+      "erwartet": {
+        "zustand": "nichtFreigeschaltet",
+        "raum": null,
+        "heimat": "f1"
+      }
+    }
+  ],
+  "zutatFehlt": [
+    {
+      "name": "neu",
+      "text": "2 Zwiebeln",
+      "vorhandene": [
+        "500 g Mehl"
+      ],
+      "erwartet": true
+    },
+    {
+      "name": "gleich",
+      "text": "500 g Mehl",
+      "vorhandene": [
+        "500 g Mehl"
+      ],
+      "erwartet": false
+    },
+    {
+      "name": "anders geschrieben",
+      "text": "  500 G mehl ",
+      "vorhandene": [
+        "500 g Mehl"
+      ],
+      "erwartet": false
+    },
+    {
+      "name": "leer",
+      "text": "   ",
+      "vorhandene": [],
+      "erwartet": false
+    },
+    {
+      "name": "ohne Blöcke",
+      "text": "Salz",
+      "vorhandene": [],
+      "erwartet": true
     }
   ]
 }
