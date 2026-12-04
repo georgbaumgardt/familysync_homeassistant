@@ -1,1 +1,4 @@
 pytest-homeassistant-custom-component==0.13.316
+# Für den Test des Satzes für Assist, wie in components/conversation/manifest.json von Home Assistant 2026.2
+hassil==3.5.0
+home-assistant-intents==2026.1.28

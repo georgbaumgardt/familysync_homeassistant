@@ -75,6 +75,12 @@
       "gruppe": {
         "name": "Ping-Gruppe {name}"
       }
+    },
+    "sensor": {
+      "familiengerichte": {
+        "name": "Familiengerichte",
+        "unit_of_measurement": "Gerichte"
+      }
     }
   },
   "issues": {
@@ -117,6 +123,32 @@
         "titel": {
           "name": "Titel",
           "description": "Erste Zeile, wenn gewünscht."
+        },
+        "config_entry_id": {
+          "name": "Familie",
+          "description": "Nur nötig, wenn mehr als eine Familie verbunden ist."
+        }
+      }
+    },
+    "gericht_vorschlagen": {
+      "name": "Gericht vorschlagen",
+      "description": "Legt ein Familiengericht als Zuhause in den Topf der Woche. Wer die Woche plant, sieht es unter „Von der Familie gewünscht“. Wahlweise geht der Vorschlag als Karte in Ping.",
+      "fields": {
+        "gericht": {
+          "name": "Gericht",
+          "description": "Name eines Familiengerichts, Groß und Klein egal, oder seine Kennung."
+        },
+        "woche": {
+          "name": "Woche",
+          "description": "Ein Tag der Woche: diese, die nächste oder die übernächste. Vorgabe: die nächste."
+        },
+        "an": {
+          "name": "An",
+          "description": "Personen der Familie, die den Vorschlag dazu als Karte in Ping bekommen."
+        },
+        "gruppe": {
+          "name": "Gruppe",
+          "description": "Eine Ping-Gruppe von Zuhause für die Karte, statt Personen. Nur Gruppen ohne Vertraute außerhalb der Familie."
         },
         "config_entry_id": {
           "name": "Familie",

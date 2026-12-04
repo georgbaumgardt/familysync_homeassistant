@@ -52,7 +52,8 @@ class PingFehler(Exception):
 
     Gründe: `aus` (kein Ping), `abgeloest` (eine andere Einrichtung hat eine neuere Karte),
     `karteFehlt` (die Person hat Ping nicht eingerichtet), `karteGeaendert` (Schlüssel geändert,
-    nicht bestätigt), `weg` (niemand außer Zuhause ist noch in der Familie), `keineEpoche`, `zuViele` (mehr als 30 je Stunde), `unbekannt`.
+    nicht bestätigt), `weg` (niemand außer Zuhause ist noch in der Familie), `keineEpoche`, `zuViele` (mehr als 30 je Stunde), `fremd` (jemand außerhalb von `nur` im
+    Blatt), `unbekannt`.
     """
 
     def __init__(self, grund: str, konto: str | None = None) -> None:
@@ -542,6 +543,13 @@ class PingDienst:
         q.append(jetzt)
 
     async def senden_an_person(self, person: str, text: str) -> None:
+        await self.inhalt_an_person(person, {"t": "text", "text": text})
+
+    async def senden_an_gruppe(self, schluessel: str, text: str) -> None:
+        await self.inhalt_an_gruppe(schluessel, {"t": "text", "text": text})
+
+    async def inhalt_an_person(self, person: str, inhalt: dict[str, Any]) -> None:
+        """`text` oder die Karte eines Familiengerichts (Abschnitt 12) in die Unterhaltung zu zweit."""
         self._bereit_pruefen()
         conv = self.kennung_zu_zweit(person)
         async with self._sperre(conv):
@@ -553,15 +561,17 @@ class PingDienst:
                     raise PingFehler("karteFehlt", person)
                 self.aktuelle_karte(person)
                 await self._anlegen(conv, [person], None)
-            await self._senden(conv, {"t": "text", "text": text})
+            await self._senden(conv, inhalt)
 
-    async def senden_an_gruppe(self, schluessel: str, text: str) -> None:
+    async def inhalt_an_gruppe(self, schluessel: str, inhalt: dict[str, Any], nur: set[str] | None = None) -> None:
+        """`nur`: Sendet nur, solange außer Zuhause niemand sonst im Blatt steht, auch nach einem
+        neuen Blatt beim Senden (Karte eines Familiengerichts, nie an Vertraute)."""
         self._bereit_pruefen()
         conv = self.d["gruppen"].get(schluessel)
         if not conv:
             raise PingFehler("keineEpoche")
         async with self._sperre(conv):
-            await self._senden(conv, {"t": "text", "text": text})
+            await self._senden(conv, inhalt, nur=nur)
 
     async def gruppe_setzen(self, schluessel: str, name: str, personen: list[str]) -> None:
         """Legt eine Gruppe von Zuhause an oder setzt Name und Personen, einmal, wenn der Admin
@@ -610,7 +620,7 @@ class PingDienst:
     def _sperre(self, conv: str) -> asyncio.Lock:
         return self._sperren.setdefault(conv, asyncio.Lock())
 
-    async def _versiegeln(self, conv: str, inhalt: dict[str, Any], nachricht: bytes) -> pk.Versiegelt:
+    async def _versiegeln(self, conv: str, inhalt: dict[str, Any], nachricht: bytes, nur: set[str] | None = None) -> pk.Versiegelt:
         await self._karten_frisch()
         await self.epochen_abgleichen(conv)
         kette = self.d["kette"].get(conv) or []
@@ -630,6 +640,11 @@ class PingDienst:
             kette = self.d["kette"][conv]
             if not kette[-1].get("K"):
                 raise PingFehler("keineEpoche")
+        if nur is not None:
+            # Genau das Blatt, unter dem versiegelt wird: Wer darin steht, kann die Nachricht lesen.
+            darin = pk.lese_blatt(unb64(kette[-1]["blatt"])).mitglieder
+            if any(m.konto != self.konto and m.konto not in nur for m in darin):
+                raise PingFehler("fremd")
         u = self.d["unterh"][conv]
         u["zaehler"] += 1
         await self._sichern()  # nie einen Zähler zweimal, auch nach einem Absturz
@@ -638,11 +653,11 @@ class PingDienst:
             self.uhr(), inhalt, unb64(kette[-1]["K"]), self.schluessel.sig_seed, nachricht=nachricht,
         )
 
-    async def _senden(self, conv: str, inhalt: dict[str, Any], zaehlen: bool = True) -> None:
+    async def _senden(self, conv: str, inhalt: dict[str, Any], zaehlen: bool = True, nur: set[str] | None = None) -> None:
         if zaehlen:
             self._zaehlen(conv)
         nachricht = pk.zufall(16)
-        n = await self._versiegeln(conv, inhalt, nachricht)
+        n = await self._versiegeln(conv, inhalt, nachricht, nur)
         netz = 0
         for _ in range(6):
             try:
@@ -670,6 +685,6 @@ class PingDienst:
                     await self.nachrichten_abholen(conv)
                 elif err.fehler != "epoche":
                     raise
-                n = await self._versiegeln(conv, inhalt, nachricht)
+                n = await self._versiegeln(conv, inhalt, nachricht, nur)
         raise PingFehler("keineEpoche")
 

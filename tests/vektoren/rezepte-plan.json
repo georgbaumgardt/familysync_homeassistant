@@ -1,0 +1,388 @@
+{
+  "zweck": "Rezepte, Protokoll Abschnitt 45 „Rezepte“ und Ping-Protokoll Abschnitt 7 „essen“. woche: ob ein Text eine Woche ist (ihr Montag als JJJJ-MM-TT). naechsteWoche: Vorgabe beim Vorschlagen. verfallen: ob ein Vorschlag ohne Übernahme verfallen ist. topfKennung: feste Kennung eines mealpot aus Woche und Notiz. gefallen: Zahl der Personen, die eine Karte mögen, aus den Reaktionen auf sie. kuechenchef: ob ein Konto in den Topf übernehmen darf. wochenTage: Vorgabe der Tage im Assistenten ab start bis vor den übernächsten Einkaufstag (null ohne). abends: ob ein Termin am Tag den Abend belegt. Erzeugt von rezepte_orakel.py.",
+  "woche": [
+    {
+      "name": "2026-11-30",
+      "eingabe": "2026-11-30",
+      "erwartet": true
+    },
+    {
+      "name": "2026-11-27",
+      "eingabe": "2026-11-27",
+      "erwartet": false
+    },
+    {
+      "name": "2026-02-30",
+      "eingabe": "2026-02-30",
+      "erwartet": false
+    },
+    {
+      "name": "30.11.2026",
+      "eingabe": "30.11.2026",
+      "erwartet": false
+    },
+    {
+      "name": "2026-11-30T00:00",
+      "eingabe": "2026-11-30T00:00",
+      "erwartet": false
+    },
+    {
+      "name": "leer",
+      "eingabe": "",
+      "erwartet": false
+    }
+  ],
+  "naechsteWoche": [
+    {
+      "name": "2026-11-27",
+      "heute": "2026-11-27",
+      "erwartet": "2026-11-30"
+    },
+    {
+      "name": "2026-11-30",
+      "heute": "2026-11-30",
+      "erwartet": "2026-12-07"
+    },
+    {
+      "name": "2026-11-29",
+      "heute": "2026-11-29",
+      "erwartet": "2026-11-30"
+    },
+    {
+      "name": "2026-12-28",
+      "heute": "2026-12-28",
+      "erwartet": "2027-01-04"
+    }
+  ],
+  "verfallen": [
+    {
+      "name": "vor der Woche",
+      "woche": "2026-11-30",
+      "heute": "2026-11-28",
+      "erwartet": false
+    },
+    {
+      "name": "in der Woche",
+      "woche": "2026-11-30",
+      "heute": "2026-12-06",
+      "erwartet": false
+    },
+    {
+      "name": "Montag danach",
+      "woche": "2026-11-30",
+      "heute": "2026-12-07",
+      "erwartet": true
+    }
+  ],
+  "topfKennung": [
+    {
+      "name": "einfach",
+      "woche": "2026-11-30",
+      "note": "notiz-1",
+      "erwartet": "topf-aa42e4063ed2b9c411834945"
+    },
+    {
+      "name": "lange Kennung",
+      "woche": "2026-11-30",
+      "note": "nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn",
+      "erwartet": "topf-e618c496056c4b14661b307b"
+    }
+  ],
+  "gefallen": [
+    {
+      "name": "keine",
+      "reaktionen": [],
+      "erwartet": 0
+    },
+    {
+      "name": "drei Personen",
+      "reaktionen": [
+        {
+          "seq": 1,
+          "von": "anna",
+          "emoji": "👍"
+        },
+        {
+          "seq": 2,
+          "von": "ben",
+          "emoji": "👍"
+        },
+        {
+          "seq": 3,
+          "von": "georg",
+          "emoji": "👍"
+        }
+      ],
+      "erwartet": 3
+    },
+    {
+      "name": "zurückgenommen",
+      "reaktionen": [
+        {
+          "seq": 1,
+          "von": "anna",
+          "emoji": "👍"
+        },
+        {
+          "seq": 2,
+          "von": "anna",
+          "emoji": "👍",
+          "weg": true
+        }
+      ],
+      "erwartet": 0
+    },
+    {
+      "name": "wieder gegeben",
+      "reaktionen": [
+        {
+          "seq": 1,
+          "von": "anna",
+          "emoji": "👍",
+          "weg": true
+        },
+        {
+          "seq": 2,
+          "von": "anna",
+          "emoji": "👍"
+        }
+      ],
+      "erwartet": 1
+    },
+    {
+      "name": "Reihenfolge nach seq",
+      "reaktionen": [
+        {
+          "seq": 5,
+          "von": "anna",
+          "emoji": "👍",
+          "weg": true
+        },
+        {
+          "seq": 4,
+          "von": "anna",
+          "emoji": "👍"
+        }
+      ],
+      "erwartet": 0
+    },
+    {
+      "name": "Hautfarbe zählt",
+      "reaktionen": [
+        {
+          "seq": 1,
+          "von": "anna",
+          "emoji": "👍🏽"
+        }
+      ],
+      "erwartet": 1
+    },
+    {
+      "name": "Person zählt einmal",
+      "reaktionen": [
+        {
+          "seq": 1,
+          "von": "anna",
+          "emoji": "👍"
+        },
+        {
+          "seq": 2,
+          "von": "anna",
+          "emoji": "👍🏻"
+        }
+      ],
+      "erwartet": 1
+    },
+    {
+      "name": "eine von zwei zurück",
+      "reaktionen": [
+        {
+          "seq": 1,
+          "von": "anna",
+          "emoji": "👍"
+        },
+        {
+          "seq": 2,
+          "von": "anna",
+          "emoji": "👍🏻"
+        },
+        {
+          "seq": 3,
+          "von": "anna",
+          "emoji": "👍",
+          "weg": true
+        }
+      ],
+      "erwartet": 1
+    },
+    {
+      "name": "mit Variantenwahl",
+      "reaktionen": [
+        {
+          "seq": 1,
+          "von": "ben",
+          "emoji": "👍️"
+        }
+      ],
+      "erwartet": 1
+    },
+    {
+      "name": "anderes Emoji",
+      "reaktionen": [
+        {
+          "seq": 1,
+          "von": "ben",
+          "emoji": "❤️"
+        },
+        {
+          "seq": 2,
+          "von": "ben",
+          "emoji": "👎"
+        }
+      ],
+      "erwartet": 0
+    },
+    {
+      "name": "Daumen mit Zusatz",
+      "reaktionen": [
+        {
+          "seq": 1,
+          "von": "ben",
+          "emoji": "👍👍"
+        }
+      ],
+      "erwartet": 0
+    }
+  ],
+  "kuechenchef": [
+    {
+      "name": "eingetragen",
+      "konto": "anna",
+      "chefs": [
+        "anna",
+        "ben"
+      ],
+      "admin": "georg",
+      "erwartet": true
+    },
+    {
+      "name": "nicht eingetragen",
+      "konto": "georg",
+      "chefs": [
+        "anna"
+      ],
+      "admin": "georg",
+      "erwartet": false
+    },
+    {
+      "name": "niemand eingetragen, Admin",
+      "konto": "georg",
+      "chefs": [],
+      "admin": "georg",
+      "erwartet": true
+    },
+    {
+      "name": "niemand eingetragen, Mitglied",
+      "konto": "anna",
+      "chefs": [],
+      "admin": "georg",
+      "erwartet": false
+    }
+  ],
+  "wochenTage": [
+    {
+      "name": "ohne Einkaufstag",
+      "start": "2026-11-29",
+      "uebernaechster": null,
+      "erwartet": 7
+    },
+    {
+      "name": "Samstag, morgen ist Einkauf",
+      "start": "2026-11-28",
+      "uebernaechster": "2026-12-05",
+      "erwartet": 7
+    },
+    {
+      "name": "Montag, Einkauf am Samstag",
+      "start": "2026-12-01",
+      "uebernaechster": "2026-12-12",
+      "erwartet": 11
+    },
+    {
+      "name": "heute Einkauf",
+      "start": "2026-11-29",
+      "uebernaechster": "2026-12-05",
+      "erwartet": 6
+    },
+    {
+      "name": "zu weit, gekappt",
+      "start": "2026-11-29",
+      "uebernaechster": "2026-12-31",
+      "erwartet": 14
+    },
+    {
+      "name": "am selben Tag, mindestens einer",
+      "start": "2026-11-29",
+      "uebernaechster": "2026-11-29",
+      "erwartet": 1
+    }
+  ],
+  "abends": [
+    {
+      "name": "Elternabend",
+      "tag": "2026-12-01",
+      "start": "2026-12-01T19:00",
+      "end": "2026-12-01T20:30",
+      "allDay": false,
+      "erwartet": true
+    },
+    {
+      "name": "Mittag",
+      "tag": "2026-12-01",
+      "start": "2026-12-01T12:00",
+      "end": "2026-12-01T13:00",
+      "allDay": false,
+      "erwartet": false
+    },
+    {
+      "name": "endet um fünf",
+      "tag": "2026-12-01",
+      "start": "2026-12-01T15:00",
+      "end": "2026-12-01T17:00",
+      "allDay": false,
+      "erwartet": false
+    },
+    {
+      "name": "beginnt um neun",
+      "tag": "2026-12-01",
+      "start": "2026-12-01T21:00",
+      "end": "2026-12-01T23:00",
+      "allDay": false,
+      "erwartet": false
+    },
+    {
+      "name": "über Nacht vom Vortag",
+      "tag": "2026-12-01",
+      "start": "2026-11-30T20:00",
+      "end": "2026-12-01T18:00",
+      "allDay": false,
+      "erwartet": true
+    },
+    {
+      "name": "ganztägig",
+      "tag": "2026-12-01",
+      "start": "2026-12-01",
+      "end": "2026-12-02",
+      "allDay": true,
+      "erwartet": false
+    },
+    {
+      "name": "anderer Tag",
+      "tag": "2026-12-01",
+      "start": "2026-12-02T19:00",
+      "end": "2026-12-02T20:00",
+      "allDay": false,
+      "erwartet": false
+    }
+  ]
+}

@@ -8,21 +8,21 @@ schreibt es als „Zuhause“ an Personen und Gruppen (ping/docs/PING-PROTOKOLL.
 from __future__ import annotations
 
 import voluptuous as vol
-
 from homeassistant.config_entries import ConfigEntryState
 from homeassistant.const import Platform
-from homeassistant.core import HomeAssistant, ServiceCall
+from homeassistant.core import HomeAssistant, ServiceCall, ServiceResponse, SupportsResponse
 from homeassistant.exceptions import ServiceValidationError
 from homeassistant.helpers import config_validation as cv
+from homeassistant.helpers import intent
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
 from homeassistant.helpers.typing import ConfigType
 
-from . import einkauf, ping
+from . import einkauf, gerichte, ping
 from .api import FamilySyncApi, FamilySyncFehler, NichtErreichbar
 from .const import CONF_GRUPPEN, CONF_SERVER, CONF_TOKEN, DOMAIN
 from .coordinator import FamilySyncConfigEntry, FamilySyncKoordinator
 
-PLATFORMS = [Platform.CALENDAR, Platform.NOTIFY, Platform.TODO]
+PLATFORMS = [Platform.CALENDAR, Platform.NOTIFY, Platform.SENSOR, Platform.TODO]
 CONFIG_SCHEMA = cv.config_entry_only_config_schema(DOMAIN)
 
 AKTION_SENDEN = "ping_senden"
@@ -39,6 +39,17 @@ SCHEMA_SENDEN = vol.All(
     cv.has_at_least_one_key("an", "gruppe"),
 )
 
+AKTION_GERICHT = "gericht_vorschlagen"
+SCHEMA_GERICHT = vol.Schema(
+    {
+        vol.Optional("config_entry_id"): cv.string,
+        vol.Required("gericht"): vol.All(cv.string, vol.Length(min=1, max=200)),
+        vol.Optional("woche"): cv.date,
+        vol.Exclusive("an", "ziel"): vol.All(cv.ensure_list, [cv.string]),
+        vol.Exclusive("gruppe", "ziel"): cv.string,
+    }
+)
+
 
 async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
     async def senden(call: ServiceCall) -> None:
@@ -47,7 +58,18 @@ async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
         gruppe = _gruppe(k, call.data["gruppe"]) if "gruppe" in call.data else None
         await ping.senden(k, an, gruppe, ping.nachricht(call.data["text"], call.data.get("titel")))
 
+    async def gericht(call: ServiceCall) -> ServiceResponse:
+        k = _koordinator(hass, call.data.get("config_entry_id"))
+        an = [_person(k, x) for x in call.data.get("an", [])] or None
+        gruppe = _gruppe(k, call.data["gruppe"]) if "gruppe" in call.data else None
+        e = await gerichte.vorschlagen(k, call.data["gericht"], call.data.get("woche"), an, gruppe)
+        return {"gericht": e.titel, "woche": e.woche.isoformat(), "neu": e.neu}
+
     hass.services.async_register(DOMAIN, AKTION_SENDEN, senden, schema=SCHEMA_SENDEN)
+    hass.services.async_register(
+        DOMAIN, AKTION_GERICHT, gericht, schema=SCHEMA_GERICHT, supports_response=SupportsResponse.OPTIONAL
+    )
+    intent.async_register(hass, gerichte.GerichtIntent())
     return True
 
 

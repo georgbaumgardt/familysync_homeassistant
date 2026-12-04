@@ -57,6 +57,8 @@ class FamilySyncKoordinator(DataUpdateCoordinator[Stand]):
         self.bereiche: dict[str, Bereich] = {}
         self._schreiben = asyncio.Lock()
         self.ping: PingPflege | None = None
+        # Antwort von GET /v0/familiengerichte, nur wenn es sie für Home Assistant gibt.
+        self.familiengerichte: dict[str, Any] | None = None
 
     # Konto und Rechte
 
@@ -118,13 +120,39 @@ class FamilySyncKoordinator(DataUpdateCoordinator[Stand]):
 
         if self.einkauf_stand == "aus":
             self.bereiche = {}
+            self.familiengerichte = None
             return
+        await self._familiengerichte_lesen()
         spaces = [a["id"] for a in me.get("access", []) if a.get("id")]
         for space in list(self.bereiche):
             if space not in spaces:
                 del self.bereiche[space]
         for space in spaces:
             await self._pull(space)
+
+    async def _familiengerichte_lesen(self) -> None:
+        """Die Namen der Familiengerichte (docs/GERICHTE.md 3.7). Es gibt sie nur mit dem Schalter
+        in `/v0/me`, aktiv und im Bereich der Familie, den Home Assistant sieht. Sonst None."""
+        if not self.me.get("familiengerichte"):
+            self.familiengerichte = None
+            return
+        try:
+            fg = await self.api.familiengerichte(dt_util.now().date().isoformat())
+        except Abgemeldet:
+            raise
+        except FamilySyncFehler as err:
+            if err.status in (403, 404):
+                self.familiengerichte = None  # Bereich der Familie nicht freigegeben oder Server ohne
+            else:
+                # Wie Ping: Kalender und Einkauf laufen weiter, die Liste bleibt, wie sie war.
+                LOGGER.warning("Familiengerichte: Lesen gescheitert: %s", err)
+            return
+        except NichtErreichbar as err:
+            LOGGER.warning("Familiengerichte: Lesen gescheitert: %s", err)
+            return
+        space = fg.get("space") if isinstance(fg, dict) else None
+        ok = bool(space and fg.get("aktiv") and self.zugriff(space) and isinstance(fg.get("gerichte"), list))
+        self.familiengerichte = fg if ok else None
 
     async def _pull(self, space: str) -> None:
         b = self.bereiche.setdefault(space, Bereich())
@@ -238,6 +266,10 @@ class FamilySyncKoordinator(DataUpdateCoordinator[Stand]):
 def _fehlertext(err: FamilySyncFehler) -> str:
     if err.fehler == "readonly":
         return "In diesem Bereich darf Home Assistant nur lesen."
+    if err.fehler == "chef":
+        return "Das darf nur ein Küchenchef der Familie."
+    if err.fehler == "einkauf":
+        return "Einkauf ist für die Familie gerade nur zum Lesen."
     if err.fehler == "owner":
         return "Das darf nur, wer die Liste angelegt hat, oder der Admin der Familie."
     if err.status == 404:

@@ -61,6 +61,53 @@ data:
   text: ist fertig
 ```
 
+## Familiengerichte
+
+Sind Familiengerichte für die Familie eingeschaltet und sieht Home Assistant den Bereich der
+Familie, gibt es den Sensor „Familiengerichte“ (Zahl, die Namen als Attribut `gerichte`,
+Lieblingsgerichte zuerst und in `lieblinge`) und die Aktion `family_sync.gericht_vorschlagen`.
+Sie legt ein Familiengericht als Zuhause in den Topf der Woche. Wer die Woche plant, sieht es
+unter „Von der Familie gewünscht“. Home Assistant plant nie selbst ein.
+
+- `gericht`: Name, Groß und Klein egal, oder Kennung.
+- `woche`: ein Tag dieser, der nächsten oder der übernächsten Woche, Vorgabe die nächste.
+- `an` oder `gruppe`: schickt den Vorschlag dazu als Karte in Ping, nur an Personen der Familie
+  und an Gruppen ohne Vertraute.
+- Ist Einkauf für die Familie auf „nur lesen“ gestellt, schreibt und sendet die Aktion nichts.
+
+```yaml
+action: family_sync.gericht_vorschlagen
+data:
+  gericht: Lasagne
+  an: Anna
+```
+
+**Mit Assist**: Eigene Sätze kann eine Integration nicht mitbringen. Leg dafür in deinem
+Konfigurationsordner die Datei `custom_sentences/de/family_sync.yaml` an und starte Home
+Assistant neu:
+
+```yaml
+language: de
+intents:
+  FamilySyncGerichtVorschlagen:
+    data:
+      - sentences:
+          - "(schlag|schlage) {gericht} [für] [die] {woche} Woche vor"
+          - "(schlag|schlage) {gericht} vor"
+          - "wünsch[e] mir {gericht} [für] [die] {woche} Woche"
+lists:
+  gericht:
+    wildcard: true
+  woche:
+    values:
+      - diese
+      - nächste
+      - übernächste
+```
+
+Dann versteht Assist etwa „Schlag Lasagne für nächste Woche vor“ und antwortet „Lasagne liegt für
+die Woche ab 7. Dezember im Topf.“ Kennt es das Gericht nicht, sagt es das.
+
 ## Datenschutz
 
 Was Home Assistant zeigt, sieht jeder vor dem Bildschirm. Wer in Home Assistant einen
@@ -94,3 +141,7 @@ code shown in Home Assistant. Calendars are read only. Shopping lists can be add
 checked off; checking off marks an item as bought. With Ping enabled for the family, Home
 Assistant writes end-to-end encrypted messages as “Home” to people (one notify entity each, or
 the `family_sync.ping_senden` action) and to groups set up in the integration options.
+With family dishes enabled, a sensor lists their names and the action
+`family_sync.gericht_vorschlagen` puts a dish as a wish into the pot of the week, optionally with a
+card in Ping. For Assist, copy the sentence file from the German section into
+`custom_sentences/de/` in your configuration folder.

@@ -2,8 +2,9 @@
 
 Nur die Pfade, die ein Token der Art `haus` darf: Gerätecode, `GET /v0/me`, `POST /v0/logout`,
 `GET /v0/wait`, `GET /v0/people`, `GET /v0/haus/kalender`, `GET /v0/haus/termine`,
-`pull`/`push` unter `/v0/einkauf/` und seit H3 die Pfade von Ping für Karten, Unterhaltungen,
-Epochen und Nachrichten (ping/docs/PING-PROTOKOLL.md Abschnitte 8 und 12).
+`pull`/`push` unter `/v0/einkauf/`, `GET /v0/familiengerichte` und seit H3 die Pfade von Ping
+für Karten, Unterhaltungen, Epochen und Nachrichten (ping/docs/PING-PROTOKOLL.md Abschnitte 8
+und 12).
 """
 
 from __future__ import annotations
@@ -172,6 +173,13 @@ class FamilySyncApi:
         _, daten = await self._anfrage(
             "POST", f"/v0/einkauf/{quote(space, safe='')}/push", {"changes": changes}
         )
+        return daten
+
+    # Familiengerichte (Abschnitt 45 und 49, „Familiengerichte“)
+
+    async def familiengerichte(self, heute: str) -> dict[str, Any]:
+        """`{space, aktiv, gerichte: [{id, title, favorite, last}]}` für die Familie des Hauskontos."""
+        _, daten = await self._anfrage("GET", "/v0/familiengerichte", params={"heute": heute})
         return daten
 
     # Ping (ping/docs/PING-PROTOKOLL.md Abschnitt 8)

@@ -75,6 +75,12 @@
       "gruppe": {
         "name": "Ping group {name}"
       }
+    },
+    "sensor": {
+      "familiengerichte": {
+        "name": "Family dishes",
+        "unit_of_measurement": "dishes"
+      }
     }
   },
   "issues": {
@@ -117,6 +123,32 @@
         "titel": {
           "name": "Title",
           "description": "Optional first line."
+        },
+        "config_entry_id": {
+          "name": "Family",
+          "description": "Only needed with more than one connected family."
+        }
+      }
+    },
+    "gericht_vorschlagen": {
+      "name": "Suggest a family dish",
+      "description": "Puts a family dish as a wish into the pot of the week, as Home. Whoever plans the week sees it under “Wished by the family”. Optionally sends the suggestion as a card in Ping.",
+      "fields": {
+        "gericht": {
+          "name": "Dish",
+          "description": "Name of a family dish (case does not matter) or its ID."
+        },
+        "woche": {
+          "name": "Week",
+          "description": "A day of the week: this week, next week or the week after. Default: next week."
+        },
+        "an": {
+          "name": "To",
+          "description": "People of the family who also get the suggestion as a card in Ping."
+        },
+        "gruppe": {
+          "name": "Group",
+          "description": "A Ping group from Home that gets the card, instead of people. Only groups without trusted people outside the family."
         },
         "config_entry_id": {
           "name": "Family",

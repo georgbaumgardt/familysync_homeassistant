@@ -43,6 +43,7 @@ class FakeServer:
             ],
             "einkauf": True,
             "einkaufStand": "frei",
+            "members": ["anna", "ben"],
             "device": 7,
             "now": 1_800_000_000_000,
         }
@@ -60,6 +61,16 @@ class FakeServer:
         # Ping ist aus, bis ein Test es einschaltet (ping_fake.PingServer, Konto haus1).
         self.ping = PingServer()
         self.ping.ping_an = False
+        # Familiengerichte: aus, bis ein Test `me["familiengerichte"]` setzt.
+        self.fg: dict[str, Any] = {"space": SPACE, "aktiv": True, "gerichte": [
+            {"id": "n-lasagne", "title": "Lasagne", "favorite": False, "last": None},
+            {"id": "n-chili", "title": "Chili", "favorite": True, "last": "2026-11-20"},
+            {"id": "n-suppe", "title": "Suppe", "favorite": False, "last": None},
+        ]}
+        self.fg_status = 200
+        # Weitere Personen in GET /v0/people, etwa Vertraute.
+        self.personen_extra: list[dict[str, str]] = []
+        self.fg_heute: list[str] = []
 
     def change(self, table: str, ident: str, feld: str, wert: Any) -> None:
         ts = f"{1_700_000_000_000 + len(self.changes):015d}-00000-aaaaaaaa"
@@ -84,6 +95,7 @@ class FakeServer:
         if pfad == "/v0/people":
             return self.antwort(method, url, 200, {"people": [
                 {"user": "haus1", "display": "Zuhause"}, {"user": "anna", "display": "Anna"}, {"user": "ben", "display": "Ben"},
+                *self.personen_extra,
             ]})
         if pfad.startswith("/v0/ping/"):
             try:
@@ -91,6 +103,11 @@ class FakeServer:
             except FamilySyncFehler as err:
                 status, daten = err.status, {"error": err.fehler}
             return self.antwort(method, url, status, daten)
+        if pfad == "/v0/familiengerichte":
+            self.fg_heute.append(q.get("heute", ""))
+            if self.fg_status != 200:
+                return self.antwort(method, url, self.fg_status, {"error": "forbidden"})
+            return self.antwort(method, url, 200, self.fg)
         if pfad == "/v0/haus/kalender":
             return self.antwort(method, url, 200, {"kalender": self.kalender, "stand": json.dumps([self.kalender, self.termine])})
         if pfad == "/v0/haus/termine":

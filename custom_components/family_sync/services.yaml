@@ -22,3 +22,26 @@ ping_senden:
       selector:
         config_entry:
           integration: family_sync
+gericht_vorschlagen:
+  fields:
+    gericht:
+      required: true
+      example: Lasagne
+      selector:
+        text:
+    woche:
+      selector:
+        date:
+    an:
+      example: anna
+      selector:
+        text:
+          multiple: true
+    gruppe:
+      example: Eltern
+      selector:
+        text:
+    config_entry_id:
+      selector:
+        config_entry:
+          integration: family_sync

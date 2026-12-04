@@ -1,0 +1,4108 @@
+{
+  "zweck": "Familiengerichte, Protokoll Abschnitt 45 „Familiengerichte“. familienbereich: Bereich der Familie aus den Bereichen (created in ms), null ohne. zaehlt: ob eine Notiz ein Familiengericht ist, enc nennt verschlüsselte Felder. aktiv: Einstellung des Admins, Bereich der Familie da, Stand von Einkauf. liste: Antwort von GET /v0/familiengerichte ohne space, gerichte nach normalisiertem Titel (Codepunkte), dann Kennung. tag: ob day in der Woche liegt. tagRecht: Antwort auf eine Änderung von day nach Recht auf den Bereich und Stand. terminKennung: Kennung des Termins aus Tag, Notiz oder Gericht. termin: was der Server nach einem gespeicherten day schreibt, null für nichts, termin \"bleibt\", wenn er lebt. karte: Karte und Topf eines Vorschlags in Ping. zutatKennung: Kennung des Blocks einer übernommenen Zutat. uebernahme: was ein Gerät mit einem dish tut, notizen nach <Bereich>/<Kennung>, nur die das Gerät lesen kann. topfPaar: Wünsche im Topf, ein alter Eintrag mit dish und ein neuer mit note derselben Woche als einer, gerichte nach <Bereich>/<Kennung> mit migrated, geplant: planned lebt. Erzeugt von familiengerichte_orakel.py.",
+  "familienbereich": [
+    {
+      "name": "zuerst angelegt, nicht nur lesen, ohne Vertraute",
+      "bereiche": [
+        {
+          "id": "s-a",
+          "kind": "family",
+          "family": "f1",
+          "audience": "family",
+          "mode": "write",
+          "created": 2000
+        },
+        {
+          "id": "s-b",
+          "kind": "family",
+          "family": "f1",
+          "audience": "family",
+          "mode": "write",
+          "created": 1000
+        },
+        {
+          "id": "s-0",
+          "kind": "family",
+          "family": "f1",
+          "audience": "family",
+          "mode": "read",
+          "created": 500
+        },
+        {
+          "id": "s-1",
+          "kind": "family",
+          "family": "f1",
+          "audience": "family",
+          "mode": "write",
+          "trusted": [
+            "oma"
+          ],
+          "created": 600
+        },
+        {
+          "id": "s-g",
+          "kind": "family",
+          "family": "f1",
+          "audience": "group",
+          "mode": "write",
+          "created": 700
+        },
+        {
+          "id": "s-v",
+          "kind": "trusted",
+          "family": "f1",
+          "created": 800
+        },
+        {
+          "id": "anna-privat",
+          "kind": "private",
+          "created": 100
+        },
+        {
+          "id": "s-d",
+          "kind": "family",
+          "family": "f2",
+          "audience": "family",
+          "mode": "write",
+          "created": 3000
+        },
+        {
+          "id": "s-c",
+          "kind": "family",
+          "family": "f2",
+          "audience": "family",
+          "mode": "write",
+          "created": 3000
+        }
+      ],
+      "familie": "f1",
+      "erwartet": "s-b"
+    },
+    {
+      "name": "gleiche Zeit, kleinste Kennung",
+      "bereiche": [
+        {
+          "id": "s-a",
+          "kind": "family",
+          "family": "f1",
+          "audience": "family",
+          "mode": "write",
+          "created": 2000
+        },
+        {
+          "id": "s-b",
+          "kind": "family",
+          "family": "f1",
+          "audience": "family",
+          "mode": "write",
+          "created": 1000
+        },
+        {
+          "id": "s-0",
+          "kind": "family",
+          "family": "f1",
+          "audience": "family",
+          "mode": "read",
+          "created": 500
+        },
+        {
+          "id": "s-1",
+          "kind": "family",
+          "family": "f1",
+          "audience": "family",
+          "mode": "write",
+          "trusted": [
+            "oma"
+          ],
+          "created": 600
+        },
+        {
+          "id": "s-g",
+          "kind": "family",
+          "family": "f1",
+          "audience": "group",
+          "mode": "write",
+          "created": 700
+        },
+        {
+          "id": "s-v",
+          "kind": "trusted",
+          "family": "f1",
+          "created": 800
+        },
+        {
+          "id": "anna-privat",
+          "kind": "private",
+          "created": 100
+        },
+        {
+          "id": "s-d",
+          "kind": "family",
+          "family": "f2",
+          "audience": "family",
+          "mode": "write",
+          "created": 3000
+        },
+        {
+          "id": "s-c",
+          "kind": "family",
+          "family": "f2",
+          "audience": "family",
+          "mode": "write",
+          "created": 3000
+        }
+      ],
+      "familie": "f2",
+      "erwartet": "s-c"
+    },
+    {
+      "name": "nur lesen, mit Vertrauten, Gruppe",
+      "bereiche": [
+        {
+          "id": "s-0",
+          "kind": "family",
+          "family": "f1",
+          "audience": "family",
+          "mode": "read",
+          "created": 500
+        },
+        {
+          "id": "s-1",
+          "kind": "family",
+          "family": "f1",
+          "audience": "family",
+          "mode": "write",
+          "trusted": [
+            "oma"
+          ],
+          "created": 600
+        },
+        {
+          "id": "s-g",
+          "kind": "family",
+          "family": "f1",
+          "audience": "group",
+          "mode": "write",
+          "created": 700
+        },
+        {
+          "id": "s-v",
+          "kind": "trusted",
+          "family": "f1",
+          "created": 800
+        }
+      ],
+      "familie": "f1",
+      "erwartet": null
+    },
+    {
+      "name": "unbekannte Familie",
+      "bereiche": [
+        {
+          "id": "s-a",
+          "kind": "family",
+          "family": "f1",
+          "audience": "family",
+          "mode": "write",
+          "created": 2000
+        },
+        {
+          "id": "s-b",
+          "kind": "family",
+          "family": "f1",
+          "audience": "family",
+          "mode": "write",
+          "created": 1000
+        },
+        {
+          "id": "s-0",
+          "kind": "family",
+          "family": "f1",
+          "audience": "family",
+          "mode": "read",
+          "created": 500
+        },
+        {
+          "id": "s-1",
+          "kind": "family",
+          "family": "f1",
+          "audience": "family",
+          "mode": "write",
+          "trusted": [
+            "oma"
+          ],
+          "created": 600
+        },
+        {
+          "id": "s-g",
+          "kind": "family",
+          "family": "f1",
+          "audience": "group",
+          "mode": "write",
+          "created": 700
+        },
+        {
+          "id": "s-v",
+          "kind": "trusted",
+          "family": "f1",
+          "created": 800
+        },
+        {
+          "id": "anna-privat",
+          "kind": "private",
+          "created": 100
+        },
+        {
+          "id": "s-d",
+          "kind": "family",
+          "family": "f2",
+          "audience": "family",
+          "mode": "write",
+          "created": 3000
+        },
+        {
+          "id": "s-c",
+          "kind": "family",
+          "family": "f2",
+          "audience": "family",
+          "mode": "write",
+          "created": 3000
+        }
+      ],
+      "familie": "f9",
+      "erwartet": null
+    }
+  ],
+  "zaehlt": [
+    {
+      "name": "Rezept mit family im Bereich der Familie",
+      "notiz": {
+        "id": "n1",
+        "space": "s-b",
+        "title": "Lasagne",
+        "recipe": {
+          "servings": 4,
+          "minutes": 60
+        },
+        "family": true
+      },
+      "familienbereich": "s-b",
+      "erwartet": true
+    },
+    {
+      "name": "family fehlt",
+      "notiz": {
+        "id": "n1",
+        "space": "s-b",
+        "title": "Lasagne",
+        "recipe": {
+          "servings": 4,
+          "minutes": 60
+        },
+        "family": null
+      },
+      "familienbereich": "s-b",
+      "erwartet": false
+    },
+    {
+      "name": "family falsch",
+      "notiz": {
+        "id": "n1",
+        "space": "s-b",
+        "title": "Lasagne",
+        "recipe": {
+          "servings": 4,
+          "minutes": 60
+        },
+        "family": false
+      },
+      "familienbereich": "s-b",
+      "erwartet": false
+    },
+    {
+      "name": "ohne recipe",
+      "notiz": {
+        "id": "n1",
+        "space": "s-b",
+        "title": "Lasagne",
+        "recipe": null,
+        "family": true
+      },
+      "familienbereich": "s-b",
+      "erwartet": false
+    },
+    {
+      "name": "gelöscht",
+      "notiz": {
+        "id": "n1",
+        "space": "s-b",
+        "title": "Lasagne",
+        "recipe": {
+          "servings": 4,
+          "minutes": 60
+        },
+        "family": true,
+        "deleted": true
+      },
+      "familienbereich": "s-b",
+      "erwartet": false
+    },
+    {
+      "name": "family verschlüsselt",
+      "notiz": {
+        "id": "n1",
+        "space": "s-b",
+        "title": "Lasagne",
+        "recipe": {
+          "servings": 4,
+          "minutes": 60
+        },
+        "family": true,
+        "enc": [
+          "family"
+        ]
+      },
+      "familienbereich": "s-b",
+      "erwartet": false
+    },
+    {
+      "name": "Titel verschlüsselt",
+      "notiz": {
+        "id": "n1",
+        "space": "s-b",
+        "title": "Lasagne",
+        "recipe": {
+          "servings": 4,
+          "minutes": 60
+        },
+        "family": true,
+        "enc": [
+          "title"
+        ]
+      },
+      "familienbereich": "s-b",
+      "erwartet": false
+    },
+    {
+      "name": "anderes Feld verschlüsselt",
+      "notiz": {
+        "id": "n1",
+        "space": "s-b",
+        "title": "Lasagne",
+        "recipe": {
+          "servings": 4,
+          "minutes": 60
+        },
+        "family": true,
+        "enc": [
+          "tags"
+        ]
+      },
+      "familienbereich": "s-b",
+      "erwartet": true
+    },
+    {
+      "name": "in einer Gruppe",
+      "notiz": {
+        "id": "n1",
+        "space": "s-g",
+        "title": "Lasagne",
+        "recipe": {
+          "servings": 4,
+          "minutes": 60
+        },
+        "family": true
+      },
+      "familienbereich": "s-b",
+      "erwartet": false
+    },
+    {
+      "name": "privat",
+      "notiz": {
+        "id": "n1",
+        "space": "anna-privat",
+        "title": "Lasagne",
+        "recipe": {
+          "servings": 4,
+          "minutes": 60
+        },
+        "family": true
+      },
+      "familienbereich": "s-b",
+      "erwartet": false
+    },
+    {
+      "name": "ohne Bereich der Familie",
+      "notiz": {
+        "id": "n1",
+        "space": "s-b",
+        "title": "Lasagne",
+        "recipe": {
+          "servings": 4,
+          "minutes": 60
+        },
+        "family": true
+      },
+      "familienbereich": null,
+      "erwartet": false
+    }
+  ],
+  "aktiv": [
+    {
+      "name": "an, frei",
+      "an": true,
+      "bereich": true,
+      "stand": "frei",
+      "erwartet": true
+    },
+    {
+      "name": "an, lesen (Entscheidung 50)",
+      "an": true,
+      "bereich": true,
+      "stand": "lesen",
+      "erwartet": true
+    },
+    {
+      "name": "an, Einkauf aus",
+      "an": true,
+      "bereich": true,
+      "stand": "aus",
+      "erwartet": false
+    },
+    {
+      "name": "aus, frei",
+      "an": false,
+      "bereich": true,
+      "stand": "frei",
+      "erwartet": false
+    },
+    {
+      "name": "an, ohne Bereich der Familie",
+      "an": true,
+      "bereich": false,
+      "stand": "frei",
+      "erwartet": false
+    }
+  ],
+  "liste": [
+    {
+      "name": "heute 04.12.",
+      "familienbereich": "s-b",
+      "aktiv": true,
+      "heute": "2026-12-04",
+      "notizen": [
+        {
+          "id": "n1",
+          "space": "s-b",
+          "title": "Lasagne",
+          "recipe": {
+            "servings": 4
+          },
+          "family": true,
+          "favorite": true
+        },
+        {
+          "id": "g-7",
+          "space": "s-b",
+          "title": "  Omas\tGulasch ",
+          "recipe": {
+            "servings": 4
+          },
+          "family": true,
+          "source": "dish:g-7"
+        },
+        {
+          "id": "n2",
+          "space": "s-b",
+          "title": "Ärger-Auflauf",
+          "recipe": {
+            "servings": 2
+          },
+          "family": true
+        },
+        {
+          "id": "n3",
+          "space": "s-b",
+          "title": "  ",
+          "recipe": {
+            "servings": 4
+          },
+          "family": true
+        },
+        {
+          "id": "n4",
+          "space": "s-b",
+          "title": "Kein Familiengericht",
+          "recipe": {
+            "servings": 4
+          }
+        },
+        {
+          "id": "n5",
+          "space": "s-g",
+          "title": "Gruppe",
+          "recipe": {
+            "servings": 4
+          },
+          "family": true
+        },
+        {
+          "id": "n6",
+          "space": "s-b",
+          "title": "apfelstrudel",
+          "recipe": {
+            "servings": 4
+          },
+          "family": true,
+          "favorite": false
+        },
+        {
+          "id": "n7",
+          "space": "s-b",
+          "title": "Sehr Sehr Sehr Sehr Sehr Sehr Sehr Sehr Sehr Sehr Sehr Sehr Sehr Sehr Sehr Sehr Sehr Sehr Sehr Sehr Sehr Sehr Sehr Sehr Sehr Sehr Sehr Sehr Sehr Sehr Sehr Sehr Sehr Sehr Sehr Sehr Sehr Sehr Sehr Sehr langer Name 🍝",
+          "recipe": {
+            "servings": 4
+          },
+          "family": true
+        }
+      ],
+      "kalender": [
+        {
+          "space": "s-b",
+          "id": "essen",
+          "role": "meals"
+        },
+        {
+          "space": "s-b",
+          "id": "alt",
+          "role": "meals",
+          "deleted": true
+        },
+        {
+          "space": "s-b",
+          "id": "arbeit"
+        }
+      ],
+      "termine": [
+        {
+          "space": "s-b",
+          "id": "e1",
+          "calendar": "essen",
+          "time": {
+            "start": "2026-11-20",
+            "end": "2026-11-21",
+            "allDay": true
+          },
+          "recipe": {
+            "note": "n1"
+          }
+        },
+        {
+          "space": "s-b",
+          "id": "e2",
+          "calendar": "essen",
+          "time": {
+            "start": "2026-11-27",
+            "end": "2026-11-28",
+            "allDay": true
+          },
+          "recipe": {
+            "note": "n1",
+            "space": "s-b"
+          }
+        },
+        {
+          "space": "s-b",
+          "id": "e3",
+          "calendar": "essen",
+          "time": {
+            "start": "2026-12-04",
+            "end": "2026-12-05",
+            "allDay": true
+          },
+          "recipe": {
+            "note": "n1"
+          }
+        },
+        {
+          "space": "s-b",
+          "id": "e4",
+          "calendar": "essen",
+          "time": {
+            "start": "2026-11-30T18:00",
+            "end": "2026-11-30T19:00",
+            "zone": "Europe/Berlin",
+            "allDay": false
+          },
+          "dish": {
+            "id": "g-7"
+          }
+        },
+        {
+          "space": "s-b",
+          "id": "e5",
+          "calendar": "essen",
+          "time": {
+            "start": "2026-12-01",
+            "end": "2026-12-02",
+            "allDay": true
+          },
+          "recipe": {
+            "note": "n2"
+          },
+          "deleted": true
+        },
+        {
+          "space": "s-b",
+          "id": "e6",
+          "calendar": "alt",
+          "time": {
+            "start": "2026-12-01",
+            "end": "2026-12-02",
+            "allDay": true
+          },
+          "recipe": {
+            "note": "n2"
+          }
+        },
+        {
+          "space": "s-b",
+          "id": "e7",
+          "calendar": "arbeit",
+          "time": {
+            "start": "2026-12-01",
+            "end": "2026-12-02",
+            "allDay": true
+          },
+          "recipe": {
+            "note": "n2"
+          }
+        },
+        {
+          "space": "s-b",
+          "id": "e8",
+          "calendar": "essen",
+          "time": {
+            "start": "2026-11-02",
+            "end": "2026-11-03",
+            "allDay": true,
+            "rrule": "FREQ=WEEKLY"
+          },
+          "recipe": {
+            "note": "n6"
+          }
+        },
+        {
+          "space": "s-b",
+          "id": "e9",
+          "calendar": "essen",
+          "time": {
+            "start": "2026-11-15",
+            "end": "2026-11-16",
+            "allDay": true
+          },
+          "recipe": {
+            "note": "n6",
+            "space": "anna-privat"
+          }
+        },
+        {
+          "space": "s-b",
+          "id": "e10",
+          "calendar": "essen",
+          "time": {
+            "start": "2026-11-18",
+            "end": "2026-11-19",
+            "allDay": true
+          },
+          "recipe": {
+            "note": "n6"
+          },
+          "enc": [
+            "recipe"
+          ]
+        },
+        {
+          "space": "s-g",
+          "id": "e11",
+          "calendar": "essen",
+          "time": {
+            "start": "2026-11-25",
+            "end": "2026-11-26",
+            "allDay": true
+          },
+          "recipe": {
+            "note": "n6"
+          }
+        }
+      ],
+      "erwartet": {
+        "aktiv": true,
+        "gerichte": [
+          {
+            "id": "n6",
+            "title": "apfelstrudel",
+            "favorite": false,
+            "last": "2026-11-15"
+          },
+          {
+            "id": "n1",
+            "title": "Lasagne",
+            "favorite": true,
+            "last": "2026-11-27"
+          },
+          {
+            "id": "n3",
+            "title": "Ohne Titel",
+            "favorite": false,
+            "last": null
+          },
+          {
+            "id": "g-7",
+            "title": "Omas Gulasch",
+            "favorite": false,
+            "last": "2026-11-30"
+          },
+          {
+            "id": "n7",
+            "title": "Sehr Sehr Sehr Sehr Sehr Sehr Sehr Sehr Sehr Sehr Sehr Sehr Sehr Sehr Sehr Sehr Sehr Sehr Sehr Sehr Sehr Sehr Sehr Sehr Sehr Sehr Sehr Sehr Sehr Sehr Sehr Sehr Sehr Sehr Sehr Sehr Sehr Sehr Sehr Sehr ",
+            "favorite": false,
+            "last": null
+          },
+          {
+            "id": "n2",
+            "title": "Ärger-Auflauf",
+            "favorite": false,
+            "last": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "heute 21.11.",
+      "familienbereich": "s-b",
+      "aktiv": true,
+      "heute": "2026-11-21",
+      "notizen": [
+        {
+          "id": "n1",
+          "space": "s-b",
+          "title": "Lasagne",
+          "recipe": {
+            "servings": 4
+          },
+          "family": true,
+          "favorite": true
+        },
+        {
+          "id": "g-7",
+          "space": "s-b",
+          "title": "  Omas\tGulasch ",
+          "recipe": {
+            "servings": 4
+          },
+          "family": true,
+          "source": "dish:g-7"
+        },
+        {
+          "id": "n2",
+          "space": "s-b",
+          "title": "Ärger-Auflauf",
+          "recipe": {
+            "servings": 2
+          },
+          "family": true
+        },
+        {
+          "id": "n3",
+          "space": "s-b",
+          "title": "  ",
+          "recipe": {
+            "servings": 4
+          },
+          "family": true
+        },
+        {
+          "id": "n4",
+          "space": "s-b",
+          "title": "Kein Familiengericht",
+          "recipe": {
+            "servings": 4
+          }
+        },
+        {
+          "id": "n5",
+          "space": "s-g",
+          "title": "Gruppe",
+          "recipe": {
+            "servings": 4
+          },
+          "family": true
+        },
+        {
+          "id": "n6",
+          "space": "s-b",
+          "title": "apfelstrudel",
+          "recipe": {
+            "servings": 4
+          },
+          "family": true,
+          "favorite": false
+        },
+        {
+          "id": "n7",
+          "space": "s-b",
+          "title": "Sehr Sehr Sehr Sehr Sehr Sehr Sehr Sehr Sehr Sehr Sehr Sehr Sehr Sehr Sehr Sehr Sehr Sehr Sehr Sehr Sehr Sehr Sehr Sehr Sehr Sehr Sehr Sehr Sehr Sehr Sehr Sehr Sehr Sehr Sehr Sehr Sehr Sehr Sehr Sehr langer Name 🍝",
+          "recipe": {
+            "servings": 4
+          },
+          "family": true
+        }
+      ],
+      "kalender": [
+        {
+          "space": "s-b",
+          "id": "essen",
+          "role": "meals"
+        },
+        {
+          "space": "s-b",
+          "id": "alt",
+          "role": "meals",
+          "deleted": true
+        },
+        {
+          "space": "s-b",
+          "id": "arbeit"
+        }
+      ],
+      "termine": [
+        {
+          "space": "s-b",
+          "id": "e1",
+          "calendar": "essen",
+          "time": {
+            "start": "2026-11-20",
+            "end": "2026-11-21",
+            "allDay": true
+          },
+          "recipe": {
+            "note": "n1"
+          }
+        },
+        {
+          "space": "s-b",
+          "id": "e2",
+          "calendar": "essen",
+          "time": {
+            "start": "2026-11-27",
+            "end": "2026-11-28",
+            "allDay": true
+          },
+          "recipe": {
+            "note": "n1",
+            "space": "s-b"
+          }
+        },
+        {
+          "space": "s-b",
+          "id": "e3",
+          "calendar": "essen",
+          "time": {
+            "start": "2026-12-04",
+            "end": "2026-12-05",
+            "allDay": true
+          },
+          "recipe": {
+            "note": "n1"
+          }
+        },
+        {
+          "space": "s-b",
+          "id": "e4",
+          "calendar": "essen",
+          "time": {
+            "start": "2026-11-30T18:00",
+            "end": "2026-11-30T19:00",
+            "zone": "Europe/Berlin",
+            "allDay": false
+          },
+          "dish": {
+            "id": "g-7"
+          }
+        },
+        {
+          "space": "s-b",
+          "id": "e5",
+          "calendar": "essen",
+          "time": {
+            "start": "2026-12-01",
+            "end": "2026-12-02",
+            "allDay": true
+          },
+          "recipe": {
+            "note": "n2"
+          },
+          "deleted": true
+        },
+        {
+          "space": "s-b",
+          "id": "e6",
+          "calendar": "alt",
+          "time": {
+            "start": "2026-12-01",
+            "end": "2026-12-02",
+            "allDay": true
+          },
+          "recipe": {
+            "note": "n2"
+          }
+        },
+        {
+          "space": "s-b",
+          "id": "e7",
+          "calendar": "arbeit",
+          "time": {
+            "start": "2026-12-01",
+            "end": "2026-12-02",
+            "allDay": true
+          },
+          "recipe": {
+            "note": "n2"
+          }
+        },
+        {
+          "space": "s-b",
+          "id": "e8",
+          "calendar": "essen",
+          "time": {
+            "start": "2026-11-02",
+            "end": "2026-11-03",
+            "allDay": true,
+            "rrule": "FREQ=WEEKLY"
+          },
+          "recipe": {
+            "note": "n6"
+          }
+        },
+        {
+          "space": "s-b",
+          "id": "e9",
+          "calendar": "essen",
+          "time": {
+            "start": "2026-11-15",
+            "end": "2026-11-16",
+            "allDay": true
+          },
+          "recipe": {
+            "note": "n6",
+            "space": "anna-privat"
+          }
+        },
+        {
+          "space": "s-b",
+          "id": "e10",
+          "calendar": "essen",
+          "time": {
+            "start": "2026-11-18",
+            "end": "2026-11-19",
+            "allDay": true
+          },
+          "recipe": {
+            "note": "n6"
+          },
+          "enc": [
+            "recipe"
+          ]
+        },
+        {
+          "space": "s-g",
+          "id": "e11",
+          "calendar": "essen",
+          "time": {
+            "start": "2026-11-25",
+            "end": "2026-11-26",
+            "allDay": true
+          },
+          "recipe": {
+            "note": "n6"
+          }
+        }
+      ],
+      "erwartet": {
+        "aktiv": true,
+        "gerichte": [
+          {
+            "id": "n6",
+            "title": "apfelstrudel",
+            "favorite": false,
+            "last": "2026-11-15"
+          },
+          {
+            "id": "n1",
+            "title": "Lasagne",
+            "favorite": true,
+            "last": "2026-11-20"
+          },
+          {
+            "id": "n3",
+            "title": "Ohne Titel",
+            "favorite": false,
+            "last": null
+          },
+          {
+            "id": "g-7",
+            "title": "Omas Gulasch",
+            "favorite": false,
+            "last": null
+          },
+          {
+            "id": "n7",
+            "title": "Sehr Sehr Sehr Sehr Sehr Sehr Sehr Sehr Sehr Sehr Sehr Sehr Sehr Sehr Sehr Sehr Sehr Sehr Sehr Sehr Sehr Sehr Sehr Sehr Sehr Sehr Sehr Sehr Sehr Sehr Sehr Sehr Sehr Sehr Sehr Sehr Sehr Sehr Sehr Sehr ",
+            "favorite": false,
+            "last": null
+          },
+          {
+            "id": "n2",
+            "title": "Ärger-Auflauf",
+            "favorite": false,
+            "last": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "Familiengerichte aus",
+      "familienbereich": "s-b",
+      "aktiv": false,
+      "heute": "2026-12-04",
+      "notizen": [
+        {
+          "id": "n1",
+          "space": "s-b",
+          "title": "Lasagne",
+          "recipe": {
+            "servings": 4
+          },
+          "family": true,
+          "favorite": true
+        },
+        {
+          "id": "g-7",
+          "space": "s-b",
+          "title": "  Omas\tGulasch ",
+          "recipe": {
+            "servings": 4
+          },
+          "family": true,
+          "source": "dish:g-7"
+        },
+        {
+          "id": "n2",
+          "space": "s-b",
+          "title": "Ärger-Auflauf",
+          "recipe": {
+            "servings": 2
+          },
+          "family": true
+        },
+        {
+          "id": "n3",
+          "space": "s-b",
+          "title": "  ",
+          "recipe": {
+            "servings": 4
+          },
+          "family": true
+        },
+        {
+          "id": "n4",
+          "space": "s-b",
+          "title": "Kein Familiengericht",
+          "recipe": {
+            "servings": 4
+          }
+        },
+        {
+          "id": "n5",
+          "space": "s-g",
+          "title": "Gruppe",
+          "recipe": {
+            "servings": 4
+          },
+          "family": true
+        },
+        {
+          "id": "n6",
+          "space": "s-b",
+          "title": "apfelstrudel",
+          "recipe": {
+            "servings": 4
+          },
+          "family": true,
+          "favorite": false
+        },
+        {
+          "id": "n7",
+          "space": "s-b",
+          "title": "Sehr Sehr Sehr Sehr Sehr Sehr Sehr Sehr Sehr Sehr Sehr Sehr Sehr Sehr Sehr Sehr Sehr Sehr Sehr Sehr Sehr Sehr Sehr Sehr Sehr Sehr Sehr Sehr Sehr Sehr Sehr Sehr Sehr Sehr Sehr Sehr Sehr Sehr Sehr Sehr langer Name 🍝",
+          "recipe": {
+            "servings": 4
+          },
+          "family": true
+        }
+      ],
+      "kalender": [
+        {
+          "space": "s-b",
+          "id": "essen",
+          "role": "meals"
+        },
+        {
+          "space": "s-b",
+          "id": "alt",
+          "role": "meals",
+          "deleted": true
+        },
+        {
+          "space": "s-b",
+          "id": "arbeit"
+        }
+      ],
+      "termine": [
+        {
+          "space": "s-b",
+          "id": "e1",
+          "calendar": "essen",
+          "time": {
+            "start": "2026-11-20",
+            "end": "2026-11-21",
+            "allDay": true
+          },
+          "recipe": {
+            "note": "n1"
+          }
+        },
+        {
+          "space": "s-b",
+          "id": "e2",
+          "calendar": "essen",
+          "time": {
+            "start": "2026-11-27",
+            "end": "2026-11-28",
+            "allDay": true
+          },
+          "recipe": {
+            "note": "n1",
+            "space": "s-b"
+          }
+        },
+        {
+          "space": "s-b",
+          "id": "e3",
+          "calendar": "essen",
+          "time": {
+            "start": "2026-12-04",
+            "end": "2026-12-05",
+            "allDay": true
+          },
+          "recipe": {
+            "note": "n1"
+          }
+        },
+        {
+          "space": "s-b",
+          "id": "e4",
+          "calendar": "essen",
+          "time": {
+            "start": "2026-11-30T18:00",
+            "end": "2026-11-30T19:00",
+            "zone": "Europe/Berlin",
+            "allDay": false
+          },
+          "dish": {
+            "id": "g-7"
+          }
+        },
+        {
+          "space": "s-b",
+          "id": "e5",
+          "calendar": "essen",
+          "time": {
+            "start": "2026-12-01",
+            "end": "2026-12-02",
+            "allDay": true
+          },
+          "recipe": {
+            "note": "n2"
+          },
+          "deleted": true
+        },
+        {
+          "space": "s-b",
+          "id": "e6",
+          "calendar": "alt",
+          "time": {
+            "start": "2026-12-01",
+            "end": "2026-12-02",
+            "allDay": true
+          },
+          "recipe": {
+            "note": "n2"
+          }
+        },
+        {
+          "space": "s-b",
+          "id": "e7",
+          "calendar": "arbeit",
+          "time": {
+            "start": "2026-12-01",
+            "end": "2026-12-02",
+            "allDay": true
+          },
+          "recipe": {
+            "note": "n2"
+          }
+        },
+        {
+          "space": "s-b",
+          "id": "e8",
+          "calendar": "essen",
+          "time": {
+            "start": "2026-11-02",
+            "end": "2026-11-03",
+            "allDay": true,
+            "rrule": "FREQ=WEEKLY"
+          },
+          "recipe": {
+            "note": "n6"
+          }
+        },
+        {
+          "space": "s-b",
+          "id": "e9",
+          "calendar": "essen",
+          "time": {
+            "start": "2026-11-15",
+            "end": "2026-11-16",
+            "allDay": true
+          },
+          "recipe": {
+            "note": "n6",
+            "space": "anna-privat"
+          }
+        },
+        {
+          "space": "s-b",
+          "id": "e10",
+          "calendar": "essen",
+          "time": {
+            "start": "2026-11-18",
+            "end": "2026-11-19",
+            "allDay": true
+          },
+          "recipe": {
+            "note": "n6"
+          },
+          "enc": [
+            "recipe"
+          ]
+        },
+        {
+          "space": "s-g",
+          "id": "e11",
+          "calendar": "essen",
+          "time": {
+            "start": "2026-11-25",
+            "end": "2026-11-26",
+            "allDay": true
+          },
+          "recipe": {
+            "note": "n6"
+          }
+        }
+      ],
+      "erwartet": {
+        "aktiv": false,
+        "gerichte": []
+      }
+    }
+  ],
+  "tag": [
+    {
+      "name": "Montag der Woche",
+      "week": "2026-11-30",
+      "day": "2026-11-30",
+      "erwartet": true
+    },
+    {
+      "name": "Sonntag der Woche",
+      "week": "2026-11-30",
+      "day": "2026-12-06",
+      "erwartet": true
+    },
+    {
+      "name": "Montag danach",
+      "week": "2026-11-30",
+      "day": "2026-12-07",
+      "erwartet": false
+    },
+    {
+      "name": "Sonntag davor",
+      "week": "2026-11-30",
+      "day": "2026-11-29",
+      "erwartet": false
+    },
+    {
+      "name": "null",
+      "week": "2026-11-30",
+      "day": null,
+      "erwartet": true
+    },
+    {
+      "name": "kein Tag",
+      "week": "2026-11-30",
+      "day": "2026-12-32",
+      "erwartet": false
+    },
+    {
+      "name": "mit Uhrzeit",
+      "week": "2026-11-30",
+      "day": "2026-12-01T18:00",
+      "erwartet": false
+    }
+  ],
+  "tagRecht": [
+    {
+      "name": "Küchenchef",
+      "week": "2026-11-30",
+      "day": "2026-12-02",
+      "gewinnt": true,
+      "neu": false,
+      "chef": "anna",
+      "space": "s-b",
+      "familienbereich": "s-b",
+      "chefs": [
+        "anna"
+      ],
+      "admin": "papa",
+      "konto": "anna",
+      "erwartet": "ok"
+    },
+    {
+      "name": "Küchenchef legt den Eintrag mit day an",
+      "week": "2026-11-30",
+      "day": "2026-12-02",
+      "gewinnt": true,
+      "neu": true,
+      "chef": null,
+      "space": "s-b",
+      "familienbereich": "s-b",
+      "chefs": [
+        "anna"
+      ],
+      "admin": "papa",
+      "konto": "anna",
+      "erwartet": "ok"
+    },
+    {
+      "name": "Admin, aber nicht in chefs",
+      "week": "2026-11-30",
+      "day": "2026-12-02",
+      "gewinnt": true,
+      "neu": false,
+      "chef": "anna",
+      "space": "s-b",
+      "familienbereich": "s-b",
+      "chefs": [
+        "anna"
+      ],
+      "admin": "papa",
+      "konto": "papa",
+      "erwartet": "403 chef"
+    },
+    {
+      "name": "Admin bei leerer Liste",
+      "week": "2026-11-30",
+      "day": "2026-12-02",
+      "gewinnt": true,
+      "neu": false,
+      "chef": "anna",
+      "space": "s-b",
+      "familienbereich": "s-b",
+      "chefs": [],
+      "admin": "papa",
+      "konto": "papa",
+      "erwartet": "ok"
+    },
+    {
+      "name": "andere Person bei leerer Liste",
+      "week": "2026-11-30",
+      "day": "2026-12-02",
+      "gewinnt": true,
+      "neu": false,
+      "chef": "anna",
+      "space": "s-b",
+      "familienbereich": "s-b",
+      "chefs": [],
+      "admin": "papa",
+      "konto": "ben",
+      "erwartet": "403 chef"
+    },
+    {
+      "name": "legt den Eintrag mit day an, nicht Küchenchef",
+      "week": "2026-11-30",
+      "day": "2026-12-02",
+      "gewinnt": true,
+      "neu": true,
+      "chef": null,
+      "space": "s-b",
+      "familienbereich": "s-b",
+      "chefs": [
+        "anna"
+      ],
+      "admin": "papa",
+      "konto": "ben",
+      "erwartet": "403 chef"
+    },
+    {
+      "name": "hat den Eintrag angelegt (chef), nicht Küchenchef",
+      "week": "2026-11-30",
+      "day": "2026-12-02",
+      "gewinnt": true,
+      "neu": false,
+      "chef": "ben",
+      "space": "s-b",
+      "familienbereich": "s-b",
+      "chefs": [
+        "anna"
+      ],
+      "admin": "papa",
+      "konto": "ben",
+      "erwartet": "403 chef"
+    },
+    {
+      "name": "Hauskonto",
+      "week": "2026-11-30",
+      "day": "2026-12-02",
+      "gewinnt": true,
+      "neu": false,
+      "chef": "anna",
+      "space": "s-b",
+      "familienbereich": "s-b",
+      "chefs": [
+        "anna"
+      ],
+      "admin": "papa",
+      "konto": "k-haus",
+      "haus": true,
+      "erwartet": "403 chef"
+    },
+    {
+      "name": "Hauskonto selbst in chefs",
+      "week": "2026-11-30",
+      "day": "2026-12-02",
+      "gewinnt": true,
+      "neu": false,
+      "chef": "anna",
+      "space": "s-b",
+      "familienbereich": "s-b",
+      "chefs": [
+        "k-haus"
+      ],
+      "admin": "papa",
+      "konto": "k-haus",
+      "haus": true,
+      "erwartet": "403 chef"
+    },
+    {
+      "name": "Eintrag in einer Gruppe",
+      "week": "2026-11-30",
+      "day": "2026-12-02",
+      "gewinnt": true,
+      "neu": false,
+      "chef": "anna",
+      "space": "s-g",
+      "familienbereich": "s-b",
+      "chefs": [
+        "anna"
+      ],
+      "admin": "papa",
+      "konto": "anna",
+      "erwartet": "400 field"
+    },
+    {
+      "name": "Familie ohne Bereich der Familie",
+      "week": "2026-11-30",
+      "day": "2026-12-02",
+      "gewinnt": true,
+      "neu": false,
+      "chef": "anna",
+      "space": "s-b",
+      "familienbereich": null,
+      "chefs": [
+        "anna"
+      ],
+      "admin": "papa",
+      "konto": "anna",
+      "erwartet": "400 field"
+    },
+    {
+      "name": "Tag außerhalb der Woche",
+      "week": "2026-11-30",
+      "day": "2026-12-07",
+      "gewinnt": true,
+      "neu": false,
+      "chef": "anna",
+      "space": "s-b",
+      "familienbereich": "s-b",
+      "chefs": [
+        "anna"
+      ],
+      "admin": "papa",
+      "konto": "anna",
+      "erwartet": "400 field"
+    },
+    {
+      "name": "day null, nicht Küchenchef",
+      "week": "2026-11-30",
+      "day": null,
+      "gewinnt": true,
+      "neu": false,
+      "chef": "anna",
+      "space": "s-b",
+      "familienbereich": "s-b",
+      "chefs": [
+        "anna"
+      ],
+      "admin": "papa",
+      "konto": "ben",
+      "erwartet": "ok"
+    },
+    {
+      "name": "day null in einer Gruppe",
+      "week": "2026-11-30",
+      "day": null,
+      "gewinnt": true,
+      "neu": false,
+      "chef": "anna",
+      "space": "s-g",
+      "familienbereich": "s-b",
+      "chefs": [
+        "anna"
+      ],
+      "admin": "papa",
+      "konto": "anna",
+      "erwartet": "ok"
+    },
+    {
+      "name": "verliert gegen gespeicherten Wert, nicht Küchenchef",
+      "week": "2026-11-30",
+      "day": "2026-12-02",
+      "gewinnt": false,
+      "neu": false,
+      "chef": "anna",
+      "space": "s-b",
+      "familienbereich": "s-b",
+      "chefs": [
+        "anna"
+      ],
+      "admin": "papa",
+      "konto": "ben",
+      "erwartet": "ok"
+    },
+    {
+      "name": "verliert, Tag außerhalb der Woche",
+      "week": "2026-11-30",
+      "day": "2026-12-08",
+      "gewinnt": false,
+      "neu": false,
+      "chef": "anna",
+      "space": "s-b",
+      "familienbereich": "s-b",
+      "chefs": [
+        "anna"
+      ],
+      "admin": "papa",
+      "konto": "ben",
+      "erwartet": "400 field"
+    }
+  ],
+  "terminKennung": [
+    {
+      "name": "mit Rezept",
+      "day": "2026-12-02",
+      "note": "n1",
+      "dish": null,
+      "erwartet": "essen-fa1e07713c7a3ad23cf28780"
+    },
+    {
+      "name": "übernommenes Gericht, Notiz mit Kennung des Gerichts",
+      "day": "2026-12-02",
+      "note": "g-7",
+      "dish": "g-7",
+      "erwartet": "essen-ea7948be6b9bcc1bb96729ae"
+    },
+    {
+      "name": "nur Gericht, vor der Übernahme",
+      "day": "2026-12-02",
+      "note": null,
+      "dish": "g-8",
+      "erwartet": "essen-57ce76ec86be52a8d750f13f"
+    },
+    {
+      "name": "anderer Tag",
+      "day": "2026-12-03",
+      "note": "n1",
+      "dish": null,
+      "erwartet": "essen-0c4687be7d591611b9005c3a"
+    }
+  ],
+  "termin": [
+    {
+      "name": "neu mit Rezept",
+      "eintrag": {
+        "week": "2026-11-30",
+        "day": "2026-12-02",
+        "note": "n1",
+        "title": "Lasagne"
+      },
+      "gespeichert": true,
+      "aktiv": true,
+      "kalender": [
+        {
+          "id": "essen",
+          "role": "meals"
+        }
+      ],
+      "notiz": {
+        "recipe": {
+          "servings": 6
+        }
+      },
+      "termin": null,
+      "erwartet": {
+        "termin": {
+          "id": "essen-fa1e07713c7a3ad23cf28780",
+          "deleted": false,
+          "purged": false,
+          "calendar": "essen",
+          "title": "Lasagne",
+          "uid": "essen-fa1e07713c7a3ad23cf28780",
+          "alarms": [],
+          "time": {
+            "start": "2026-12-02",
+            "end": "2026-12-03",
+            "allDay": true
+          },
+          "recipe": {
+            "note": "n1",
+            "servings": 6
+          }
+        },
+        "planned": {
+          "event": "essen-fa1e07713c7a3ad23cf28780"
+        }
+      }
+    },
+    {
+      "name": "Notiz fehlt, 4 Portionen",
+      "eintrag": {
+        "week": "2026-11-30",
+        "day": "2026-12-02",
+        "note": "n1",
+        "title": "Lasagne"
+      },
+      "gespeichert": true,
+      "aktiv": true,
+      "kalender": [
+        {
+          "id": "essen",
+          "role": "meals"
+        }
+      ],
+      "notiz": null,
+      "termin": null,
+      "erwartet": {
+        "termin": {
+          "id": "essen-fa1e07713c7a3ad23cf28780",
+          "deleted": false,
+          "purged": false,
+          "calendar": "essen",
+          "title": "Lasagne",
+          "uid": "essen-fa1e07713c7a3ad23cf28780",
+          "alarms": [],
+          "time": {
+            "start": "2026-12-02",
+            "end": "2026-12-03",
+            "allDay": true
+          },
+          "recipe": {
+            "note": "n1",
+            "servings": 4
+          }
+        },
+        "planned": {
+          "event": "essen-fa1e07713c7a3ad23cf28780"
+        }
+      }
+    },
+    {
+      "name": "recipe der Notiz verschlüsselt",
+      "eintrag": {
+        "week": "2026-11-30",
+        "day": "2026-12-02",
+        "note": "n1",
+        "title": "Lasagne"
+      },
+      "gespeichert": true,
+      "aktiv": true,
+      "kalender": [
+        {
+          "id": "essen",
+          "role": "meals"
+        }
+      ],
+      "notiz": {
+        "recipe": {
+          "servings": 6
+        },
+        "enc": [
+          "recipe"
+        ]
+      },
+      "termin": null,
+      "erwartet": {
+        "termin": {
+          "id": "essen-fa1e07713c7a3ad23cf28780",
+          "deleted": false,
+          "purged": false,
+          "calendar": "essen",
+          "title": "Lasagne",
+          "uid": "essen-fa1e07713c7a3ad23cf28780",
+          "alarms": [],
+          "time": {
+            "start": "2026-12-02",
+            "end": "2026-12-03",
+            "allDay": true
+          },
+          "recipe": {
+            "note": "n1",
+            "servings": 4
+          }
+        },
+        "planned": {
+          "event": "essen-fa1e07713c7a3ad23cf28780"
+        }
+      }
+    },
+    {
+      "name": "übernommenes Gericht mit Gericht am Eintrag",
+      "eintrag": {
+        "week": "2026-11-30",
+        "day": "2026-12-02",
+        "note": "g-7",
+        "title": "Omas Gulasch",
+        "dish": {
+          "id": "g-7"
+        }
+      },
+      "gespeichert": true,
+      "aktiv": true,
+      "kalender": [
+        {
+          "id": "essen",
+          "role": "meals"
+        }
+      ],
+      "notiz": {
+        "recipe": {
+          "servings": 6
+        }
+      },
+      "termin": null,
+      "erwartet": {
+        "termin": {
+          "id": "essen-ea7948be6b9bcc1bb96729ae",
+          "deleted": false,
+          "purged": false,
+          "calendar": "essen",
+          "title": "Omas Gulasch",
+          "uid": "essen-ea7948be6b9bcc1bb96729ae",
+          "alarms": [],
+          "time": {
+            "start": "2026-12-02",
+            "end": "2026-12-03",
+            "allDay": true
+          },
+          "recipe": {
+            "note": "g-7",
+            "servings": 6
+          },
+          "dish": {
+            "id": "g-7"
+          }
+        },
+        "planned": {
+          "event": "essen-ea7948be6b9bcc1bb96729ae"
+        }
+      }
+    },
+    {
+      "name": "nur Gericht, vor der Übernahme",
+      "eintrag": {
+        "week": "2026-11-30",
+        "day": "2026-12-02",
+        "note": null,
+        "title": "Pizza",
+        "dish": {
+          "id": "g-8"
+        }
+      },
+      "gespeichert": true,
+      "aktiv": true,
+      "kalender": [
+        {
+          "id": "essen",
+          "role": "meals"
+        }
+      ],
+      "notiz": {
+        "recipe": {
+          "servings": 6
+        }
+      },
+      "termin": null,
+      "erwartet": {
+        "termin": {
+          "id": "essen-57ce76ec86be52a8d750f13f",
+          "deleted": false,
+          "purged": false,
+          "calendar": "essen",
+          "title": "Pizza",
+          "uid": "essen-57ce76ec86be52a8d750f13f",
+          "alarms": [],
+          "time": {
+            "start": "2026-12-02",
+            "end": "2026-12-03",
+            "allDay": true
+          },
+          "dish": {
+            "id": "g-8"
+          }
+        },
+        "planned": {
+          "event": "essen-57ce76ec86be52a8d750f13f"
+        }
+      }
+    },
+    {
+      "name": "ohne Kalender Essen",
+      "eintrag": {
+        "week": "2026-11-30",
+        "day": "2026-12-02",
+        "note": "n1",
+        "title": "Lasagne"
+      },
+      "gespeichert": true,
+      "aktiv": true,
+      "kalender": [],
+      "notiz": {
+        "recipe": {
+          "servings": 6
+        }
+      },
+      "termin": null,
+      "erwartet": {
+        "kalender": {
+          "id": "essen",
+          "deleted": false,
+          "purged": false,
+          "name": "Essen",
+          "role": "meals",
+          "color": "orange",
+          "availability": false
+        },
+        "termin": {
+          "id": "essen-fa1e07713c7a3ad23cf28780",
+          "deleted": false,
+          "purged": false,
+          "calendar": "essen",
+          "title": "Lasagne",
+          "uid": "essen-fa1e07713c7a3ad23cf28780",
+          "alarms": [],
+          "time": {
+            "start": "2026-12-02",
+            "end": "2026-12-03",
+            "allDay": true
+          },
+          "recipe": {
+            "note": "n1",
+            "servings": 6
+          }
+        },
+        "planned": {
+          "event": "essen-fa1e07713c7a3ad23cf28780"
+        }
+      }
+    },
+    {
+      "name": "Kalender Essen gelöscht",
+      "eintrag": {
+        "week": "2026-11-30",
+        "day": "2026-12-02",
+        "note": "n1",
+        "title": "Lasagne"
+      },
+      "gespeichert": true,
+      "aktiv": true,
+      "kalender": [
+        {
+          "id": "essen",
+          "role": "meals",
+          "deleted": true
+        }
+      ],
+      "notiz": {
+        "recipe": {
+          "servings": 6
+        }
+      },
+      "termin": null,
+      "erwartet": {
+        "kalender": {
+          "id": "essen",
+          "deleted": false,
+          "purged": false,
+          "name": "Essen",
+          "role": "meals",
+          "color": "orange",
+          "availability": false
+        },
+        "termin": {
+          "id": "essen-fa1e07713c7a3ad23cf28780",
+          "deleted": false,
+          "purged": false,
+          "calendar": "essen",
+          "title": "Lasagne",
+          "uid": "essen-fa1e07713c7a3ad23cf28780",
+          "alarms": [],
+          "time": {
+            "start": "2026-12-02",
+            "end": "2026-12-03",
+            "allDay": true
+          },
+          "recipe": {
+            "note": "n1",
+            "servings": 6
+          }
+        },
+        "planned": {
+          "event": "essen-fa1e07713c7a3ad23cf28780"
+        }
+      }
+    },
+    {
+      "name": "Kalender Essen endgültig entfernt",
+      "eintrag": {
+        "week": "2026-11-30",
+        "day": "2026-12-02",
+        "note": "n1",
+        "title": "Lasagne"
+      },
+      "gespeichert": true,
+      "aktiv": true,
+      "kalender": [
+        {
+          "id": "essen",
+          "role": "meals",
+          "purged": true
+        }
+      ],
+      "notiz": {
+        "recipe": {
+          "servings": 6
+        }
+      },
+      "termin": null,
+      "erwartet": {
+        "kalender": {
+          "id": "essen",
+          "deleted": false,
+          "purged": false,
+          "name": "Essen",
+          "role": "meals",
+          "color": "orange",
+          "availability": false
+        },
+        "termin": {
+          "id": "essen-fa1e07713c7a3ad23cf28780",
+          "deleted": false,
+          "purged": false,
+          "calendar": "essen",
+          "title": "Lasagne",
+          "uid": "essen-fa1e07713c7a3ad23cf28780",
+          "alarms": [],
+          "time": {
+            "start": "2026-12-02",
+            "end": "2026-12-03",
+            "allDay": true
+          },
+          "recipe": {
+            "note": "n1",
+            "servings": 6
+          }
+        },
+        "planned": {
+          "event": "essen-fa1e07713c7a3ad23cf28780"
+        }
+      }
+    },
+    {
+      "name": "anderer Kalender mit meals",
+      "eintrag": {
+        "week": "2026-11-30",
+        "day": "2026-12-02",
+        "note": "n1",
+        "title": "Lasagne"
+      },
+      "gespeichert": true,
+      "aktiv": true,
+      "kalender": [
+        {
+          "id": "k2",
+          "role": "meals"
+        },
+        {
+          "id": "k1",
+          "role": "meals"
+        }
+      ],
+      "notiz": {
+        "recipe": {
+          "servings": 6
+        }
+      },
+      "termin": null,
+      "erwartet": {
+        "termin": {
+          "id": "essen-fa1e07713c7a3ad23cf28780",
+          "deleted": false,
+          "purged": false,
+          "calendar": "k1",
+          "title": "Lasagne",
+          "uid": "essen-fa1e07713c7a3ad23cf28780",
+          "alarms": [],
+          "time": {
+            "start": "2026-12-02",
+            "end": "2026-12-03",
+            "allDay": true
+          },
+          "recipe": {
+            "note": "n1",
+            "servings": 6
+          }
+        },
+        "planned": {
+          "event": "essen-fa1e07713c7a3ad23cf28780"
+        }
+      }
+    },
+    {
+      "name": "Termin lebt schon, auch verschoben",
+      "eintrag": {
+        "week": "2026-11-30",
+        "day": "2026-12-02",
+        "note": "n1",
+        "title": "Lasagne"
+      },
+      "gespeichert": true,
+      "aktiv": true,
+      "kalender": [
+        {
+          "id": "essen",
+          "role": "meals"
+        }
+      ],
+      "notiz": {
+        "recipe": {
+          "servings": 6
+        }
+      },
+      "termin": {
+        "calendar": "essen"
+      },
+      "erwartet": {
+        "termin": "bleibt",
+        "planned": {
+          "event": "essen-fa1e07713c7a3ad23cf28780"
+        }
+      }
+    },
+    {
+      "name": "Termin lebt in gelöschtem Kalender",
+      "eintrag": {
+        "week": "2026-11-30",
+        "day": "2026-12-02",
+        "note": "n1",
+        "title": "Lasagne"
+      },
+      "gespeichert": true,
+      "aktiv": true,
+      "kalender": [
+        {
+          "id": "essen",
+          "role": "meals"
+        },
+        {
+          "id": "alt",
+          "role": "meals",
+          "deleted": true
+        }
+      ],
+      "notiz": {
+        "recipe": {
+          "servings": 6
+        }
+      },
+      "termin": {
+        "calendar": "alt"
+      },
+      "erwartet": {
+        "termin": {
+          "id": "essen-fa1e07713c7a3ad23cf28780",
+          "deleted": false,
+          "purged": false,
+          "calendar": "essen",
+          "title": "Lasagne",
+          "uid": "essen-fa1e07713c7a3ad23cf28780",
+          "alarms": [],
+          "time": {
+            "start": "2026-12-02",
+            "end": "2026-12-03",
+            "allDay": true
+          },
+          "recipe": {
+            "note": "n1",
+            "servings": 6
+          }
+        },
+        "planned": {
+          "event": "essen-fa1e07713c7a3ad23cf28780"
+        }
+      }
+    },
+    {
+      "name": "Termin gelöscht, neu eingeplant",
+      "eintrag": {
+        "week": "2026-11-30",
+        "day": "2026-12-02",
+        "note": "n1",
+        "title": "Lasagne"
+      },
+      "gespeichert": true,
+      "aktiv": true,
+      "kalender": [
+        {
+          "id": "essen",
+          "role": "meals"
+        }
+      ],
+      "notiz": {
+        "recipe": {
+          "servings": 6
+        }
+      },
+      "termin": {
+        "calendar": "essen",
+        "deleted": true
+      },
+      "erwartet": {
+        "termin": {
+          "id": "essen-fa1e07713c7a3ad23cf28780",
+          "deleted": false,
+          "purged": false,
+          "calendar": "essen",
+          "title": "Lasagne",
+          "uid": "essen-fa1e07713c7a3ad23cf28780",
+          "alarms": [],
+          "time": {
+            "start": "2026-12-02",
+            "end": "2026-12-03",
+            "allDay": true
+          },
+          "recipe": {
+            "note": "n1",
+            "servings": 6
+          }
+        },
+        "planned": {
+          "event": "essen-fa1e07713c7a3ad23cf28780"
+        }
+      }
+    },
+    {
+      "name": "Termin endgültig entfernt",
+      "eintrag": {
+        "week": "2026-11-30",
+        "day": "2026-12-02",
+        "note": "n1",
+        "title": "Lasagne"
+      },
+      "gespeichert": true,
+      "aktiv": true,
+      "kalender": [
+        {
+          "id": "essen",
+          "role": "meals"
+        }
+      ],
+      "notiz": {
+        "recipe": {
+          "servings": 6
+        }
+      },
+      "termin": {
+        "purged": true
+      },
+      "erwartet": {
+        "termin": {
+          "id": "essen-fa1e07713c7a3ad23cf28780",
+          "deleted": false,
+          "purged": false,
+          "calendar": "essen",
+          "title": "Lasagne",
+          "uid": "essen-fa1e07713c7a3ad23cf28780",
+          "alarms": [],
+          "time": {
+            "start": "2026-12-02",
+            "end": "2026-12-03",
+            "allDay": true
+          },
+          "recipe": {
+            "note": "n1",
+            "servings": 6
+          }
+        },
+        "planned": {
+          "event": "essen-fa1e07713c7a3ad23cf28780"
+        }
+      }
+    },
+    {
+      "name": "nicht gespeichert (Wiederholung oder verloren)",
+      "eintrag": {
+        "week": "2026-11-30",
+        "day": "2026-12-02",
+        "note": "n1",
+        "title": "Lasagne"
+      },
+      "gespeichert": false,
+      "aktiv": true,
+      "kalender": [
+        {
+          "id": "essen",
+          "role": "meals"
+        }
+      ],
+      "notiz": {
+        "recipe": {
+          "servings": 6
+        }
+      },
+      "termin": null,
+      "erwartet": null
+    },
+    {
+      "name": "day null",
+      "eintrag": {
+        "week": "2026-11-30",
+        "day": null,
+        "note": "n1",
+        "title": "Lasagne"
+      },
+      "gespeichert": true,
+      "aktiv": true,
+      "kalender": [
+        {
+          "id": "essen",
+          "role": "meals"
+        }
+      ],
+      "notiz": {
+        "recipe": {
+          "servings": 6
+        }
+      },
+      "termin": null,
+      "erwartet": null
+    },
+    {
+      "name": "Familiengerichte aus",
+      "eintrag": {
+        "week": "2026-11-30",
+        "day": "2026-12-02",
+        "note": "n1",
+        "title": "Lasagne"
+      },
+      "gespeichert": true,
+      "aktiv": false,
+      "kalender": [
+        {
+          "id": "essen",
+          "role": "meals"
+        }
+      ],
+      "notiz": {
+        "recipe": {
+          "servings": 6
+        }
+      },
+      "termin": null,
+      "erwartet": null
+    }
+  ],
+  "karte": [
+    {
+      "name": "Rezept",
+      "gericht": "n1",
+      "woche": "2026-11-30",
+      "familienbereich": "s-b",
+      "erwartet": {
+        "art": "note",
+        "id": "n1",
+        "essen": {
+          "woche": "2026-11-30",
+          "bereich": "s-b"
+        },
+        "topf": "topf-3a2647c3e093f134d0fc7229",
+        "mealpot": {
+          "note": "n1"
+        }
+      }
+    },
+    {
+      "name": "übernommen aus Gericht ohne Rezept",
+      "gericht": "g-7",
+      "woche": "2026-11-30",
+      "familienbereich": "s-b",
+      "erwartet": {
+        "art": "note",
+        "id": "g-7",
+        "essen": {
+          "woche": "2026-11-30",
+          "bereich": "s-b"
+        },
+        "topf": "topf-53264fe858c8ff3e632ded43",
+        "mealpot": {
+          "note": "g-7"
+        }
+      }
+    }
+  ],
+  "zutatKennung": [
+    {
+      "dish": "g-7",
+      "n": 1,
+      "erwartet": "zutat-e3b8c7a2166a7334b0feecce"
+    },
+    {
+      "dish": "g-7",
+      "n": 2,
+      "erwartet": "zutat-317afd9ef8ac3cc8f50142e5"
+    },
+    {
+      "dish": "g-7",
+      "n": 10,
+      "erwartet": "zutat-36259c18569336c062bec634"
+    }
+  ],
+  "uebernahme": [
+    {
+      "name": "ohne Rezept in der Familie",
+      "familienbereich": "s-b",
+      "konto": "anna",
+      "admin": "papa",
+      "mitglieder": [
+        "anna",
+        "papa",
+        "ben"
+      ],
+      "aktiv": true,
+      "schreibt": true,
+      "notizen": {
+        "s-b/n1": {
+          "recipe": {
+            "servings": 4
+          }
+        },
+        "s-b/n8": {},
+        "s-b/n9": {
+          "deleted": true
+        },
+        "anna-privat/n2": {
+          "recipe": {
+            "servings": 2
+          }
+        }
+      },
+      "dish": {
+        "id": "g-7",
+        "space": "s-b",
+        "title": "Omas Gulasch",
+        "items": [
+          "Gulasch",
+          "2 Zwiebeln"
+        ],
+        "favorite": true,
+        "owner": "anna"
+      },
+      "erwartet": {
+        "art": "anlegen",
+        "notiz": {
+          "id": "g-7",
+          "space": "s-b",
+          "title": "Omas Gulasch",
+          "recipe": {
+            "servings": 4,
+            "minutes": null
+          },
+          "family": true,
+          "favorite": true,
+          "source": "dish:g-7"
+        },
+        "bloecke": [
+          {
+            "id": "titel-1bfa41d68ded8c8ba3fef17b",
+            "note": "g-7",
+            "kind": "heading1",
+            "text": "Omas Gulasch",
+            "order": "0000"
+          },
+          {
+            "id": "zutat-e3b8c7a2166a7334b0feecce",
+            "note": "g-7",
+            "kind": "ingredient",
+            "text": "Gulasch",
+            "order": "0001"
+          },
+          {
+            "id": "zutat-317afd9ef8ac3cc8f50142e5",
+            "note": "g-7",
+            "kind": "ingredient",
+            "text": "2 Zwiebeln",
+            "order": "0002"
+          }
+        ],
+        "migrated": "g-7"
+      }
+    },
+    {
+      "name": "ohne Rezept, ohne Zutaten, anderes Konto",
+      "familienbereich": "s-b",
+      "konto": "anna",
+      "admin": "papa",
+      "mitglieder": [
+        "anna",
+        "papa",
+        "ben"
+      ],
+      "aktiv": true,
+      "schreibt": true,
+      "notizen": {
+        "s-b/n1": {
+          "recipe": {
+            "servings": 4
+          }
+        },
+        "s-b/n8": {},
+        "s-b/n9": {
+          "deleted": true
+        },
+        "anna-privat/n2": {
+          "recipe": {
+            "servings": 2
+          }
+        }
+      },
+      "dish": {
+        "id": "g-8",
+        "space": "s-b",
+        "title": "Pizza bestellen",
+        "owner": "ben"
+      },
+      "erwartet": {
+        "art": "anlegen",
+        "notiz": {
+          "id": "g-8",
+          "space": "s-b",
+          "title": "Pizza bestellen",
+          "recipe": {
+            "servings": 4,
+            "minutes": null
+          },
+          "family": true,
+          "favorite": false,
+          "source": "dish:g-8"
+        },
+        "bloecke": [
+          {
+            "id": "titel-3eefe8ba45b2754757b9f381",
+            "note": "g-8",
+            "kind": "heading1",
+            "text": "Pizza bestellen",
+            "order": "0000"
+          }
+        ],
+        "migrated": "g-8"
+      }
+    },
+    {
+      "name": "Rezept in der Familie gelöscht",
+      "familienbereich": "s-b",
+      "konto": "anna",
+      "admin": "papa",
+      "mitglieder": [
+        "anna",
+        "papa",
+        "ben"
+      ],
+      "aktiv": true,
+      "schreibt": true,
+      "notizen": {
+        "s-b/n1": {
+          "recipe": {
+            "servings": 4
+          }
+        },
+        "s-b/n8": {},
+        "s-b/n9": {
+          "deleted": true
+        },
+        "anna-privat/n2": {
+          "recipe": {
+            "servings": 2
+          }
+        }
+      },
+      "dish": {
+        "id": "g-9",
+        "space": "s-b",
+        "title": "Alt",
+        "recipe": {
+          "note": "n9"
+        },
+        "owner": "anna"
+      },
+      "erwartet": {
+        "art": "anlegen",
+        "notiz": {
+          "id": "g-9",
+          "space": "s-b",
+          "title": "Alt",
+          "recipe": {
+            "servings": 4,
+            "minutes": null
+          },
+          "family": true,
+          "favorite": false,
+          "source": "dish:g-9"
+        },
+        "bloecke": [
+          {
+            "id": "titel-0c786e0910e63dece733f5ee",
+            "note": "g-9",
+            "kind": "heading1",
+            "text": "Alt",
+            "order": "0000"
+          }
+        ],
+        "migrated": "g-9"
+      }
+    },
+    {
+      "name": "mit Rezept in der Familie",
+      "familienbereich": "s-b",
+      "konto": "anna",
+      "admin": "papa",
+      "mitglieder": [
+        "anna",
+        "papa",
+        "ben"
+      ],
+      "aktiv": true,
+      "schreibt": true,
+      "notizen": {
+        "s-b/n1": {
+          "recipe": {
+            "servings": 4
+          }
+        },
+        "s-b/n8": {},
+        "s-b/n9": {
+          "deleted": true
+        },
+        "anna-privat/n2": {
+          "recipe": {
+            "servings": 2
+          }
+        }
+      },
+      "dish": {
+        "id": "g-1",
+        "space": "s-b",
+        "title": "Lasagne",
+        "recipe": {
+          "note": "n1"
+        },
+        "favorite": true,
+        "owner": "anna"
+      },
+      "erwartet": {
+        "art": "markieren",
+        "notiz": "n1",
+        "felder": {
+          "family": true,
+          "favorite": true
+        },
+        "migrated": "n1"
+      }
+    },
+    {
+      "name": "mit Rezept in der Familie, kein Stern",
+      "familienbereich": "s-b",
+      "konto": "anna",
+      "admin": "papa",
+      "mitglieder": [
+        "anna",
+        "papa",
+        "ben"
+      ],
+      "aktiv": true,
+      "schreibt": true,
+      "notizen": {
+        "s-b/n1": {
+          "recipe": {
+            "servings": 4
+          }
+        },
+        "s-b/n8": {},
+        "s-b/n9": {
+          "deleted": true
+        },
+        "anna-privat/n2": {
+          "recipe": {
+            "servings": 2
+          }
+        }
+      },
+      "dish": {
+        "id": "g-2",
+        "space": "s-b",
+        "title": "Lasagne",
+        "recipe": {
+          "note": "n1",
+          "space": "s-b"
+        },
+        "owner": "ben"
+      },
+      "erwartet": {
+        "art": "markieren",
+        "notiz": "n1",
+        "felder": {
+          "family": true
+        },
+        "migrated": "n1"
+      }
+    },
+    {
+      "name": "Notiz in der Familie ohne recipe",
+      "familienbereich": "s-b",
+      "konto": "anna",
+      "admin": "papa",
+      "mitglieder": [
+        "anna",
+        "papa",
+        "ben"
+      ],
+      "aktiv": true,
+      "schreibt": true,
+      "notizen": {
+        "s-b/n1": {
+          "recipe": {
+            "servings": 4
+          }
+        },
+        "s-b/n8": {},
+        "s-b/n9": {
+          "deleted": true
+        },
+        "anna-privat/n2": {
+          "recipe": {
+            "servings": 2
+          }
+        }
+      },
+      "dish": {
+        "id": "g-12",
+        "space": "s-b",
+        "title": "Salat",
+        "recipe": {
+          "note": "n8"
+        },
+        "owner": "anna"
+      },
+      "erwartet": {
+        "art": "markieren",
+        "notiz": "n8",
+        "felder": {
+          "family": true,
+          "recipe": {
+            "servings": 4,
+            "minutes": null
+          }
+        },
+        "migrated": "n8"
+      }
+    },
+    {
+      "name": "Rezept privat, Gericht in der Familie, eigenes Konto",
+      "familienbereich": "s-b",
+      "konto": "anna",
+      "admin": "papa",
+      "mitglieder": [
+        "anna",
+        "papa",
+        "ben"
+      ],
+      "aktiv": true,
+      "schreibt": true,
+      "notizen": {
+        "s-b/n1": {
+          "recipe": {
+            "servings": 4
+          }
+        },
+        "s-b/n8": {},
+        "s-b/n9": {
+          "deleted": true
+        },
+        "anna-privat/n2": {
+          "recipe": {
+            "servings": 2
+          }
+        }
+      },
+      "dish": {
+        "id": "g-3",
+        "space": "s-b",
+        "title": "Curry",
+        "recipe": {
+          "note": "n2",
+          "space": "anna-privat"
+        },
+        "owner": "anna"
+      },
+      "erwartet": {
+        "art": "fragen",
+        "ja": "verschieben",
+        "nein": {
+          "migrated": false
+        }
+      }
+    },
+    {
+      "name": "Rezept privat bei jemand anderem, nicht lesbar",
+      "familienbereich": "s-b",
+      "konto": "anna",
+      "admin": "papa",
+      "mitglieder": [
+        "anna",
+        "papa",
+        "ben"
+      ],
+      "aktiv": true,
+      "schreibt": true,
+      "notizen": {
+        "s-b/n1": {
+          "recipe": {
+            "servings": 4
+          }
+        },
+        "s-b/n8": {},
+        "s-b/n9": {
+          "deleted": true
+        },
+        "anna-privat/n2": {
+          "recipe": {
+            "servings": 2
+          }
+        }
+      },
+      "dish": {
+        "id": "g-13",
+        "space": "s-b",
+        "title": "Chili",
+        "recipe": {
+          "note": "nx",
+          "space": "ben-privat"
+        },
+        "owner": "ben"
+      },
+      "erwartet": {
+        "art": "nichts"
+      }
+    },
+    {
+      "name": "dasselbe, Gerät des Besitzers",
+      "familienbereich": "s-b",
+      "konto": "ben",
+      "admin": "papa",
+      "mitglieder": [
+        "anna",
+        "papa",
+        "ben"
+      ],
+      "aktiv": true,
+      "schreibt": true,
+      "notizen": {
+        "s-b/n1": {
+          "recipe": {
+            "servings": 4
+          }
+        },
+        "s-b/n8": {},
+        "s-b/n9": {
+          "deleted": true
+        },
+        "anna-privat/n2": {
+          "recipe": {
+            "servings": 2
+          }
+        },
+        "ben-privat/nx": {
+          "recipe": {
+            "servings": 4
+          }
+        }
+      },
+      "dish": {
+        "id": "g-13",
+        "space": "s-b",
+        "title": "Chili",
+        "recipe": {
+          "note": "nx",
+          "space": "ben-privat"
+        },
+        "owner": "ben"
+      },
+      "erwartet": {
+        "art": "fragen",
+        "ja": "verschieben",
+        "nein": {
+          "migrated": false
+        }
+      }
+    },
+    {
+      "name": "Gericht privat, Rezept in der Familie",
+      "familienbereich": "s-b",
+      "konto": "anna",
+      "admin": "papa",
+      "mitglieder": [
+        "anna",
+        "papa",
+        "ben"
+      ],
+      "aktiv": true,
+      "schreibt": true,
+      "notizen": {
+        "s-b/n1": {
+          "recipe": {
+            "servings": 4
+          }
+        },
+        "s-b/n8": {},
+        "s-b/n9": {
+          "deleted": true
+        },
+        "anna-privat/n2": {
+          "recipe": {
+            "servings": 2
+          }
+        }
+      },
+      "dish": {
+        "id": "g-14",
+        "space": "anna-privat",
+        "title": "Lasagne",
+        "recipe": {
+          "note": "n1",
+          "space": "s-b"
+        },
+        "owner": "anna"
+      },
+      "erwartet": {
+        "art": "fragen",
+        "ja": "markieren",
+        "nein": {
+          "migrated": false
+        }
+      }
+    },
+    {
+      "name": "Gericht privat, Rezept in der Familie gelöscht",
+      "familienbereich": "s-b",
+      "konto": "anna",
+      "admin": "papa",
+      "mitglieder": [
+        "anna",
+        "papa",
+        "ben"
+      ],
+      "aktiv": true,
+      "schreibt": true,
+      "notizen": {
+        "s-b/n1": {
+          "recipe": {
+            "servings": 4
+          }
+        },
+        "s-b/n8": {},
+        "s-b/n9": {
+          "deleted": true
+        },
+        "anna-privat/n2": {
+          "recipe": {
+            "servings": 2
+          }
+        }
+      },
+      "dish": {
+        "id": "g-16",
+        "space": "anna-privat",
+        "title": "Alt",
+        "recipe": {
+          "note": "n9",
+          "space": "s-b"
+        },
+        "owner": "anna"
+      },
+      "erwartet": {
+        "art": "fragen",
+        "ja": "anlegen",
+        "nein": {
+          "migrated": false
+        }
+      }
+    },
+    {
+      "name": "privates Gericht ohne Rezept, eigenes Konto",
+      "familienbereich": "s-b",
+      "konto": "anna",
+      "admin": "papa",
+      "mitglieder": [
+        "anna",
+        "papa",
+        "ben"
+      ],
+      "aktiv": true,
+      "schreibt": true,
+      "notizen": {
+        "s-b/n1": {
+          "recipe": {
+            "servings": 4
+          }
+        },
+        "s-b/n8": {},
+        "s-b/n9": {
+          "deleted": true
+        },
+        "anna-privat/n2": {
+          "recipe": {
+            "servings": 2
+          }
+        }
+      },
+      "dish": {
+        "id": "g-4",
+        "space": "anna-privat",
+        "title": "Nudeln",
+        "owner": "anna"
+      },
+      "erwartet": {
+        "art": "fragen",
+        "ja": "anlegen",
+        "nein": {
+          "migrated": false
+        }
+      }
+    },
+    {
+      "name": "Gericht einer Gruppe, anderes Konto",
+      "familienbereich": "s-b",
+      "konto": "anna",
+      "admin": "papa",
+      "mitglieder": [
+        "anna",
+        "papa",
+        "ben"
+      ],
+      "aktiv": true,
+      "schreibt": true,
+      "notizen": {
+        "s-b/n1": {
+          "recipe": {
+            "servings": 4
+          }
+        },
+        "s-b/n8": {},
+        "s-b/n9": {
+          "deleted": true
+        },
+        "anna-privat/n2": {
+          "recipe": {
+            "servings": 2
+          }
+        }
+      },
+      "dish": {
+        "id": "g-5",
+        "space": "s-g",
+        "title": "Nudeln",
+        "owner": "ben"
+      },
+      "erwartet": {
+        "art": "nichts"
+      }
+    },
+    {
+      "name": "Besitzer nicht mehr in der Familie, Admin fragt",
+      "familienbereich": "s-b",
+      "konto": "papa",
+      "admin": "papa",
+      "mitglieder": [
+        "anna",
+        "papa",
+        "ben"
+      ],
+      "aktiv": true,
+      "schreibt": true,
+      "notizen": {
+        "s-b/n1": {
+          "recipe": {
+            "servings": 4
+          }
+        },
+        "s-b/n8": {},
+        "s-b/n9": {
+          "deleted": true
+        },
+        "anna-privat/n2": {
+          "recipe": {
+            "servings": 2
+          }
+        }
+      },
+      "dish": {
+        "id": "g-15",
+        "space": "s-g",
+        "title": "Suppe",
+        "owner": "max"
+      },
+      "erwartet": {
+        "art": "fragen",
+        "ja": "anlegen",
+        "nein": {
+          "migrated": false
+        }
+      }
+    },
+    {
+      "name": "ohne owner, Admin fragt",
+      "familienbereich": "s-b",
+      "konto": "papa",
+      "admin": "papa",
+      "mitglieder": [
+        "anna",
+        "papa",
+        "ben"
+      ],
+      "aktiv": true,
+      "schreibt": true,
+      "notizen": {
+        "s-b/n1": {
+          "recipe": {
+            "servings": 4
+          }
+        },
+        "s-b/n8": {},
+        "s-b/n9": {
+          "deleted": true
+        },
+        "anna-privat/n2": {
+          "recipe": {
+            "servings": 2
+          }
+        }
+      },
+      "dish": {
+        "id": "g-16",
+        "space": "s-g",
+        "title": "Suppe"
+      },
+      "erwartet": {
+        "art": "fragen",
+        "ja": "anlegen",
+        "nein": {
+          "migrated": false
+        }
+      }
+    },
+    {
+      "name": "ohne owner, anderes Konto",
+      "familienbereich": "s-b",
+      "konto": "anna",
+      "admin": "papa",
+      "mitglieder": [
+        "anna",
+        "papa",
+        "ben"
+      ],
+      "aktiv": true,
+      "schreibt": true,
+      "notizen": {
+        "s-b/n1": {
+          "recipe": {
+            "servings": 4
+          }
+        },
+        "s-b/n8": {},
+        "s-b/n9": {
+          "deleted": true
+        },
+        "anna-privat/n2": {
+          "recipe": {
+            "servings": 2
+          }
+        }
+      },
+      "dish": {
+        "id": "g-16",
+        "space": "s-g",
+        "title": "Suppe"
+      },
+      "erwartet": {
+        "art": "nichts"
+      }
+    },
+    {
+      "name": "schon übernommen",
+      "familienbereich": "s-b",
+      "konto": "anna",
+      "admin": "papa",
+      "mitglieder": [
+        "anna",
+        "papa",
+        "ben"
+      ],
+      "aktiv": true,
+      "schreibt": true,
+      "notizen": {
+        "s-b/n1": {
+          "recipe": {
+            "servings": 4
+          }
+        },
+        "s-b/n8": {},
+        "s-b/n9": {
+          "deleted": true
+        },
+        "anna-privat/n2": {
+          "recipe": {
+            "servings": 2
+          }
+        }
+      },
+      "dish": {
+        "id": "g-6",
+        "space": "s-b",
+        "title": "Suppe",
+        "owner": "anna",
+        "migrated": "g-6"
+      },
+      "erwartet": {
+        "art": "nichts"
+      }
+    },
+    {
+      "name": "abgelehnt",
+      "familienbereich": "s-b",
+      "konto": "anna",
+      "admin": "papa",
+      "mitglieder": [
+        "anna",
+        "papa",
+        "ben"
+      ],
+      "aktiv": true,
+      "schreibt": true,
+      "notizen": {
+        "s-b/n1": {
+          "recipe": {
+            "servings": 4
+          }
+        },
+        "s-b/n8": {},
+        "s-b/n9": {
+          "deleted": true
+        },
+        "anna-privat/n2": {
+          "recipe": {
+            "servings": 2
+          }
+        }
+      },
+      "dish": {
+        "id": "g-10",
+        "space": "anna-privat",
+        "title": "Suppe",
+        "owner": "anna",
+        "migrated": false
+      },
+      "erwartet": {
+        "art": "nichts"
+      }
+    },
+    {
+      "name": "gelöscht",
+      "familienbereich": "s-b",
+      "konto": "anna",
+      "admin": "papa",
+      "mitglieder": [
+        "anna",
+        "papa",
+        "ben"
+      ],
+      "aktiv": true,
+      "schreibt": true,
+      "notizen": {
+        "s-b/n1": {
+          "recipe": {
+            "servings": 4
+          }
+        },
+        "s-b/n8": {},
+        "s-b/n9": {
+          "deleted": true
+        },
+        "anna-privat/n2": {
+          "recipe": {
+            "servings": 2
+          }
+        }
+      },
+      "dish": {
+        "id": "g-11",
+        "space": "s-b",
+        "title": "Weg",
+        "owner": "anna",
+        "deleted": true
+      },
+      "erwartet": {
+        "art": "nichts"
+      }
+    },
+    {
+      "name": "Familiengerichte aus",
+      "familienbereich": "s-b",
+      "konto": "anna",
+      "admin": "papa",
+      "mitglieder": [
+        "anna",
+        "papa",
+        "ben"
+      ],
+      "aktiv": false,
+      "schreibt": true,
+      "notizen": {
+        "s-b/n1": {
+          "recipe": {
+            "servings": 4
+          }
+        },
+        "s-b/n8": {},
+        "s-b/n9": {
+          "deleted": true
+        },
+        "anna-privat/n2": {
+          "recipe": {
+            "servings": 2
+          }
+        }
+      },
+      "dish": {
+        "id": "g-7",
+        "space": "s-b",
+        "title": "Omas Gulasch",
+        "owner": "anna"
+      },
+      "erwartet": {
+        "art": "nichts"
+      }
+    },
+    {
+      "name": "Gerät darf im Bereich nicht schreiben",
+      "familienbereich": "s-b",
+      "konto": "anna",
+      "admin": "papa",
+      "mitglieder": [
+        "anna",
+        "papa",
+        "ben"
+      ],
+      "aktiv": true,
+      "schreibt": false,
+      "notizen": {
+        "s-b/n1": {
+          "recipe": {
+            "servings": 4
+          }
+        },
+        "s-b/n8": {},
+        "s-b/n9": {
+          "deleted": true
+        },
+        "anna-privat/n2": {
+          "recipe": {
+            "servings": 2
+          }
+        }
+      },
+      "dish": {
+        "id": "g-7",
+        "space": "s-b",
+        "title": "Omas Gulasch",
+        "owner": "anna"
+      },
+      "erwartet": {
+        "art": "nichts"
+      }
+    }
+  ],
+  "topfPaar": [
+    {
+      "name": "nur der alte Eintrag",
+      "familienbereich": "s-b",
+      "gerichte": {
+        "s-b/g-1": {
+          "migrated": "g-1"
+        },
+        "s-b/g-2": {
+          "migrated": "n-rez"
+        },
+        "s-b/g-3": {
+          "migrated": false
+        },
+        "s-b/g-4": {},
+        "anna-privat/g-5": {
+          "migrated": "g-5"
+        }
+      },
+      "eintraege": [
+        {
+          "id": "t-a",
+          "space": "s-b",
+          "week": "2026-11-30",
+          "title": "Gulasch alt",
+          "dish": {
+            "id": "g-1"
+          },
+          "fans": [
+            "anna"
+          ]
+        }
+      ],
+      "erwartet": [
+        {
+          "eintraege": [
+            "s-b/t-a"
+          ],
+          "week": "2026-11-30",
+          "title": "Gulasch alt",
+          "note": null,
+          "stimme": "s-b/t-a",
+          "personen": [
+            "anna"
+          ],
+          "stimmen": 1,
+          "geplant": false
+        }
+      ]
+    },
+    {
+      "name": "nur der neue Eintrag",
+      "familienbereich": "s-b",
+      "gerichte": {
+        "s-b/g-1": {
+          "migrated": "g-1"
+        },
+        "s-b/g-2": {
+          "migrated": "n-rez"
+        },
+        "s-b/g-3": {
+          "migrated": false
+        },
+        "s-b/g-4": {},
+        "anna-privat/g-5": {
+          "migrated": "g-5"
+        }
+      },
+      "eintraege": [
+        {
+          "id": "t-b",
+          "space": "s-b",
+          "week": "2026-11-30",
+          "title": "Gulasch",
+          "note": "g-1",
+          "fans": [
+            "ben"
+          ]
+        }
+      ],
+      "erwartet": [
+        {
+          "eintraege": [
+            "s-b/t-b"
+          ],
+          "week": "2026-11-30",
+          "title": "Gulasch",
+          "note": "g-1",
+          "stimme": "s-b/t-b",
+          "personen": [
+            "ben"
+          ],
+          "stimmen": 1,
+          "geplant": false
+        }
+      ]
+    },
+    {
+      "name": "beide, Stimmen vereint",
+      "familienbereich": "s-b",
+      "gerichte": {
+        "s-b/g-1": {
+          "migrated": "g-1"
+        },
+        "s-b/g-2": {
+          "migrated": "n-rez"
+        },
+        "s-b/g-3": {
+          "migrated": false
+        },
+        "s-b/g-4": {},
+        "anna-privat/g-5": {
+          "migrated": "g-5"
+        }
+      },
+      "eintraege": [
+        {
+          "id": "t-a",
+          "space": "s-b",
+          "week": "2026-11-30",
+          "title": "Gulasch alt",
+          "dish": {
+            "id": "g-1"
+          },
+          "fans": [
+            "anna",
+            "ben"
+          ]
+        },
+        {
+          "id": "t-b",
+          "space": "s-b",
+          "week": "2026-11-30",
+          "title": "Gulasch",
+          "note": "g-1",
+          "fans": [
+            "ben",
+            "papa"
+          ]
+        }
+      ],
+      "erwartet": [
+        {
+          "eintraege": [
+            "s-b/t-a",
+            "s-b/t-b"
+          ],
+          "week": "2026-11-30",
+          "title": "Gulasch",
+          "note": "g-1",
+          "stimme": "s-b/t-b",
+          "personen": [
+            "anna",
+            "ben",
+            "papa"
+          ],
+          "stimmen": 3,
+          "geplant": false
+        }
+      ]
+    },
+    {
+      "name": "alter geplant, neuer nicht",
+      "familienbereich": "s-b",
+      "gerichte": {
+        "s-b/g-1": {
+          "migrated": "g-1"
+        },
+        "s-b/g-2": {
+          "migrated": "n-rez"
+        },
+        "s-b/g-3": {
+          "migrated": false
+        },
+        "s-b/g-4": {},
+        "anna-privat/g-5": {
+          "migrated": "g-5"
+        }
+      },
+      "eintraege": [
+        {
+          "id": "t-a",
+          "space": "s-b",
+          "week": "2026-11-30",
+          "title": "Gulasch alt",
+          "dish": {
+            "id": "g-1"
+          },
+          "fans": [],
+          "geplant": true
+        },
+        {
+          "id": "t-b",
+          "space": "s-b",
+          "week": "2026-11-30",
+          "title": "Gulasch",
+          "note": "g-1",
+          "fans": []
+        }
+      ],
+      "erwartet": [
+        {
+          "eintraege": [
+            "s-b/t-a",
+            "s-b/t-b"
+          ],
+          "week": "2026-11-30",
+          "title": "Gulasch",
+          "note": "g-1",
+          "stimme": "s-b/t-b",
+          "personen": [],
+          "stimmen": 0,
+          "geplant": true
+        }
+      ]
+    },
+    {
+      "name": "neuer gelöscht",
+      "familienbereich": "s-b",
+      "gerichte": {
+        "s-b/g-1": {
+          "migrated": "g-1"
+        },
+        "s-b/g-2": {
+          "migrated": "n-rez"
+        },
+        "s-b/g-3": {
+          "migrated": false
+        },
+        "s-b/g-4": {},
+        "anna-privat/g-5": {
+          "migrated": "g-5"
+        }
+      },
+      "eintraege": [
+        {
+          "id": "t-a",
+          "space": "s-b",
+          "week": "2026-11-30",
+          "title": "Gulasch alt",
+          "dish": {
+            "id": "g-1"
+          },
+          "fans": [
+            "anna"
+          ]
+        },
+        {
+          "id": "t-b",
+          "space": "s-b",
+          "week": "2026-11-30",
+          "title": "Gulasch",
+          "note": "g-1",
+          "fans": [
+            "ben"
+          ],
+          "deleted": true
+        }
+      ],
+      "erwartet": [
+        {
+          "eintraege": [
+            "s-b/t-a"
+          ],
+          "week": "2026-11-30",
+          "title": "Gulasch alt",
+          "note": null,
+          "stimme": "s-b/t-a",
+          "personen": [
+            "anna"
+          ],
+          "stimmen": 1,
+          "geplant": false
+        }
+      ]
+    },
+    {
+      "name": "migrated falsch, kein Paar",
+      "familienbereich": "s-b",
+      "gerichte": {
+        "s-b/g-1": {
+          "migrated": "g-1"
+        },
+        "s-b/g-2": {
+          "migrated": "n-rez"
+        },
+        "s-b/g-3": {
+          "migrated": false
+        },
+        "s-b/g-4": {},
+        "anna-privat/g-5": {
+          "migrated": "g-5"
+        }
+      },
+      "eintraege": [
+        {
+          "id": "t-a",
+          "space": "s-b",
+          "week": "2026-11-30",
+          "title": "Gulasch alt",
+          "dish": {
+            "id": "g-3"
+          },
+          "fans": []
+        },
+        {
+          "id": "t-b",
+          "space": "s-b",
+          "week": "2026-11-30",
+          "title": "Gulasch",
+          "note": "g-3",
+          "fans": []
+        }
+      ],
+      "erwartet": [
+        {
+          "eintraege": [
+            "s-b/t-a"
+          ],
+          "week": "2026-11-30",
+          "title": "Gulasch alt",
+          "note": null,
+          "stimme": "s-b/t-a",
+          "personen": [],
+          "stimmen": 0,
+          "geplant": false
+        },
+        {
+          "eintraege": [
+            "s-b/t-b"
+          ],
+          "week": "2026-11-30",
+          "title": "Gulasch",
+          "note": "g-3",
+          "stimme": "s-b/t-b",
+          "personen": [],
+          "stimmen": 0,
+          "geplant": false
+        }
+      ]
+    },
+    {
+      "name": "migrated fehlt, kein Paar",
+      "familienbereich": "s-b",
+      "gerichte": {
+        "s-b/g-1": {
+          "migrated": "g-1"
+        },
+        "s-b/g-2": {
+          "migrated": "n-rez"
+        },
+        "s-b/g-3": {
+          "migrated": false
+        },
+        "s-b/g-4": {},
+        "anna-privat/g-5": {
+          "migrated": "g-5"
+        }
+      },
+      "eintraege": [
+        {
+          "id": "t-a",
+          "space": "s-b",
+          "week": "2026-11-30",
+          "title": "Gulasch alt",
+          "dish": {
+            "id": "g-4"
+          },
+          "fans": []
+        },
+        {
+          "id": "t-b",
+          "space": "s-b",
+          "week": "2026-11-30",
+          "title": "Gulasch",
+          "note": "g-4",
+          "fans": []
+        }
+      ],
+      "erwartet": [
+        {
+          "eintraege": [
+            "s-b/t-a"
+          ],
+          "week": "2026-11-30",
+          "title": "Gulasch alt",
+          "note": null,
+          "stimme": "s-b/t-a",
+          "personen": [],
+          "stimmen": 0,
+          "geplant": false
+        },
+        {
+          "eintraege": [
+            "s-b/t-b"
+          ],
+          "week": "2026-11-30",
+          "title": "Gulasch",
+          "note": "g-4",
+          "stimme": "s-b/t-b",
+          "personen": [],
+          "stimmen": 0,
+          "geplant": false
+        }
+      ]
+    },
+    {
+      "name": "Fall 2, Rezept mit anderer Kennung",
+      "familienbereich": "s-b",
+      "gerichte": {
+        "s-b/g-1": {
+          "migrated": "g-1"
+        },
+        "s-b/g-2": {
+          "migrated": "n-rez"
+        },
+        "s-b/g-3": {
+          "migrated": false
+        },
+        "s-b/g-4": {},
+        "anna-privat/g-5": {
+          "migrated": "g-5"
+        }
+      },
+      "eintraege": [
+        {
+          "id": "t-a",
+          "space": "s-b",
+          "week": "2026-11-30",
+          "title": "Gulasch alt",
+          "dish": {
+            "id": "g-2"
+          },
+          "fans": [
+            "anna"
+          ]
+        },
+        {
+          "id": "t-b",
+          "space": "s-b",
+          "week": "2026-11-30",
+          "title": "Rinderrouladen",
+          "note": "n-rez",
+          "fans": []
+        }
+      ],
+      "erwartet": [
+        {
+          "eintraege": [
+            "s-b/t-a",
+            "s-b/t-b"
+          ],
+          "week": "2026-11-30",
+          "title": "Rinderrouladen",
+          "note": "n-rez",
+          "stimme": "s-b/t-b",
+          "personen": [
+            "anna"
+          ],
+          "stimmen": 1,
+          "geplant": false
+        }
+      ]
+    },
+    {
+      "name": "alter Eintrag im privaten Bereich",
+      "familienbereich": "s-b",
+      "gerichte": {
+        "s-b/g-1": {
+          "migrated": "g-1"
+        },
+        "s-b/g-2": {
+          "migrated": "n-rez"
+        },
+        "s-b/g-3": {
+          "migrated": false
+        },
+        "s-b/g-4": {},
+        "anna-privat/g-5": {
+          "migrated": "g-5"
+        }
+      },
+      "eintraege": [
+        {
+          "id": "t-a",
+          "space": "anna-privat",
+          "week": "2026-11-30",
+          "title": "Gulasch alt",
+          "dish": {
+            "id": "g-5"
+          },
+          "fans": [
+            "anna"
+          ]
+        },
+        {
+          "id": "t-b",
+          "space": "s-b",
+          "week": "2026-11-30",
+          "title": "Gulasch",
+          "note": "g-5",
+          "fans": [
+            "ben"
+          ]
+        }
+      ],
+      "erwartet": [
+        {
+          "eintraege": [
+            "anna-privat/t-a",
+            "s-b/t-b"
+          ],
+          "week": "2026-11-30",
+          "title": "Gulasch",
+          "note": "g-5",
+          "stimme": "s-b/t-b",
+          "personen": [
+            "anna",
+            "ben"
+          ],
+          "stimmen": 2,
+          "geplant": false
+        }
+      ]
+    },
+    {
+      "name": "andere Woche",
+      "familienbereich": "s-b",
+      "gerichte": {
+        "s-b/g-1": {
+          "migrated": "g-1"
+        },
+        "s-b/g-2": {
+          "migrated": "n-rez"
+        },
+        "s-b/g-3": {
+          "migrated": false
+        },
+        "s-b/g-4": {},
+        "anna-privat/g-5": {
+          "migrated": "g-5"
+        }
+      },
+      "eintraege": [
+        {
+          "id": "t-a",
+          "space": "s-b",
+          "week": "2026-11-23",
+          "title": "Gulasch alt",
+          "dish": {
+            "id": "g-1"
+          },
+          "fans": []
+        },
+        {
+          "id": "t-b",
+          "space": "s-b",
+          "week": "2026-11-30",
+          "title": "Gulasch",
+          "note": "g-1",
+          "fans": []
+        }
+      ],
+      "erwartet": [
+        {
+          "eintraege": [
+            "s-b/t-a"
+          ],
+          "week": "2026-11-23",
+          "title": "Gulasch alt",
+          "note": null,
+          "stimme": "s-b/t-a",
+          "personen": [],
+          "stimmen": 0,
+          "geplant": false
+        },
+        {
+          "eintraege": [
+            "s-b/t-b"
+          ],
+          "week": "2026-11-30",
+          "title": "Gulasch",
+          "note": "g-1",
+          "stimme": "s-b/t-b",
+          "personen": [],
+          "stimmen": 0,
+          "geplant": false
+        }
+      ]
+    },
+    {
+      "name": "neuer Eintrag nicht in der Familie",
+      "familienbereich": "s-b",
+      "gerichte": {
+        "s-b/g-1": {
+          "migrated": "g-1"
+        },
+        "s-b/g-2": {
+          "migrated": "n-rez"
+        },
+        "s-b/g-3": {
+          "migrated": false
+        },
+        "s-b/g-4": {},
+        "anna-privat/g-5": {
+          "migrated": "g-5"
+        }
+      },
+      "eintraege": [
+        {
+          "id": "t-a",
+          "space": "s-b",
+          "week": "2026-11-30",
+          "title": "Gulasch alt",
+          "dish": {
+            "id": "g-1"
+          },
+          "fans": []
+        },
+        {
+          "id": "t-b",
+          "space": "anna-privat",
+          "week": "2026-11-30",
+          "title": "Gulasch",
+          "note": "g-1",
+          "fans": []
+        }
+      ],
+      "erwartet": [
+        {
+          "eintraege": [
+            "anna-privat/t-b"
+          ],
+          "week": "2026-11-30",
+          "title": "Gulasch",
+          "note": "g-1",
+          "stimme": "anna-privat/t-b",
+          "personen": [],
+          "stimmen": 0,
+          "geplant": false
+        },
+        {
+          "eintraege": [
+            "s-b/t-a"
+          ],
+          "week": "2026-11-30",
+          "title": "Gulasch alt",
+          "note": null,
+          "stimme": "s-b/t-a",
+          "personen": [],
+          "stimmen": 0,
+          "geplant": false
+        }
+      ]
+    },
+    {
+      "name": "likes aus Ping höher",
+      "familienbereich": "s-b",
+      "gerichte": {
+        "s-b/g-1": {
+          "migrated": "g-1"
+        },
+        "s-b/g-2": {
+          "migrated": "n-rez"
+        },
+        "s-b/g-3": {
+          "migrated": false
+        },
+        "s-b/g-4": {},
+        "anna-privat/g-5": {
+          "migrated": "g-5"
+        }
+      },
+      "eintraege": [
+        {
+          "id": "t-a",
+          "space": "s-b",
+          "week": "2026-11-30",
+          "title": "Gulasch alt",
+          "dish": {
+            "id": "g-1"
+          },
+          "fans": [
+            "anna"
+          ],
+          "likes": 3
+        },
+        {
+          "id": "t-b",
+          "space": "s-b",
+          "week": "2026-11-30",
+          "title": "Gulasch",
+          "note": "g-1",
+          "fans": []
+        }
+      ],
+      "erwartet": [
+        {
+          "eintraege": [
+            "s-b/t-a",
+            "s-b/t-b"
+          ],
+          "week": "2026-11-30",
+          "title": "Gulasch",
+          "note": "g-1",
+          "stimme": "s-b/t-b",
+          "personen": [
+            "anna"
+          ],
+          "stimmen": 3,
+          "geplant": false
+        }
+      ]
+    }
+  ]
+}
