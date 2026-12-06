@@ -1,3 +1,28 @@
+send_ping:
+  fields:
+    to:
+      required: true
+      example: notify.family_sync_musterfamilie_ping_to_anna
+      selector:
+        entity:
+          multiple: true
+          filter:
+            integration: family_sync
+            domain: notify
+    message:
+      required: true
+      example: The washing machine is done.
+      selector:
+        text:
+          multiline: true
+    title:
+      example: Laundry
+      selector:
+        text:
+    config_entry_id:
+      selector:
+        config_entry:
+          integration: family_sync
 ping_senden:
   fields:
     an:

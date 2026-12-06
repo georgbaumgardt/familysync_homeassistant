@@ -19,6 +19,7 @@ from . import abgleich
 from .abgleich import Aenderung, Bereich, Uhr
 from .api import Abgemeldet, FamilySyncApi, FamilySyncFehler, NichtErreichbar
 from .const import CONF_KNOTEN, DOMAIN, LOGGER, NAECHSTE_TAGE
+from .fehler import fehler
 from .ping import HausSpeicher, PingPflege
 from .ping_dienst import PingDienst
 
@@ -92,17 +93,19 @@ class FamilySyncKoordinator(DataUpdateCoordinator[Stand]):
             await self._lesen()
             await self._ping_pflegen()
         except Abgemeldet as err:
-            raise ConfigEntryAuthFailed("Home Assistant ist bei Family Sync abgemeldet") from err
+            raise ConfigEntryAuthFailed(translation_domain=DOMAIN, translation_key="abgemeldet") from err
         except NichtErreichbar as err:
-            raise UpdateFailed(f"Server nicht erreichbar: {err}") from err
+            raise UpdateFailed(translation_domain=DOMAIN, translation_key="nicht_erreichbar") from err
         except FamilySyncFehler as err:
-            raise UpdateFailed(f"Server antwortet mit {err}") from err
+            raise UpdateFailed(
+                translation_domain=DOMAIN, translation_key="server_fehler", translation_placeholders={"grund": str(err)}
+            ) from err
         return self._stand()
 
     async def _lesen(self) -> None:
         me = await self.api.me()
         if me.get("art") != "haus":
-            raise ConfigEntryError("Der Server kennt Home Assistant nicht, er ist zu alt")
+            raise ConfigEntryError(translation_domain=DOMAIN, translation_key="zu_alt")
         self.me = me
         self.uhr.server_zeit(me.get("now"))
         self.personen = await self.api.personen()
@@ -236,7 +239,7 @@ class FamilySyncKoordinator(DataUpdateCoordinator[Stand]):
         if not aenderungen:
             return
         if not self.darf_schreiben(space):
-            raise HomeAssistantError("Home Assistant darf in diese Liste nicht schreiben.")
+            raise fehler("liste_ohne_schreiben")
         async with self._schreiben:
             for versuch in range(2):
                 changes = [
@@ -248,30 +251,30 @@ class FamilySyncKoordinator(DataUpdateCoordinator[Stand]):
                     break
                 except Abgemeldet as err:
                     self.config_entry.async_start_reauth(self.hass)
-                    raise HomeAssistantError("Home Assistant ist bei Family Sync abgemeldet.") from err
+                    raise fehler("abgemeldet") from err
                 except NichtErreichbar as err:
-                    raise HomeAssistantError("Family Sync ist nicht erreichbar.") from err
+                    raise fehler("nicht_erreichbar") from err
                 except FamilySyncFehler as err:
                     if err.status == 409 and err.fehler == "clock" and versuch == 0:
                         # Uhr nach dem Server stellen und neu stempeln (Abschnitt 4).
                         self.uhr.nach_server(err.daten.get("now"))
                         continue
                     await self.async_request_refresh()
-                    raise HomeAssistantError(_fehlertext(err)) from err
+                    raise _fehler(err) from err
             self.uhr.server_zeit(r.get("now"))
             self.bereiche.setdefault(space, Bereich()).anwenden(changes)
         self.async_set_updated_data(self._stand())
 
 
-def _fehlertext(err: FamilySyncFehler) -> str:
-    if err.fehler == "readonly":
-        return "In diesem Bereich darf Home Assistant nur lesen."
-    if err.fehler == "chef":
-        return "Das darf nur ein Küchenchef der Familie."
-    if err.fehler == "einkauf":
-        return "Einkauf ist für die Familie gerade nur zum Lesen."
-    if err.fehler == "owner":
-        return "Das darf nur, wer die Liste angelegt hat, oder der Admin der Familie."
+def _fehler(err: FamilySyncFehler) -> HomeAssistantError:
+    schluessel = {
+        "readonly": "nur_lesen",
+        "chef": "nur_kuechenchef",
+        "einkauf": "einkauf_nur_lesen",
+        "owner": "nur_besitzer_oder_admin",
+    }.get(err.fehler or "")
+    if schluessel:
+        return fehler(schluessel)
     if err.status == 404:
-        return "Einkauf ist auf diesem Server aus."
-    return f"Family Sync hat die Änderung abgelehnt ({err})."
+        return fehler("einkauf_aus")
+    return fehler("aenderung_abgelehnt", grund=str(err))

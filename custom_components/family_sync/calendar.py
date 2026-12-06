@@ -11,10 +11,10 @@ from typing import Any
 
 from homeassistant.components.calendar import CalendarEntity, CalendarEvent
 from homeassistant.core import HomeAssistant, callback
-from homeassistant.exceptions import HomeAssistantError
 from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
 from homeassistant.util import dt as dt_util
 
+from .fehler import fehler
 from .api import Abgemeldet, FamilySyncFehler, NichtErreichbar
 from .const import FARBEN
 from .coordinator import FamilySyncConfigEntry, FamilySyncKoordinator
@@ -135,7 +135,7 @@ class FamilySyncKalender(FamilySyncEntity, CalendarEntity):
                 von = bis
         except Abgemeldet as err:
             self.coordinator.config_entry.async_start_reauth(hass)
-            raise HomeAssistantError("Home Assistant ist bei Family Sync abgemeldet.") from err
+            raise fehler("abgemeldet") from err
         except (NichtErreichbar, FamilySyncFehler) as err:
-            raise HomeAssistantError(f"Termine nicht lesbar: {err}") from err
+            raise fehler("termine_nicht_lesbar", grund=str(err)) from err
         return ergebnis

@@ -1,5 +1,5 @@
 {
-  "zweck": "Familiengerichte, Protokoll Abschnitt 45 „Familiengerichte“. familienbereich: Bereich der Familie aus den Bereichen (created in ms), null ohne. zaehlt: ob eine Notiz ein Familiengericht ist, enc nennt verschlüsselte Felder. aktiv: Einstellung des Admins, Bereich der Familie da, Stand von Einkauf. liste: Antwort von GET /v0/familiengerichte ohne space, gerichte nach normalisiertem Titel (Codepunkte), dann Kennung. tag: ob day in der Woche liegt. tagRecht: Antwort auf eine Änderung von day nach Recht auf den Bereich und Stand. terminKennung: Kennung des Termins aus Tag, Notiz oder Gericht. termin: was der Server nach einem gespeicherten day schreibt, null für nichts, termin \"bleibt\", wenn er lebt. karte: Karte und Topf eines Vorschlags in Ping. zutatKennung: Kennung des Blocks einer übernommenen Zutat. uebernahme: was ein Gerät mit einem dish tut, notizen nach <Bereich>/<Kennung>, nur die das Gerät lesen kann. topfPaar: Wünsche im Topf, ein alter Eintrag mit dish und ein neuer mit note derselben Woche als einer, gerichte nach <Bereich>/<Kennung> mit migrated, geplant: planned lebt. ja: was ein Ja auf die Frage aus Fall 3 beim Antworten schreibt, notizen zur Zeit der Antwort, gelesen die vollständig geholten Bereiche. zustand: Zustand aus Schalter, an und aktiv. stand: was das Gerät nach einer Antwort von /v0/me und GET /v0/families weiß, antwort null ohne Antwort, familien null, wenn die Familien scheiterten, wunsch ist storage.family, bekannt die Bereiche des Geräts. zutatFehlt: ob eine Zutat von Hand an das Rezept kommt, vorhandene sind lebende Blöcke ingredient. Erzeugt von familiengerichte_orakel.py.",
+  "zweck": "Familiengerichte, Protokoll Abschnitt 45 „Familiengerichte“. familienbereich: Bereich der Familie aus den Bereichen (created in ms), null ohne. zaehlt: ob eine Notiz ein Familiengericht ist, enc nennt verschlüsselte Felder. aktiv: Einstellung des Admins, Bereich der Familie da, Stand von Einkauf. liste: Antwort von GET /v0/familiengerichte ohne space, gerichte nach normalisiertem Titel (Codepunkte), dann Kennung. tag: ob day in der Woche liegt. tagRecht: Antwort auf eine Änderung von day nach Recht auf den Bereich und Stand. terminKennung: Kennung des Termins aus Tag, Notiz oder Gericht. termin: was der Server nach einem gespeicherten day schreibt, null für nichts, termin \"bleibt\", wenn er lebt. karte: Karte und Topf eines Vorschlags in Ping. zutatKennung: Kennung des Blocks einer übernommenen Zutat. uebernahme: was ein Gerät mit einem dish tut, notizen nach <Bereich>/<Kennung>, nur die das Gerät lesen kann. topfPaar: Wünsche im Topf, ein alter Eintrag mit dish und ein neuer mit note derselben Woche als einer, gerichte nach <Bereich>/<Kennung> mit migrated, geplant: planned lebt. ja: was ein Ja auf die Frage aus Fall 3 beim Antworten schreibt, notizen zur Zeit der Antwort, gelesen die vollständig geholten Bereiche. zustand: Zustand aus Schalter, an und aktiv. stand: was das Gerät nach einer Antwort von /v0/me und GET /v0/families weiß, antwort null ohne Antwort, familien null, wenn die Familien scheiterten, wunsch ist storage.family, bekannt die Bereiche des Geräts. zutatFehlt: ob eine Zutat von Hand an das Rezept kommt, vorhandene sind lebende Blöcke ingredient. rezeptOrt: Bereich, in dem das Rezept eines Termins liegt, aus recipe, dem Bereich des Termins, dem Bereich der Familie der Heimatfamilie (auch wenn die Familiengerichte nicht aktiv sind) und den Notizen, die das Gerät kennt. Erzeugt von familiengerichte_orakel.py.",
   "familienbereich": [
     {
       "name": "zuerst angelegt, nicht nur lesen, ohne Vertraute",
@@ -5056,6 +5056,331 @@
       "text": "Salz",
       "vorhandene": [],
       "erwartet": true
+    }
+  ],
+  "rezeptOrt": [
+    {
+      "name": "Rezept liegt noch am alten Ort",
+      "recipe": {
+        "note": "n1",
+        "space": "anna-privat"
+      },
+      "terminBereich": "s-b",
+      "familienbereich": "s-b",
+      "notizen": [
+        {
+          "id": "n1",
+          "space": "anna-privat",
+          "title": "Lasagne",
+          "recipe": {
+            "servings": 4,
+            "minutes": 60
+          }
+        }
+      ],
+      "erwartet": "anna-privat"
+    },
+    {
+      "name": "space fehlt, Bereich des Termins",
+      "recipe": {
+        "note": "n1"
+      },
+      "terminBereich": "s-g",
+      "familienbereich": "s-b",
+      "notizen": [
+        {
+          "id": "n1",
+          "space": "s-g",
+          "title": "Lasagne",
+          "recipe": {
+            "servings": 4,
+            "minutes": 60
+          }
+        }
+      ],
+      "erwartet": "s-g"
+    },
+    {
+      "name": "umgezogen, alter Bereich dem Gerät unbekannt",
+      "recipe": {
+        "note": "n1",
+        "space": "anna-privat"
+      },
+      "terminBereich": "s-b",
+      "familienbereich": "s-b",
+      "notizen": [
+        {
+          "id": "n1",
+          "space": "s-b",
+          "title": "Lasagne",
+          "recipe": {
+            "servings": 4,
+            "minutes": 60
+          },
+          "family": true
+        }
+      ],
+      "erwartet": "s-b"
+    },
+    {
+      "name": "am alten Ort gelöscht",
+      "recipe": {
+        "note": "n1",
+        "space": "anna-privat"
+      },
+      "terminBereich": "s-b",
+      "familienbereich": "s-b",
+      "notizen": [
+        {
+          "id": "n1",
+          "space": "anna-privat",
+          "title": "Lasagne",
+          "recipe": {
+            "servings": 4,
+            "minutes": 60
+          },
+          "deleted": true
+        },
+        {
+          "id": "n1",
+          "space": "s-b",
+          "title": "Lasagne",
+          "recipe": {
+            "servings": 4,
+            "minutes": 60
+          },
+          "family": true
+        }
+      ],
+      "erwartet": "s-b"
+    },
+    {
+      "name": "am alten Ort endgültig entfernt",
+      "recipe": {
+        "note": "n1",
+        "space": "anna-privat"
+      },
+      "terminBereich": "s-b",
+      "familienbereich": "s-b",
+      "notizen": [
+        {
+          "id": "n1",
+          "space": "anna-privat",
+          "title": "",
+          "recipe": {
+            "servings": 4,
+            "minutes": 60
+          },
+          "purged": true
+        },
+        {
+          "id": "n1",
+          "space": "s-b",
+          "title": "Lasagne",
+          "recipe": {
+            "servings": 4,
+            "minutes": 60
+          },
+          "family": true
+        }
+      ],
+      "erwartet": "s-b"
+    },
+    {
+      "name": "an beiden Orten, der ursprüngliche gilt",
+      "recipe": {
+        "note": "n1",
+        "space": "anna-privat"
+      },
+      "terminBereich": "s-b",
+      "familienbereich": "s-b",
+      "notizen": [
+        {
+          "id": "n1",
+          "space": "anna-privat",
+          "title": "Lasagne",
+          "recipe": {
+            "servings": 4,
+            "minutes": 60
+          }
+        },
+        {
+          "id": "n1",
+          "space": "s-b",
+          "title": "Lasagne",
+          "recipe": {
+            "servings": 4,
+            "minutes": 60
+          },
+          "family": true
+        }
+      ],
+      "erwartet": "anna-privat"
+    },
+    {
+      "name": "family später falsch",
+      "recipe": {
+        "note": "n1",
+        "space": "anna-privat"
+      },
+      "terminBereich": "s-b",
+      "familienbereich": "s-b",
+      "notizen": [
+        {
+          "id": "n1",
+          "space": "s-b",
+          "title": "Lasagne",
+          "recipe": {
+            "servings": 4,
+            "minutes": 60
+          },
+          "family": false
+        }
+      ],
+      "erwartet": "s-b"
+    },
+    {
+      "name": "Admin hat abgeschaltet, Bereich bekannt",
+      "recipe": {
+        "note": "n1",
+        "space": "anna-privat"
+      },
+      "terminBereich": "s-b",
+      "familienbereich": "s-b",
+      "notizen": [
+        {
+          "id": "n1",
+          "space": "s-b",
+          "title": "Lasagne",
+          "recipe": {
+            "servings": 4,
+            "minutes": 60
+          },
+          "family": true
+        }
+      ],
+      "erwartet": "s-b"
+    },
+    {
+      "name": "in der Familie ohne recipe",
+      "recipe": {
+        "note": "n1",
+        "space": "anna-privat"
+      },
+      "terminBereich": "s-b",
+      "familienbereich": "s-b",
+      "notizen": [
+        {
+          "id": "n1",
+          "space": "s-b",
+          "title": "Lasagne",
+          "recipe": null,
+          "family": true
+        }
+      ],
+      "erwartet": "anna-privat"
+    },
+    {
+      "name": "in der Familie gelöscht",
+      "recipe": {
+        "note": "n1",
+        "space": "anna-privat"
+      },
+      "terminBereich": "s-b",
+      "familienbereich": "s-b",
+      "notizen": [
+        {
+          "id": "n1",
+          "space": "s-b",
+          "title": "Lasagne",
+          "recipe": {
+            "servings": 4,
+            "minutes": 60
+          },
+          "family": true,
+          "deleted": true
+        }
+      ],
+      "erwartet": "anna-privat"
+    },
+    {
+      "name": "in der Familie recipe verschlüsselt",
+      "recipe": {
+        "note": "n1",
+        "space": "anna-privat"
+      },
+      "terminBereich": "s-b",
+      "familienbereich": "s-b",
+      "notizen": [
+        {
+          "id": "n1",
+          "space": "s-b",
+          "title": "Lasagne",
+          "recipe": {
+            "servings": 4,
+            "minutes": 60
+          },
+          "family": true,
+          "enc": [
+            "recipe"
+          ]
+        }
+      ],
+      "erwartet": "anna-privat"
+    },
+    {
+      "name": "ohne Bereich der Familie",
+      "recipe": {
+        "note": "n1",
+        "space": "anna-privat"
+      },
+      "terminBereich": "s-b",
+      "familienbereich": null,
+      "notizen": [
+        {
+          "id": "n1",
+          "space": "s-b",
+          "title": "Lasagne",
+          "recipe": {
+            "servings": 4,
+            "minutes": 60
+          },
+          "family": true
+        }
+      ],
+      "erwartet": "anna-privat"
+    },
+    {
+      "name": "nur in einer Gruppe",
+      "recipe": {
+        "note": "n1",
+        "space": "anna-privat"
+      },
+      "terminBereich": "s-b",
+      "familienbereich": "s-b",
+      "notizen": [
+        {
+          "id": "n1",
+          "space": "s-g",
+          "title": "Lasagne",
+          "recipe": {
+            "servings": 4,
+            "minutes": 60
+          },
+          "family": true
+        }
+      ],
+      "erwartet": "anna-privat"
+    },
+    {
+      "name": "space fehlt, Termin in der Familie, nichts da",
+      "recipe": {
+        "note": "n1"
+      },
+      "terminBereich": "s-b",
+      "familienbereich": "s-b",
+      "notizen": [],
+      "erwartet": "s-b"
     }
   ]
 }

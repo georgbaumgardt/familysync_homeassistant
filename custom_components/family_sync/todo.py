@@ -20,13 +20,13 @@ from homeassistant.components.todo import (
     TodoListEntityFeature,
 )
 from homeassistant.core import HomeAssistant, callback
-from homeassistant.exceptions import HomeAssistantError
 from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
 from homeassistant.util import dt as dt_util
 
 from . import abgleich, einkauf
 from .coordinator import FamilySyncConfigEntry, FamilySyncKoordinator
 from .entity import FamilySyncEntity
+from .fehler import fehler
 
 PARALLEL_UPDATES = 0
 
@@ -168,14 +168,14 @@ class FamilySyncEinkaufsliste(FamilySyncEntity, TodoListEntity):
     def _bereich(self) -> tuple[str, dict[str, Any], abgleich.Bereich]:
         eintrag = self._liste()
         if not eintrag:
-            raise HomeAssistantError("Diese Liste gibt es nicht mehr.")
+            raise fehler("liste_weg")
         space, liste = eintrag
         return space, liste, self.coordinator.bereiche.setdefault(space, abgleich.Bereich())
 
     async def async_create_todo_item(self, item: TodoItem) -> None:
         space, liste, b = self._bereich()
         if self._nur_abhaken(liste):
-            raise HomeAssistantError("In dieser Liste ändert nur, wer sie angelegt hat.")
+            raise fehler("liste_nur_besitzer")
         aenderungen, namen = abgleich.eintragen(
             b,
             self._ident,
@@ -185,16 +185,16 @@ class FamilySyncEinkaufsliste(FamilySyncEntity, TodoListEntity):
             item.due.isoformat() if isinstance(item.due, date) else None,
         )
         if not namen:
-            raise HomeAssistantError("Kein Artikel im Text.")
+            raise fehler("kein_artikel")
         await self.coordinator.schreiben(space, aenderungen)
 
     async def async_update_todo_item(self, item: TodoItem) -> None:
         space, liste, b = self._bereich()
         if not item.uid:
-            raise HomeAssistantError("Artikel ohne Kennung.")
+            raise fehler("artikel_ohne_kennung")
         a = b.datensatz("shopitem", item.uid)
         if not a or not abgleich.lebt(a):
-            raise HomeAssistantError("Diesen Artikel gibt es nicht mehr.")
+            raise fehler("artikel_weg")
         aenderungen: list[abgleich.Aenderung] = []
         war_erledigt = abgleich.erledigt(a)
         if item.status == TodoItemStatus.COMPLETED and not war_erledigt:
@@ -212,7 +212,7 @@ class FamilySyncEinkaufsliste(FamilySyncEntity, TodoListEntity):
         if due != a.get("due"):
             inhalt.append(("shopitem", item.uid, "due", due))
         if inhalt and self._nur_abhaken(liste):
-            raise HomeAssistantError("In dieser Liste ändert nur, wer sie angelegt hat. Abhaken geht.")
+            raise fehler("liste_nur_abhaken")
         await self.coordinator.schreiben(space, aenderungen + inhalt)
 
     async def async_delete_todo_items(self, uids: list[str]) -> None:
@@ -230,7 +230,7 @@ class FamilySyncEinkaufsliste(FamilySyncEntity, TodoListEntity):
                     aenderungen += abgleich.gekauft(b, uid, self.coordinator.konto, jetzt)
                 self._ausgeblendet.add(uid)
             elif self._nur_abhaken(liste):
-                raise HomeAssistantError("In dieser Liste entfernt nur, wer sie angelegt hat.")
+                raise fehler("liste_nur_besitzer_entfernt")
             else:
                 aenderungen += abgleich.entfernen(uid)
         if aenderungen:

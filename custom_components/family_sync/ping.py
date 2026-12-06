@@ -18,6 +18,8 @@ from homeassistant.helpers.storage import Store
 
 from .api import Abgemeldet, FamilySyncFehler, NichtErreichbar
 from .const import DOMAIN, LOGGER
+from .fehler import fehler
+from .fehler import text as fehler_text
 from .ping_dienst import PingDienst, PingFehler
 from .ping_kern import KryptoFehler
 
@@ -133,27 +135,36 @@ class PingPflege:
         self.reparaturen()
 
 
-def fehlertext(err: Exception, name: str | None = None) -> str:
-    """Was die Aktion oder Benachrichtigung dem Nutzer sagt."""
+PING_GRUENDE = {
+    "aus": "ping_aus",
+    "abgeloest": "ping_abgeloest",
+    "karteFehlt": "ping_karte_fehlt",
+    "weg": "ping_weg",
+    "karteGeaendert": "ping_karte_geaendert",
+    "zuViele": "ping_zu_viele",
+    "keineEpoche": "ping_keine_epoche",
+    "fremd": "ping_fremd",
+}
+
+
+def fehler_von(err: Exception, name: str | None = None) -> HomeAssistantError:
+    """Was die Aktion oder Benachrichtigung dem Nutzer sagt, als übersetzter Fehler."""
     if isinstance(err, PingFehler):
-        wer = name or err.konto or ""
-        return {
-            "aus": "Ping ist für diese Familie nicht eingeschaltet.",
-            "abgeloest": "Eine andere Einrichtung von Home Assistant sendet jetzt als Zuhause. Diese sendet nicht mehr.",
-            "karteFehlt": f"{wer} hat Ping nicht eingerichtet.",
-            "weg": f"{wer} ist nicht mehr in der Familie.",
-            "karteGeaendert": f"Der Schlüssel von {wer} hat sich geändert. Bestätige ihn unter Reparaturen.",
-            "zuViele": "Höchstens 30 Nachrichten je Stunde an dieselbe Unterhaltung.",
-            "keineEpoche": "Diese Unterhaltung lässt sich gerade nicht öffnen.",
-            "fremd": "In der Unterhaltung stehen Personen außerhalb der Familie.",
-        }.get(err.grund, f"Ping: {err.grund}")
+        schluessel = PING_GRUENDE.get(err.grund)
+        if schluessel is None:
+            return fehler("ping_unbekannt", grund=err.grund)
+        return fehler(schluessel, name=name or err.konto or "")
+    if isinstance(err, Abgemeldet):
+        return fehler("abgemeldet")
     if isinstance(err, NichtErreichbar):
-        return "Family Sync ist nicht erreichbar."
+        return fehler("nicht_erreichbar")
     if isinstance(err, KryptoFehler):
-        return f"Ping hat eine ungültige Antwort des Servers abgelehnt ({err.grund})."
+        return fehler("ping_krypto", grund=err.grund)
     if isinstance(err, FamilySyncFehler):
-        return f"Family Sync hat die Nachricht abgelehnt ({err})."
-    return str(err)
+        return fehler("ping_abgelehnt", grund=str(err))
+    if isinstance(err, HomeAssistantError):
+        return err
+    return HomeAssistantError(str(err))
 
 
 async def senden(
@@ -161,15 +172,31 @@ async def senden(
     an: list[str] | None,
     gruppe: str | None,
     text: str | dict[str, Any],
-    vorne: str = "",
+    gericht: str | None = None,
     nur: set[str] | None = None,
 ) -> None:
     """An Personen (je eine Unterhaltung zu zweit) oder an eine Gruppe von Zuhause. `text` ist eine
-    Nachricht oder ein fertiger Inhalt (die Karte eines Familiengerichts). `vorne` steht vor jedem
-    Fehlertext."""
+    Nachricht oder ein fertiger Inhalt (die Karte eines Familiengerichts). Mit `gericht` sagt ein
+    Fehler, dass das Gericht im Topf liegt, nur die Nachricht nicht ging."""
+    try:
+        await _senden(k, an, gruppe, text, nur)
+    except HomeAssistantError as err:
+        if gericht is None:
+            raise
+        grund = await fehler_text(k.hass, err)
+        raise fehler("topf_ping_gescheitert", gericht=gericht, grund=grund) from err
+
+
+async def _senden(
+    k: FamilySyncKoordinator,
+    an: list[str] | None,
+    gruppe: str | None,
+    text: str | dict[str, Any],
+    nur: set[str] | None,
+) -> None:
     pflege = k.ping
     if pflege is None:
-        raise HomeAssistantError(vorne + fehlertext(PingFehler("aus")))
+        raise fehler_von(PingFehler("aus"))
     inhalt = {"t": "text", "text": text} if isinstance(text, str) else text
     try:
         if gruppe is not None:
@@ -178,11 +205,11 @@ async def senden(
             await pflege.dienst.inhalt_an_person(konto, inhalt)
     except Abgemeldet as err:
         k.config_entry.async_start_reauth(k.hass)
-        raise HomeAssistantError(vorne + "Home Assistant ist bei Family Sync abgemeldet.") from err
+        raise fehler_von(err) from err
     except (PingFehler, NichtErreichbar, KryptoFehler, FamilySyncFehler) as err:
         name = k.name_von(err.konto) if isinstance(err, PingFehler) else None
         pflege.reparaturen()
-        raise HomeAssistantError(vorne + fehlertext(err, name)) from err
+        raise fehler_von(err, name) from err
 
 
 def nachricht(text: str, titel: str | None) -> str:

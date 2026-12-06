@@ -45,6 +45,14 @@ async def async_setup_entry(
     entry.async_on_unload(koordinator.async_add_listener(neue))
 
 
+def uid_person(entry: FamilySyncConfigEntry, konto: str) -> str:
+    return f"{entry.unique_id or entry.entry_id}/ping/person/{konto}"
+
+
+def uid_gruppe(entry: FamilySyncConfigEntry, schluessel: str) -> str:
+    return f"{entry.unique_id or entry.entry_id}/ping/gruppe/{schluessel}"
+
+
 class PingEntitaet(FamilySyncEntity, NotifyEntity):
     @property
     def available(self) -> bool:
@@ -60,8 +68,7 @@ class PingAnPerson(PingEntitaet):
     def __init__(self, koordinator: FamilySyncKoordinator, konto: str) -> None:
         super().__init__(koordinator)
         self.konto = konto
-        entry = koordinator.config_entry
-        self._attr_unique_id = f"{entry.unique_id or entry.entry_id}/ping/person/{konto}"
+        self._attr_unique_id = uid_person(koordinator.config_entry, konto)
         self._attr_translation_placeholders = {"name": koordinator.name_von(konto) or konto}
 
     async def async_send_message(self, message: str, title: str | None = None) -> None:
@@ -76,8 +83,7 @@ class PingAnGruppe(PingEntitaet):
     def __init__(self, koordinator: FamilySyncKoordinator, schluessel: str, name: str) -> None:
         super().__init__(koordinator)
         self.schluessel = schluessel
-        entry = koordinator.config_entry
-        self._attr_unique_id = f"{entry.unique_id or entry.entry_id}/ping/gruppe/{schluessel}"
+        self._attr_unique_id = uid_gruppe(koordinator.config_entry, schluessel)
         self._attr_translation_placeholders = {"name": name}
 
     @property

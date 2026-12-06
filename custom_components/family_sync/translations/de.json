@@ -17,17 +17,17 @@
       "bestaetigen": "Öffne [Family Sync]({link}) als Admin der Familie und bestätige dort auf der Seite Familie unter „Home Assistant“ den Code **{code}**. Prüfe, dass dort derselbe Code steht. Der Code gilt zehn Minuten."
     },
     "error": {
-      "adresse": "Die Adresse braucht https, ohne https geht nur localhost."
+      "adresse": "Die Adresse braucht https, ohne https geht nur localhost.",
+      "nicht_erreichbar": "Der Server ist nicht erreichbar. Prüfe die Adresse und versuche es noch einmal.",
+      "code_abgelehnt": "Der Server gibt keinen Code aus. Prüfe die Adresse und versuche es noch einmal.",
+      "abgelaufen": "Der Code ist abgelaufen oder wurde nicht bestätigt. Schick das Formular noch einmal ab, dann gibt es einen neuen Code.",
+      "zu_alt": "Dieser Server kennt Home Assistant noch nicht. Er braucht einen neueren Stand.",
+      "unbekannt": "Die Anmeldung ist gescheitert. Versuche es noch einmal, das Protokoll von Home Assistant nennt den Grund.",
+      "andere_familie": "Der Code wurde für eine andere Familie bestätigt. Lass den Admin dieser Familie einen neuen Code bestätigen."
     },
     "abort": {
       "already_configured": "Diese Familie ist schon verbunden.",
-      "reauth_successful": "Home Assistant ist wieder angemeldet.",
-      "andere_familie": "Der Code wurde für eine andere Familie bestätigt.",
-      "nicht_erreichbar": "Der Server ist nicht erreichbar.",
-      "code_abgelehnt": "Der Server gibt keinen Code aus.",
-      "abgelaufen": "Der Code ist abgelaufen. Starte die Einrichtung neu, dann gibt es einen neuen.",
-      "zu_alt": "Dieser Server kennt Home Assistant noch nicht. Er braucht einen neueren Stand.",
-      "unbekannt": "Die Anmeldung ist gescheitert."
+      "reauth_successful": "Home Assistant ist wieder angemeldet."
     }
   },
   "options": {
@@ -64,7 +64,9 @@
       "unbekannt": "Die Gruppe ließ sich nicht speichern."
     },
     "abort": {
-      "ping_aus": "Ping gibt es für diese Familie nicht, oder Home Assistant ist noch nicht verbunden."
+      "ping_aus": "Hier legst du Ping-Gruppen von Zuhause an. Ping ist für diese Familie noch nicht bereit: Der Admin der Familie schaltet Ping in Family Sync ein, danach richtet Home Assistant es in wenigen Minuten von selbst ein. Öffne das hier danach noch einmal.",
+      "nicht_geladen": "Family Sync ist gerade nicht geladen, etwa weil der Server nicht erreichbar ist. Öffne das hier noch einmal, sobald die Integration läuft.",
+      "ping_abgeloest": "Eine andere Einrichtung von Home Assistant sendet für diese Familie als Zuhause. Diese hat keine Ping-Gruppen. Siehe Reparaturen."
     }
   },
   "entity": {
@@ -104,9 +106,31 @@
     }
   },
   "services": {
+    "send_ping": {
+      "name": "Ping senden",
+      "description": "Sendet als Zuhause eine Nachricht an Personen der Familie oder an Ping-Gruppen von Zuhause. Jede Person bekommt sie in ihrer eigenen Unterhaltung mit Zuhause.",
+      "fields": {
+        "to": {
+          "name": "An",
+          "description": "Ping-Ziele: die Benachrichtigungen der Personen („Ping an Anna“) und Gruppen („Ping-Gruppe Eltern“). In YAML gehen auch Anzeigename, Kontoname oder Name der Gruppe."
+        },
+        "message": {
+          "name": "Nachricht",
+          "description": "Die Nachricht."
+        },
+        "title": {
+          "name": "Titel",
+          "description": "Erste Zeile, wenn gewünscht."
+        },
+        "config_entry_id": {
+          "name": "Familie",
+          "description": "Nur für Namen nötig, wenn mehr als eine Familie verbunden ist."
+        }
+      }
+    },
     "ping_senden": {
-      "name": "Ping-Nachricht senden",
-      "description": "Sendet als Zuhause eine Nachricht an Personen der Familie oder an eine Ping-Gruppe von Zuhause.",
+      "name": "Ping-Nachricht senden (ältere Form)",
+      "description": "Ältere Form von „Ping senden“ mit deutschen Feldern. Gilt weiter, neue Automationen nehmen family_sync.send_ping.",
       "fields": {
         "an": {
           "name": "An",
@@ -155,6 +179,164 @@
           "description": "Nur nötig, wenn mehr als eine Familie verbunden ist."
         }
       }
+    }
+  },
+  "exceptions": {
+    "abgemeldet": {
+      "message": "Home Assistant ist bei Family Sync abgemeldet. Melde es unter Reparaturen oder an der Integration neu an."
+    },
+    "nicht_erreichbar": {
+      "message": "Family Sync ist nicht erreichbar. Prüfe die Internetverbindung von Home Assistant."
+    },
+    "server_fehler": {
+      "message": "Der Server von Family Sync antwortet mit einem Fehler ({grund})."
+    },
+    "zu_alt": {
+      "message": "Dieser Server kennt Home Assistant noch nicht. Er braucht einen neueren Stand."
+    },
+    "termine_nicht_lesbar": {
+      "message": "Termine ließen sich nicht lesen ({grund})."
+    },
+    "liste_weg": {
+      "message": "Diese Liste gibt es nicht mehr."
+    },
+    "liste_nur_besitzer": {
+      "message": "In dieser Liste ändert nur, wer sie angelegt hat."
+    },
+    "liste_nur_abhaken": {
+      "message": "In dieser Liste ändert nur, wer sie angelegt hat. Abhaken geht."
+    },
+    "liste_nur_besitzer_entfernt": {
+      "message": "In dieser Liste entfernt nur, wer sie angelegt hat."
+    },
+    "liste_ohne_schreiben": {
+      "message": "Home Assistant darf in diese Liste nicht schreiben."
+    },
+    "kein_artikel": {
+      "message": "Kein Artikel im Text."
+    },
+    "artikel_ohne_kennung": {
+      "message": "Artikel ohne Kennung."
+    },
+    "artikel_weg": {
+      "message": "Diesen Artikel gibt es nicht mehr."
+    },
+    "nur_lesen": {
+      "message": "In dieser Sichtbarkeit darf Home Assistant nur lesen."
+    },
+    "nur_kuechenchef": {
+      "message": "Das darf nur ein Küchenchef der Familie."
+    },
+    "einkauf_nur_lesen": {
+      "message": "Einkauf ist für die Familie gerade nur zum Lesen."
+    },
+    "nur_besitzer_oder_admin": {
+      "message": "Das darf nur, wer die Liste angelegt hat, oder der Admin der Familie."
+    },
+    "einkauf_aus": {
+      "message": "Einkauf ist auf diesem Server aus."
+    },
+    "aenderung_abgelehnt": {
+      "message": "Family Sync hat die Änderung abgelehnt ({grund})."
+    },
+    "ping_aus": {
+      "message": "Ping ist für diese Familie nicht eingeschaltet."
+    },
+    "ping_abgeloest": {
+      "message": "Eine andere Einrichtung von Home Assistant sendet jetzt als Zuhause. Diese sendet nicht mehr."
+    },
+    "ping_karte_fehlt": {
+      "message": "{name} hat Ping nicht eingerichtet."
+    },
+    "ping_weg": {
+      "message": "{name} ist nicht mehr in der Familie."
+    },
+    "ping_karte_geaendert": {
+      "message": "Der Schlüssel von {name} hat sich geändert. Bestätige ihn unter Reparaturen."
+    },
+    "ping_zu_viele": {
+      "message": "Höchstens 30 Nachrichten je Stunde an dieselbe Unterhaltung."
+    },
+    "ping_keine_epoche": {
+      "message": "Diese Unterhaltung lässt sich gerade nicht öffnen."
+    },
+    "ping_fremd": {
+      "message": "In der Unterhaltung stehen Personen außerhalb der Familie."
+    },
+    "ping_unbekannt": {
+      "message": "Ping ist gescheitert ({grund})."
+    },
+    "ping_krypto": {
+      "message": "Ping hat eine ungültige Antwort des Servers abgelehnt ({grund})."
+    },
+    "ping_abgelehnt": {
+      "message": "Family Sync hat die Nachricht abgelehnt ({grund})."
+    },
+    "topf_ping_gescheitert": {
+      "message": "{gericht} liegt im Topf, die Nachricht in Ping ging aber nicht: {grund}"
+    },
+    "einrichtung_waehlen": {
+      "message": "Mehr als eine Familie ist verbunden. Wähle eine mit config_entry_id."
+    },
+    "keine_einrichtung": {
+      "message": "Keine geladene Einrichtung von Family Sync gefunden."
+    },
+    "person_unbekannt": {
+      "message": "Keine Person „{name}“ in der Familie."
+    },
+    "gruppe_unbekannt": {
+      "message": "Keine Gruppe „{name}“. Gruppen legst du in den Optionen der Integration an."
+    },
+    "ziel_unbekannt": {
+      "message": "Keine Person und keine Ping-Gruppe „{name}“. Wähle das Ziel aus der Liste oder prüfe die Schreibweise."
+    },
+    "ziel_mehrdeutig": {
+      "message": "„{name}“ ist eine Person und eine Ping-Gruppe. Wähle das Ziel stattdessen aus der Liste."
+    },
+    "entitaet_fremd": {
+      "message": "{entity} ist kein Ping-Ziel von Family Sync."
+    },
+    "entitaet_weg": {
+      "message": "{entity} ist kein Ping-Ziel mehr, die Person oder Gruppe gibt es nicht mehr."
+    },
+    "gericht_mehrmals": {
+      "message": "„{gericht}“ gibt es mehrmals unter den Familiengerichten. Wähle es mit seiner Kennung."
+    },
+    "gericht_unbekannt": {
+      "message": "„{gericht}“ ist kein Familiengericht."
+    },
+    "gerichte_aus": {
+      "message": "Familiengerichte gibt es für Home Assistant nicht: Sie sind aus, oder Home Assistant sieht die Sichtbarkeit Familie nicht."
+    },
+    "woche_ausserhalb": {
+      "message": "Vorschlagen geht für diese, die nächste und die übernächste Woche."
+    },
+    "topf_nur_lesen": {
+      "message": "Einkauf ist für die Familie gerade nur zum Lesen. Der Wunsch kommt nicht in den Topf."
+    },
+    "topf_ohne_schreiben": {
+      "message": "Home Assistant darf in der Sichtbarkeit Familie nicht schreiben."
+    },
+    "topf_entfernt": {
+      "message": "{gericht} war für diese Woche schon im Topf und ist dort entfernt."
+    },
+    "karte_server_alt": {
+      "message": "Der Server ist zu alt für Karten von Familiengerichten in Ping. Der Wunsch kommt nicht in den Topf."
+    },
+    "karte_nicht_familie": {
+      "message": "{name} gehört nicht zur Familie. Die Karte eines Familiengerichts geht nur an die Familie."
+    },
+    "karte_gruppe_fremd": {
+      "message": "In dieser Gruppe von Zuhause stehen Personen außerhalb der Familie. Die Karte eines Familiengerichts geht nur an die Familie."
+    },
+    "assist_woche_unbekannt": {
+      "message": "Diese Woche kenne ich nicht. Sag diese, nächste oder übernächste Woche."
+    },
+    "assist_im_topf": {
+      "message": "{gericht} liegt für die Woche ab {woche} im Topf."
+    },
+    "assist_schon_im_topf": {
+      "message": "{gericht} war für die Woche ab {woche} schon im Topf."
     }
   }
 }

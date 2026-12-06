@@ -17,17 +17,17 @@
       "bestaetigen": "Open [Family Sync]({link}) as the family admin and confirm the code **{code}** on the Family page under “Home Assistant”. Check that the same code is shown there. The code is valid for ten minutes."
     },
     "error": {
-      "adresse": "The address needs https; without https only localhost works."
+      "adresse": "The address needs https; without https only localhost works.",
+      "nicht_erreichbar": "The server cannot be reached. Check the address and try again.",
+      "code_abgelehnt": "The server did not issue a code. Check the address and try again.",
+      "abgelaufen": "The code has expired or was not confirmed. Submit again to get a new code.",
+      "zu_alt": "This server does not support Home Assistant yet. It needs a newer version.",
+      "unbekannt": "Signing in failed. Try again; the log of Home Assistant says why.",
+      "andere_familie": "The code was confirmed for a different family. Have the admin of this family confirm a new code."
     },
     "abort": {
       "already_configured": "This family is already connected.",
-      "reauth_successful": "Home Assistant is signed in again.",
-      "andere_familie": "The code was confirmed for a different family.",
-      "nicht_erreichbar": "The server cannot be reached.",
-      "code_abgelehnt": "The server did not issue a code.",
-      "abgelaufen": "The code has expired. Start the setup again to get a new one.",
-      "zu_alt": "This server does not support Home Assistant yet. It needs a newer version.",
-      "unbekannt": "Signing in failed."
+      "reauth_successful": "Home Assistant is signed in again."
     }
   },
   "options": {
@@ -64,7 +64,9 @@
       "unbekannt": "The group could not be saved."
     },
     "abort": {
-      "ping_aus": "Ping is not available for this family, or Home Assistant is not connected yet."
+      "ping_aus": "Here you set up Ping groups from Home. Ping is not ready for this family yet: the family admin turns Ping on in Family Sync, then Home Assistant sets it up by itself within a few minutes. Open this again after that.",
+      "nicht_geladen": "Family Sync is not loaded right now, for example because the server cannot be reached. Open this again once the integration is running.",
+      "ping_abgeloest": "Another setup of Home Assistant sends as Home for this family. This one has no Ping groups. See Repairs."
     }
   },
   "entity": {
@@ -104,9 +106,31 @@
     }
   },
   "services": {
+    "send_ping": {
+      "name": "Send a Ping",
+      "description": "Sends a message as Home to people of the family or to Ping groups from Home. Each person gets it in their own conversation with Home.",
+      "fields": {
+        "to": {
+          "name": "To",
+          "description": "Ping recipients: the notify entities of people (“Ping to Anna”) and groups (“Ping group Parents”). In YAML a display name, account name or group name works too."
+        },
+        "message": {
+          "name": "Message",
+          "description": "The message."
+        },
+        "title": {
+          "name": "Title",
+          "description": "Optional first line."
+        },
+        "config_entry_id": {
+          "name": "Family",
+          "description": "Only needed for names when more than one family is connected."
+        }
+      }
+    },
     "ping_senden": {
-      "name": "Send a Ping message",
-      "description": "Sends a message as Home to people of the family or to a Ping group from Home.",
+      "name": "Send a Ping message (older form)",
+      "description": "Older form of “Send a Ping” with German field names. Keeps working; new automations use family_sync.send_ping.",
       "fields": {
         "an": {
           "name": "To",
@@ -155,6 +179,164 @@
           "description": "Only needed with more than one connected family."
         }
       }
+    }
+  },
+  "exceptions": {
+    "abgemeldet": {
+      "message": "Home Assistant is signed out of Family Sync. Sign it in again under Repairs or on the integration."
+    },
+    "nicht_erreichbar": {
+      "message": "Family Sync cannot be reached. Check the internet connection of Home Assistant."
+    },
+    "server_fehler": {
+      "message": "The Family Sync server answered with an error ({grund})."
+    },
+    "zu_alt": {
+      "message": "This Family Sync server does not support Home Assistant yet. It needs a newer version."
+    },
+    "termine_nicht_lesbar": {
+      "message": "Events could not be read ({grund})."
+    },
+    "liste_weg": {
+      "message": "This list no longer exists."
+    },
+    "liste_nur_besitzer": {
+      "message": "Only the person who created this list can change it."
+    },
+    "liste_nur_abhaken": {
+      "message": "Only the person who created this list can change it. Checking off works."
+    },
+    "liste_nur_besitzer_entfernt": {
+      "message": "Only the person who created this list can remove items."
+    },
+    "liste_ohne_schreiben": {
+      "message": "Home Assistant may not write to this list."
+    },
+    "kein_artikel": {
+      "message": "There is no item in the text."
+    },
+    "artikel_ohne_kennung": {
+      "message": "The item has no ID."
+    },
+    "artikel_weg": {
+      "message": "This item no longer exists."
+    },
+    "nur_lesen": {
+      "message": "Home Assistant may only read in this visibility."
+    },
+    "nur_kuechenchef": {
+      "message": "Only a head chef of the family may do this."
+    },
+    "einkauf_nur_lesen": {
+      "message": "Shopping is read only for the family right now."
+    },
+    "nur_besitzer_oder_admin": {
+      "message": "Only the person who created the list or the family admin may do this."
+    },
+    "einkauf_aus": {
+      "message": "Shopping is turned off on this server."
+    },
+    "aenderung_abgelehnt": {
+      "message": "Family Sync rejected the change ({grund})."
+    },
+    "ping_aus": {
+      "message": "Ping is not turned on for this family."
+    },
+    "ping_abgeloest": {
+      "message": "Another Home Assistant setup now sends as Home. This one no longer sends."
+    },
+    "ping_karte_fehlt": {
+      "message": "{name} has not set up Ping."
+    },
+    "ping_weg": {
+      "message": "{name} is no longer in the family."
+    },
+    "ping_karte_geaendert": {
+      "message": "The key of {name} has changed. Confirm it under Repairs."
+    },
+    "ping_zu_viele": {
+      "message": "At most 30 messages per hour to the same conversation."
+    },
+    "ping_keine_epoche": {
+      "message": "This conversation cannot be opened right now."
+    },
+    "ping_fremd": {
+      "message": "The conversation includes people outside the family."
+    },
+    "ping_unbekannt": {
+      "message": "Ping failed ({grund})."
+    },
+    "ping_krypto": {
+      "message": "Ping rejected an invalid answer from the server ({grund})."
+    },
+    "ping_abgelehnt": {
+      "message": "Family Sync rejected the message ({grund})."
+    },
+    "topf_ping_gescheitert": {
+      "message": "{gericht} is in the pot, but the message in Ping failed: {grund}"
+    },
+    "einrichtung_waehlen": {
+      "message": "More than one family is connected. Choose one with config_entry_id."
+    },
+    "keine_einrichtung": {
+      "message": "No loaded Family Sync setup found."
+    },
+    "person_unbekannt": {
+      "message": "There is no person “{name}” in the family."
+    },
+    "gruppe_unbekannt": {
+      "message": "There is no group “{name}”. Create groups in the integration options."
+    },
+    "ziel_unbekannt": {
+      "message": "There is no person or Ping group “{name}”. Pick a recipient from the list, or check the spelling."
+    },
+    "ziel_mehrdeutig": {
+      "message": "“{name}” is both a person and a Ping group. Pick the recipient from the list instead."
+    },
+    "entitaet_fremd": {
+      "message": "{entity} is not a Ping recipient of Family Sync."
+    },
+    "entitaet_weg": {
+      "message": "{entity} is no longer a Ping recipient, the person or group is gone."
+    },
+    "gericht_mehrmals": {
+      "message": "“{gericht}” exists more than once among the family dishes. Choose it by its ID."
+    },
+    "gericht_unbekannt": {
+      "message": "“{gericht}” is not a family dish."
+    },
+    "gerichte_aus": {
+      "message": "Family dishes are not available to Home Assistant: they are off, or Home Assistant cannot see the family visibility."
+    },
+    "woche_ausserhalb": {
+      "message": "Suggestions work for this week, next week and the week after."
+    },
+    "topf_nur_lesen": {
+      "message": "Shopping is read only for the family right now. The wish does not go into the pot."
+    },
+    "topf_ohne_schreiben": {
+      "message": "Home Assistant may not write in the family visibility."
+    },
+    "topf_entfernt": {
+      "message": "{gericht} was already in the pot for this week and has been removed there."
+    },
+    "karte_server_alt": {
+      "message": "The server is too old for family dish cards in Ping. The wish does not go into the pot."
+    },
+    "karte_nicht_familie": {
+      "message": "{name} is not in the family. A family dish card only goes to the family."
+    },
+    "karte_gruppe_fremd": {
+      "message": "This group from Home includes people outside the family. A family dish card only goes to the family."
+    },
+    "assist_woche_unbekannt": {
+      "message": "I do not know that week. Say this, next or the week after next."
+    },
+    "assist_im_topf": {
+      "message": "{gericht} is in the pot for the week of {woche}."
+    },
+    "assist_schon_im_topf": {
+      "message": "{gericht} was already in the pot for the week of {woche}."
     }
   }
 }

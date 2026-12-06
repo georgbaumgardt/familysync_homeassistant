@@ -13,14 +13,14 @@ import pytest
 from homeassistant.components import conversation
 from homeassistant.core import Context, HomeAssistant
 from homeassistant.data_entry_flow import FlowResultType
-from homeassistant.exceptions import HomeAssistantError, ServiceValidationError
+from homeassistant.exceptions import ServiceValidationError
 from homeassistant.helpers import entity_registry as er
 from homeassistant.setup import async_setup_component
 
 from custom_components.family_sync import gerichte
 from custom_components.family_sync.const import DOMAIN
 
-from .conftest import SPACE, FakeServer
+from .conftest import FakeServer, SPACE, fehlt
 from .ping_fake import HAUS, Mensch
 from .test_integration import einrichten
 from .test_ping_ha import zu_zweit
@@ -64,9 +64,9 @@ def test_finden():
     liste = [{"id": "a", "title": "Lasagne"}, {"id": "b", "title": "Suppe"}, {"id": "c", "title": "suppe "}]
     assert gerichte.finden(liste, "  LASAGNE")["id"] == "a"
     assert gerichte.finden(liste, "c")["id"] == "c"
-    with pytest.raises(ServiceValidationError, match="mehrmals"):
+    with fehlt("gericht_mehrmals", ServiceValidationError):
         gerichte.finden(liste, "Suppe")
-    with pytest.raises(ServiceValidationError, match="kein Familiengericht"):
+    with fehlt("gericht_unbekannt", ServiceValidationError):
         gerichte.finden(liste, "Pizza")
 
 
@@ -109,7 +109,7 @@ async def test_ohne_schalter_kein_sensor_und_keine_aktion(hass: HomeAssistant, s
     await einrichten(hass, entry)
     assert sensor(hass, entry) is None
     assert server.fg_heute == []
-    with pytest.raises(ServiceValidationError, match="gibt es für Home Assistant nicht"):
+    with fehlt("gerichte_aus", ServiceValidationError):
         await vorschlagen(hass, gericht="Lasagne")
 
 
@@ -153,7 +153,7 @@ async def test_woche(hass: HomeAssistant, an: FakeServer, entry) -> None:
     r = await vorschlagen(hass, gericht="Chili", woche="2026-12-20")
     assert r["woche"] == "2026-12-14"
     for w in ("2026-11-29", "2026-12-21"):
-        with pytest.raises(ServiceValidationError, match="übernächste"):
+        with fehlt("woche_ausserhalb", ServiceValidationError):
             await vorschlagen(hass, gericht="Chili", woche=w)
     assert len(an.pushes) == 2
 
@@ -163,9 +163,9 @@ async def test_geloescht_und_unbekannt(hass: HomeAssistant, an: FakeServer, entr
     for feld, wert in (("week", "2026-12-07"), ("note", "n-suppe"), ("title", "Suppe"), ("deleted", True)):
         an.change("mealpot", ident, feld, wert)
     await einrichten(hass, entry)
-    with pytest.raises(ServiceValidationError, match="entfernt"):
+    with fehlt("topf_entfernt", ServiceValidationError):
         await vorschlagen(hass, gericht="Suppe")
-    with pytest.raises(ServiceValidationError, match="kein Familiengericht"):
+    with fehlt("gericht_unbekannt", ServiceValidationError):
         await vorschlagen(hass, gericht="Pizza")
     assert an.pushes == []
 
@@ -174,7 +174,7 @@ async def test_lesen_schreibt_und_sendet_nichts(hass: HomeAssistant, an: FakeSer
     an.me["einkaufStand"] = "lesen"
     await einrichten(hass, entry)
     assert hass.states.get(sensor(hass, entry)).state == "3"  # lesen zeigt die Liste
-    with pytest.raises(ServiceValidationError, match="nur zum Lesen"):
+    with fehlt("topf_nur_lesen", ServiceValidationError):
         await vorschlagen(hass, gericht="Lasagne", an=["anna"])
     assert an.pushes == []
 
@@ -182,7 +182,7 @@ async def test_lesen_schreibt_und_sendet_nichts(hass: HomeAssistant, an: FakeSer
 async def test_abgelehnt_vom_server(hass: HomeAssistant, an: FakeServer, entry) -> None:
     await einrichten(hass, entry)
     an.push_fehler = [(403, {"error": "chef", "index": 0})]
-    with pytest.raises(HomeAssistantError, match="Küchenchef"):
+    with fehlt("nur_kuechenchef"):
         await vorschlagen(hass, gericht="Lasagne")
 
 
@@ -209,7 +209,7 @@ async def test_woche_nach_der_zeitzone(hass: HomeAssistant, an: FakeServer, entr
     assert an.fg_heute[-1] == "2026-12-07"
     assert (await vorschlagen(hass, gericht="Chili"))["woche"] == "2026-12-14"
     assert (await vorschlagen(hass, gericht="Chili", woche="2026-12-07"))["woche"] == "2026-12-07"
-    with pytest.raises(ServiceValidationError, match="übernächste"):
+    with fehlt("woche_ausserhalb", ServiceValidationError):
         await vorschlagen(hass, gericht="Chili", woche="2026-12-06")
 
 
@@ -250,7 +250,7 @@ async def test_karte_an_person(hass: HomeAssistant, an: FakeServer, entry, mit_p
 
 async def test_nicht_an_zuhause_selbst(hass: HomeAssistant, an: FakeServer, entry, mit_ping) -> None:
     await einrichten(hass, entry)
-    with pytest.raises(ServiceValidationError, match="gehört nicht zur Familie"):
+    with fehlt("karte_nicht_familie", ServiceValidationError):
         await vorschlagen(hass, gericht="Chili", an=[HAUS])
     assert an.pushes == []
 
@@ -261,11 +261,11 @@ async def test_vertraute_nicht_und_alter_server(hass: HomeAssistant, an: FakeSer
     await Mensch(an.ping, "vera").einrichten()
     an.personen_extra = [{"user": "vera", "display": "Vera"}]
     await einrichten(hass, entry)
-    with pytest.raises(ServiceValidationError, match="Vera gehört nicht zur Familie"):
+    with fehlt("karte_nicht_familie", ServiceValidationError, name="Vera"):
         await vorschlagen(hass, gericht="Chili", an=["Vera"])
     del an.me["members"]
     await entry.runtime_data.async_refresh()
-    with pytest.raises(ServiceValidationError, match="zu alt"):
+    with fehlt("karte_server_alt", ServiceValidationError):
         await vorschlagen(hass, gericht="Chili", an=["anna"])
     assert an.pushes == []
 
@@ -283,7 +283,7 @@ async def test_gruppe_mit_vertrauten(hass: HomeAssistant, an: FakeServer, entry,
             r = await hass.config_entries.options.async_configure(r["flow_id"], {"next_step_id": "neu"})
         await hass.config_entries.options.async_configure(r["flow_id"], {"name": name, "personen": personen})
         await hass.async_block_till_done()
-    with pytest.raises(ServiceValidationError, match="außerhalb der Familie"):
+    with fehlt("karte_gruppe_fremd", ServiceValidationError):
         await vorschlagen(hass, gericht="Lasagne", gruppe="Mit Vera")
     assert an.pushes == []
     await vorschlagen(hass, gericht="Lasagne", gruppe="Eltern")
@@ -307,7 +307,7 @@ async def test_neues_blatt_mit_vertrauten(hass: HomeAssistant, an: FakeServer, e
     vorher = copy.deepcopy((dienst.d["kette"][conv], dienst.d["unterh"][conv]))
     await dienst._neue_epoche(conv, ["anna", "ben", "vera"])
     dienst.d["kette"][conv], dienst.d["unterh"][conv] = vorher
-    with pytest.raises(HomeAssistantError, match="liegt im Topf, die Nachricht in Ping ging aber nicht: In der Unterhaltung stehen Personen außerhalb"):
+    with fehlt("topf_ping_gescheitert", gericht="Lasagne", grund="The conversation includes people outside the family."):
         await vorschlagen(hass, gericht="Lasagne", gruppe="Eltern")
     assert len(an.pushes) == 1
     assert not [x for x in vera.lesen(conv) if x["t"] == "verweis"]
@@ -316,14 +316,14 @@ async def test_neues_blatt_mit_vertrauten(hass: HomeAssistant, an: FakeServer, e
 async def test_ping_scheitert_nach_dem_topf(hass: HomeAssistant, an: FakeServer, entry, mit_ping) -> None:
     await einrichten(hass, entry)
     an.ping.netz_weg = 10
-    with pytest.raises(HomeAssistantError, match="liegt im Topf, die Nachricht in Ping ging aber nicht"):
+    with fehlt("topf_ping_gescheitert", gericht="Chili"):
         await vorschlagen(hass, gericht="Chili", an=["anna"])
     assert len(an.pushes) == 1
 
 
 async def test_ohne_ping_vorab(hass: HomeAssistant, an: FakeServer, entry) -> None:
     await einrichten(hass, entry)
-    with pytest.raises(HomeAssistantError, match="nicht eingeschaltet"):
+    with fehlt("ping_aus"):
         await vorschlagen(hass, gericht="Chili", an=["anna"])
     assert an.pushes == []
 

@@ -5,10 +5,12 @@ from __future__ import annotations
 
 import json
 from collections.abc import Generator
+from contextlib import contextmanager
 from typing import Any
 from unittest.mock import AsyncMock, patch
 
 import pytest
+from homeassistant.exceptions import HomeAssistantError
 from pytest_homeassistant_custom_component.common import MockConfigEntry
 from pytest_homeassistant_custom_component.test_util.aiohttp import (
     AiohttpClientMocker,
@@ -195,3 +197,14 @@ def schnell() -> Generator[None]:
     """Der Takt beim Abholen des Tokens ohne Wartezeit."""
     with patch("custom_components.family_sync.config_flow.asyncio.sleep", new=AsyncMock()):
         yield
+
+
+@contextmanager
+def fehlt(schluessel: str, art: type[HomeAssistantError] = HomeAssistantError, **platzhalter: str) -> Generator[Any]:
+    """Erwartet einen übersetzten Fehler mit diesem Schlüssel und diesen Platzhaltern."""
+    with pytest.raises(art) as info:
+        yield info
+    assert info.value.translation_domain == DOMAIN
+    assert info.value.translation_key == schluessel, info.value.translation_key
+    for k, v in platzhalter.items():
+        assert (info.value.translation_placeholders or {}).get(k) == v

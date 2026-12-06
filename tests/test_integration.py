@@ -17,7 +17,7 @@ from homeassistant.util import dt as dt_util
 
 from custom_components.family_sync.const import CONF_SERVER, CONF_TOKEN, DOMAIN
 
-from .conftest import SERVER, SPACE, FakeServer
+from .conftest import FakeServer, SERVER, SPACE, fehlt
 
 
 async def einrichten(hass: HomeAssistant, entry) -> None:
@@ -86,7 +86,7 @@ async def test_alter_server_wird_wieder_abgemeldet(hass: HomeAssistant, server: 
     server.token_antworten = [(200, {"token": "neu" * 10, "user": "haus1", "now": 1})]
     r = await hass.config_entries.flow.async_init(DOMAIN, context={"source": config_entries.SOURCE_USER})
     r = await weiter(hass, await hass.config_entries.flow.async_configure(r["flow_id"], {CONF_SERVER: SERVER}))
-    assert r["type"] is FlowResultType.ABORT and r["reason"] == "zu_alt"
+    assert r["type"] is FlowResultType.FORM and r["step_id"] == "user" and r["errors"] == {"base": "zu_alt"}
     assert server.abgemeldet == 1
 
 
@@ -94,7 +94,49 @@ async def test_code_abgelaufen(hass: HomeAssistant, server: FakeServer, schnell)
     server.token_antworten = [(401, {"error": "unauthorized"})]
     r = await hass.config_entries.flow.async_init(DOMAIN, context={"source": config_entries.SOURCE_USER})
     r = await weiter(hass, await hass.config_entries.flow.async_configure(r["flow_id"], {CONF_SERVER: SERVER}))
-    assert r["type"] is FlowResultType.ABORT and r["reason"] == "abgelaufen"
+    # Zurück zum Formular, die Adresse bleibt, ein neuer Versuch holt einen neuen Code.
+    assert r["type"] is FlowResultType.FORM and r["step_id"] == "user" and r["errors"] == {"base": "abgelaufen"}
+    server.token_antworten = [(200, {"token": "neu" * 10, "user": "haus1", "now": 1})]
+    r = await weiter(hass, await hass.config_entries.flow.async_configure(r["flow_id"], {CONF_SERVER: SERVER}))
+    assert r["type"] is FlowResultType.CREATE_ENTRY
+    assert server.abgemeldet == 0
+
+
+async def test_server_nicht_erreichbar_fuehrt_zum_formular(hass: HomeAssistant, aioclient_mock, schnell) -> None:
+    import aiohttp
+
+    aioclient_mock.post(f"{SERVER}/v0/devicecode", exc=aiohttp.ClientError())
+    r = await hass.config_entries.flow.async_init(DOMAIN, context={"source": config_entries.SOURCE_USER})
+    r = await hass.config_entries.flow.async_configure(r["flow_id"], {CONF_SERVER: SERVER})
+    assert r["type"] is FlowResultType.FORM and r["step_id"] == "user" and r["errors"] == {"base": "nicht_erreichbar"}
+
+
+async def test_fehler_nach_dem_token_meldet_ab(hass: HomeAssistant, server: FakeServer, schnell) -> None:
+    # Das Token ist da, aber /v0/me scheitert: Das Gerät darf nicht verwaisen.
+    server.status_me = 500
+    server.token_antworten = [(200, {"token": "neu" * 10, "user": "haus1", "now": 1})]
+    r = await hass.config_entries.flow.async_init(DOMAIN, context={"source": config_entries.SOURCE_USER})
+    r = await weiter(hass, await hass.config_entries.flow.async_configure(r["flow_id"], {CONF_SERVER: SERVER}))
+    assert r["type"] is FlowResultType.FORM and r["errors"] == {"base": "unbekannt"}
+    assert server.abgemeldet == 1
+
+
+async def test_geschlossen_nach_dem_token_meldet_ab(hass: HomeAssistant, server: FakeServer, schnell) -> None:
+    # Das Token ist da, /v0/me hängt noch, und jemand schließt den Dialog.
+    server.token_antworten = [(200, {"token": "neu" * 10, "user": "haus1", "now": 1})]
+    nie = asyncio.Event()
+
+    async def haengt(self):
+        await nie.wait()
+
+    with patch("custom_components.family_sync.config_flow.FamilySyncApi.me", new=haengt):
+        r = await hass.config_entries.flow.async_init(DOMAIN, context={"source": config_entries.SOURCE_USER})
+        r = await hass.config_entries.flow.async_configure(r["flow_id"], {CONF_SERVER: SERVER})
+        for _ in range(5):
+            await asyncio.sleep(0)
+        hass.config_entries.flow.async_abort(r["flow_id"])
+        await hass.async_block_till_done()
+    assert server.abgemeldet == 1
 
 
 async def test_schon_verbunden_meldet_neues_geraet_ab(hass: HomeAssistant, server: FakeServer, entry, schnell) -> None:
@@ -124,6 +166,18 @@ async def test_neue_anmeldung_ersetzt_token(hass: HomeAssistant, server: FakeSer
     r = await weiter(hass, await hass.config_entries.flow.async_configure(r["flow_id"], {}))
     assert r["type"] is FlowResultType.ABORT and r["reason"] == "reauth_successful"
     assert entry.data[CONF_TOKEN] == "frisch" * 5
+
+
+async def test_neue_anmeldung_andere_familie_meldet_ab(hass: HomeAssistant, server: FakeServer, entry, schnell) -> None:
+    await einrichten(hass, entry)
+    r = await entry.start_reauth_flow(hass)
+    server.me["family"] = "fam2"
+    server.token_antworten = [(200, {"token": "fremd" * 6, "user": "haus1", "now": 1})]
+    r = await weiter(hass, await hass.config_entries.flow.async_configure(r["flow_id"], {}))
+    assert r["type"] is FlowResultType.FORM and r["step_id"] == "reauth_confirm"
+    assert r["errors"] == {"base": "andere_familie"}
+    assert server.abgemeldet == 1
+    assert entry.data[CONF_TOKEN] == "t" * 40
 
 
 async def test_entfernen_meldet_ab(hass: HomeAssistant, server: FakeServer, entry) -> None:
@@ -307,7 +361,7 @@ async def test_abgelehnter_push_meldet_fehler(hass: HomeAssistant, server: FakeS
     await liste_mit_artikeln(server)
     await einrichten(hass, entry)
     server.push_fehler = [(403, {"error": "readonly", "index": 0})]
-    with pytest.raises(HomeAssistantError, match="nur lesen"):
+    with fehlt("nur_lesen"):
         await hass.services.async_call(
             TODO_DOMAIN, "remove_item", {"item": "i1"},
             target={"entity_id": "todo.family_sync_musterfamilie_wocheneinkauf"}, blocking=True,

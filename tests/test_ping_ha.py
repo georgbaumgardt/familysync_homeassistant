@@ -8,7 +8,7 @@ from homeassistant.components.repairs import DOMAIN as REPAIRS_DOMAIN
 from homeassistant.config_entries import ConfigEntryState
 from homeassistant.core import HomeAssistant
 from homeassistant.data_entry_flow import FlowResultType
-from homeassistant.exceptions import HomeAssistantError, ServiceValidationError
+from homeassistant.exceptions import ServiceValidationError
 from homeassistant.helpers import entity_registry as er
 from homeassistant.helpers import issue_registry as ir
 from homeassistant.setup import async_setup_component
@@ -16,7 +16,7 @@ from homeassistant.setup import async_setup_component
 from custom_components.family_sync import ping_kern as pk
 from custom_components.family_sync.const import DOMAIN
 
-from .conftest import FAMILIE, FakeServer
+from .conftest import FAMILIE, FakeServer, fehlt
 from .ping_fake import HAUS, Mensch
 from .test_integration import einrichten
 
@@ -49,7 +49,7 @@ async def test_ohne_ping_keine_benachrichtigungen(hass: HomeAssistant, server: F
     await einrichten(hass, entry)
     assert entry.state is ConfigEntryState.LOADED
     assert not [e for e in er.async_entries_for_config_entry(er.async_get(hass), entry.entry_id) if e.domain == "notify"]
-    with pytest.raises(HomeAssistantError, match="nicht eingeschaltet"):
+    with fehlt("ping_aus"):
         await hass.services.async_call(DOMAIN, "ping_senden", {"an": "anna", "text": "x"}, blocking=True)
 
 
@@ -119,7 +119,7 @@ async def test_geaenderter_schluessel_ist_eine_reparatur(hass: HomeAssistant, se
     await k.async_refresh()
     issue_id = f"ping_schluessel_{entry.entry_id}_anna"
     assert ir.async_get(hass).async_get_issue(DOMAIN, issue_id)
-    with pytest.raises(HomeAssistantError, match="Schlüssel von Anna"):
+    with fehlt("ping_karte_geaendert", name="Anna"):
         await hass.services.async_call(DOMAIN, "ping_senden", {"an": "anna", "text": "zwei"}, blocking=True)
 
     assert await async_setup_component(hass, REPAIRS_DOMAIN, {})

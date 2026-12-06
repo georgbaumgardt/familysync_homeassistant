@@ -59,7 +59,8 @@ def code_text(code: str) -> str:
 
 
 class FamilySyncConfigFlow(ConfigFlow, domain=DOMAIN):
-    """Family Sync über einen Gerätecode anbinden."""
+    """Family Sync über einen Gerätecode anbinden. Scheitert ein Schritt, führt der Ablauf zum
+    Formular zurück, mit dem Grund als Fehler, und ein neuer Versuch holt einen neuen Code."""
 
     VERSION = 1
 
@@ -85,6 +86,16 @@ class FamilySyncConfigFlow(ConfigFlow, domain=DOMAIN):
             else:
                 self._server = adresse
                 return await self.async_step_code()
+        return self._formular(fehler)
+
+    def _formular(self, fehler: dict[str, str]) -> ConfigFlowResult:
+        """Das erste Formular, bei einer erneuten Anmeldung die Bestätigung, mit Fehlern."""
+        if self.source == SOURCE_REAUTH:
+            return self.async_show_form(
+                step_id="reauth_confirm",
+                description_placeholders={"server": self._server},
+                errors=fehler,
+            )
         return self.async_show_form(
             step_id="user",
             data_schema=vol.Schema({vol.Required(CONF_SERVER, default=self._server): str}),
@@ -99,10 +110,7 @@ class FamilySyncConfigFlow(ConfigFlow, domain=DOMAIN):
         self, user_input: dict[str, Any] | None = None
     ) -> ConfigFlowResult:
         if user_input is None:
-            return self.async_show_form(
-                step_id="reauth_confirm",
-                description_placeholders={"server": self._server},
-            )
+            return self._formular({})
         return await self.async_step_code()
 
     async def async_step_code(self, user_input: dict[str, Any] | None = None) -> ConfigFlowResult:
@@ -111,10 +119,10 @@ class FamilySyncConfigFlow(ConfigFlow, domain=DOMAIN):
             try:
                 self._code = await api.geraetecode()
             except NichtErreichbar:
-                return self.async_abort(reason="nicht_erreichbar")
+                return self._formular({"base": "nicht_erreichbar"})
             except FamilySyncFehler as err:
                 LOGGER.warning("Gerätecode abgelehnt: %s", err)
-                return self.async_abort(reason="code_abgelehnt")
+                return self._formular({"base": "code_abgelehnt"})
         if self._aufgabe is None:
             self._aufgabe = self.hass.async_create_task(self._abholen(api))
         if self._aufgabe.done():
@@ -153,38 +161,59 @@ class FamilySyncConfigFlow(ConfigFlow, domain=DOMAIN):
             angemeldet = FamilySyncApi(api.session, self._server, self._token)
             self._me = await angemeldet.me()
             if self._me.get("art") != "haus":
-                # Ein älterer Server hat eine Uhr angemeldet: wieder abmelden.
-                try:
-                    await angemeldet.abmelden()
-                except (FamilySyncFehler, NichtErreichbar):
-                    pass
+                # Ein älterer Server hat eine Uhr angemeldet. Der Weg zurück zum Formular meldet sie ab.
                 raise ZuAlt
             return
 
+    async def _token_abmelden(self) -> None:
+        """Ein Token, das nicht in eine Einrichtung geht, wieder abmelden, damit am Server kein
+        Gerät verwaist."""
+        token, self._token = self._token, None
+        if not token:
+            return
+        try:
+            await FamilySyncApi(async_get_clientsession(self.hass), self._server, token).abmelden()
+        except (FamilySyncFehler, NichtErreichbar):
+            pass
+
+    async def _neu_versuchen(self, grund: str) -> ConfigFlowResult:
+        """Zurück zum Formular: Token abmelden, Code und Abholen vergessen."""
+        await self._token_abmelden()
+        self._code = None
+        self._aufgabe = None
+        self._me = {}
+        return self._formular({"base": grund})
+
     async def async_step_gescheitert(self, user_input: dict[str, Any] | None = None) -> ConfigFlowResult:
-        return self.async_abort(reason=self._fehler)
+        return await self._neu_versuchen(self._fehler)
 
     async def async_step_fertig(self, user_input: dict[str, Any] | None = None) -> ConfigFlowResult:
         assert self._token is not None
         familie = self._me.get("family", "")
         await self.async_set_unique_id(f"{self._server}|{familie}")
         if self.source == SOURCE_REAUTH:
-            self._abort_if_unique_id_mismatch(reason="andere_familie")
+            if self.unique_id != self._get_reauth_entry().unique_id:
+                return await self._neu_versuchen("andere_familie")
+            token, self._token = self._token, None
             return self.async_update_reload_and_abort(
-                self._get_reauth_entry(), data_updates={CONF_TOKEN: self._token}
+                self._get_reauth_entry(), data_updates={CONF_TOKEN: token}
             )
         if self.hass.config_entries.async_entry_for_domain_unique_id(DOMAIN, self.unique_id):
             # Schon eingerichtet: das neue Gerät wieder abmelden, damit es nicht verwaist.
-            neu = FamilySyncApi(async_get_clientsession(self.hass), self._server, self._token)
-            try:
-                await neu.abmelden()
-            except (FamilySyncFehler, NichtErreichbar):
-                pass
+            await self._token_abmelden()
             return self.async_abort(reason="already_configured")
+        token, self._token = self._token, None
         return self.async_create_entry(
             title=self._me.get("familyName") or self._me.get("display") or "Family Sync",
-            data={CONF_SERVER: self._server, CONF_TOKEN: self._token, CONF_KNOTEN: neuer_knoten()},
+            data={CONF_SERVER: self._server, CONF_TOKEN: token, CONF_KNOTEN: neuer_knoten()},
         )
+
+    @callback
+    def async_remove(self) -> None:
+        """Schließt jemand den Ablauf, nachdem das Token kam, aber bevor es in eine Einrichtung
+        ging, wird es abgemeldet."""
+        if self._token:
+            self.hass.async_create_background_task(self._token_abmelden(), "family_sync_abmelden")
 
 
 def _grund(err: BaseException) -> str:
@@ -210,12 +239,21 @@ class GruppenFlow(OptionsFlowWithReload):
         p = self.config_entry.runtime_data.ping
         return p if p is not None and p.dienst.bereit else None
 
+    def _ohne_ping(self) -> ConfigFlowResult:
+        """Ohne Ping gibt es nichts einzustellen. Die Meldung sagt, warum, und was hilft."""
+        if self.config_entry.state is not ConfigEntryState.LOADED:
+            return self.async_abort(reason="nicht_geladen")
+        p = self.config_entry.runtime_data.ping
+        if p is not None and p.dienst.zustand == "abgeloest":
+            return self.async_abort(reason="ping_abgeloest")
+        return self.async_abort(reason="ping_aus")
+
     def _gruppen(self) -> dict[str, str]:
         return dict(self.config_entry.options.get(CONF_GRUPPEN, {}))
 
     async def async_step_init(self, user_input: dict[str, Any] | None = None) -> ConfigFlowResult:
         if self._pflege() is None:
-            return self.async_abort(reason="ping_aus")
+            return self._ohne_ping()
         if not self._gruppen():
             return await self.async_step_neu()
         return self.async_show_menu(step_id="init", menu_options=["neu", "bearbeiten"])
@@ -238,7 +276,7 @@ class GruppenFlow(OptionsFlowWithReload):
     async def async_step_gruppe(self, user_input: dict[str, Any] | None = None) -> ConfigFlowResult:
         pflege = self._pflege()
         if pflege is None:
-            return self.async_abort(reason="ping_aus")
+            return self._ohne_ping()
         k = self.config_entry.runtime_data
         dienst = pflege.dienst
         gruppen = self._gruppen()
