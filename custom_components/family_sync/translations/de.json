@@ -14,7 +14,7 @@
       }
     },
     "progress": {
-      "bestaetigen": "Öffne [Family Sync]({link}) als Admin der Familie und bestätige dort auf der Seite Familie unter „Home Assistant“ den Code **{code}**. Prüfe, dass dort derselbe Code steht. Der Code gilt zehn Minuten."
+      "bestaetigen": "Öffne [Family Sync]({link}) als Admin der Familie. Der Link führt zu Einstellungen, Familie verwalten, Home Assistant und trägt den Code **{code}** schon ein. Prüfe, dass dort derselbe Code steht, tippe auf „Weiter“, wähle unter „Was Home Assistant sieht“ und tippe auf „Verbinden“. Der Code gilt zehn Minuten."
     },
     "error": {
       "adresse": "Die Adresse braucht https, ohne https geht nur localhost.",
@@ -33,10 +33,13 @@
   "options": {
     "step": {
       "init": {
-        "title": "Ping-Gruppen von Zuhause",
+        "title": "Family Sync einstellen",
         "menu_options": {
-          "neu": "Neue Gruppe",
-          "bearbeiten": "Gruppe ändern"
+          "neu": "Neue Ping-Gruppe",
+          "bearbeiten": "Ping-Gruppe ändern",
+          "termine": "Kalender für Termine heute und morgen",
+          "grenze": "Grenze für Ping",
+          "antworten": "Antworten als Ereignis"
         }
       },
       "bearbeiten": {
@@ -52,6 +55,27 @@
           "name": "Name",
           "personen": "Personen",
           "entfernen": "Nicht mehr in diese Gruppe schreiben"
+        }
+      },
+      "termine": {
+        "title": "Termine heute und morgen",
+        "description": "Aus diesen Kalendern zeigen die Sensoren „Termine heute“ und „Termine morgen“ Uhrzeit, Titel und Kalender, nie Notiz oder Ort. „Essen“ steht in eigenen Sensoren. Arbeitskalender lässt man für ein Tablett in der Küche besser weg.",
+        "data": {
+          "kalender": "Kalender"
+        }
+      },
+      "grenze": {
+        "title": "Grenze für Ping",
+        "description": "Höchstens so viele Nachrichten je Stunde an dieselbe Person oder Gruppe. Das schützt vor einer Automation, die in einer Schleife sendet. Gezählt wird auch über einen Neustart hinweg.",
+        "data": {
+          "ping_je_stunde": "Nachrichten je Stunde"
+        }
+      },
+      "antworten": {
+        "title": "Antworten als Ereignis",
+        "description": "Schreibt jemand Zuhause zurück, kann Home Assistant das Ereignis `family_sync_ping_antwort` mit dem Text auslösen, etwa für eine Automation. Der Rekorder von Home Assistant speichert Ereignisse mit Text in seiner Datenbank und damit in Sicherungen, und wer schreibt, sieht das nicht. Schalte es nur ein, wenn du es brauchst, und nimm das Ereignis im Rekorder aus (README). Verschwindende Nachrichten kommen nie als Ereignis.",
+        "data": {
+          "ping_antworten": "Antworten"
         }
       }
     },
@@ -82,6 +106,34 @@
       "familiengerichte": {
         "name": "Familiengerichte",
         "unit_of_measurement": "Gerichte"
+      },
+      "termine_heute": {
+        "name": "Termine heute",
+        "unit_of_measurement": "Termine"
+      },
+      "termine_morgen": {
+        "name": "Termine morgen",
+        "unit_of_measurement": "Termine"
+      },
+      "essen_heute": {
+        "name": "Essen heute"
+      },
+      "essen_woche": {
+        "name": "Essen diese Woche",
+        "unit_of_measurement": "Tage"
+      }
+    },
+    "select": {
+      "gericht": {
+        "name": "Familiengericht"
+      },
+      "wunsch_von": {
+        "name": "Wunsch von"
+      }
+    },
+    "button": {
+      "in_den_topf": {
+        "name": "In den Topf"
       }
     }
   },
@@ -174,6 +226,10 @@
           "name": "Gruppe",
           "description": "Eine Ping-Gruppe von Zuhause für die Karte, statt Personen. Nur Gruppen ohne Vertraute außerhalb der Familie."
         },
+        "von": {
+          "name": "Wunsch von",
+          "description": "Person der Familie, die sich das Gericht wünscht, Name oder Kontoname. Sie steht im Topf statt Zuhause. Nie eine vertraute Person."
+        },
         "config_entry_id": {
           "name": "Familie",
           "description": "Nur nötig, wenn mehr als eine Familie verbunden ist."
@@ -255,7 +311,7 @@
       "message": "Der Schlüssel von {name} hat sich geändert. Bestätige ihn unter Reparaturen."
     },
     "ping_zu_viele": {
-      "message": "Höchstens 30 Nachrichten je Stunde an dieselbe Unterhaltung."
+      "message": "Höchstens {grenze} Nachrichten je Stunde an dieselbe Unterhaltung. Die Grenze steht in den Optionen der Integration."
     },
     "ping_keine_epoche": {
       "message": "Diese Unterhaltung lässt sich gerade nicht öffnen."
@@ -337,6 +393,24 @@
     },
     "assist_schon_im_topf": {
       "message": "{gericht} war für die Woche ab {woche} schon im Topf."
+    },
+    "wunsch_nicht_familie": {
+      "message": "{name} gehört nicht zur Familie. Wünschen kann nur, wer zur Familie gehört."
+    },
+    "kein_gericht": {
+      "message": "Wähle erst ein Familiengericht."
+    },
+    "person_mehrmals": {
+      "message": "Mehr als eine Person heißt „{name}“. Nimm den Kontonamen."
+    }
+  },
+  "selector": {
+    "antworten": {
+      "options": {
+        "aus": "Aus",
+        "zu_zweit": "Nur Unterhaltungen zu zweit",
+        "alle": "Auch aus Gruppen von Zuhause"
+      }
     }
   }
 }

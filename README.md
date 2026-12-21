@@ -10,7 +10,10 @@ Home Assistant.
   in den Apps zerlegt, gleiche offene Artikel zusammengelegt.
 - **Ping**: Home Assistant schreibt als „Zuhause“ Ende zu Ende verschlüsselt an Personen der
   Familie oder an Gruppen, etwa aus einer Automation. Je Person eine Benachrichtigung, dazu die
-  Aktion `family_sync.send_ping`. Nur, wenn Ping für die Familie eingeschaltet ist.
+  Aktion `family_sync.send_ping`. Antworten kommen als Ereignis zurück. Nur, wenn Ping für die
+  Familie eingeschaltet ist.
+- **Heute**: Sensoren für die Termine von heute und morgen und für das Essen, für ein Tablett in
+  der Küche ohne eigene Vorlagen.
 
 ## Einrichten
 
@@ -21,10 +24,16 @@ Home Assistant.
    `https://link.family-sync.de`.
 4. Home Assistant zeigt einen Code und einen Link. Der Admin der Familie öffnet den Link,
    vergleicht den Code, wählt die Sichtbarkeiten, die Home Assistant sehen soll, und bestätigt.
-   Home Assistant merkt das von selbst und ist nach wenigen Sekunden fertig.
+   Der Link führt in Family Sync zu Einstellungen, Familie verwalten, Home Assistant und trägt
+   den Code schon ein. Home Assistant merkt das von selbst und ist nach wenigen Sekunden fertig.
 
 Geht dabei etwas schief, etwa weil der Code abgelaufen ist, steht der Grund über dem Formular,
 und ein neuer Versuch holt einen neuen Code. Mehr unter [Fehlersuche](#fehlersuche).
+
+Die Namen der Entitäten beginnen mit dem Namen der Familie. Liegt das Gerät „Family Sync“ in
+einem Bereich, setzt Home Assistant dessen Namen davor, im Bereich „Büro“ etwa
+`todo.buro_family_sync_musterfamilie_wocheneinkauf`. Wer das nicht will, lässt das Gerät ohne
+Bereich.
 
 Home Assistant meldet sich ohne Passwort als eigenes Konto der Familie an, „Zuhause“. Es sieht
 nur die Sichtbarkeiten, die der Admin wählt, und keine privaten. Es liest keine Notizen, keine Post
@@ -43,6 +52,11 @@ und keine Kontakte. Der Admin trennt es auf der Seite Familie wieder.
 Eine Liste, die nur ihr Besitzer ändert („Nur ich ändere“), lässt in Home Assistant nur das
 Abhaken zu. Ist Einkauf für die Familie auf „nur lesen“ gestellt, sind alle Listen nur lesbar.
 
+**Mit Assist**: „Setz Milch auf die Einkaufsliste“ füllt die eingebaute Einkaufsliste von Home
+Assistant, nicht die von Family Sync. Nenn die Liste beim Namen, etwa „Setz Milch auf
+Wocheneinkauf“. Wer die eingebaute Liste nicht braucht, entfernt die Integration
+„Einkaufsliste“, dann bleibt nur die von Family Sync.
+
 ## Ping
 
 - **An eine Person**: die Benachrichtigung „Ping an Anna“ oder die Aktion
@@ -55,7 +69,19 @@ Abhaken zu. Ist Einkauf für die Familie auf „nur lesen“ gestellt, sind alle
 - Heißt eine Person wie eine Gruppe, sendet die Aktion mit diesem Namen nicht, sondern fragt
   nach dem Ziel aus der Liste. Ein unbekannter Name hält die ganze Aktion an, bevor etwas
   gesendet ist.
-- Höchstens 30 Nachrichten je Stunde an dieselbe Unterhaltung.
+- Höchstens 30 Nachrichten je Stunde an dieselbe Unterhaltung. Die Grenze steht in den Optionen
+  unter „Grenze für Ping“ und zählt auch über einen Neustart hinweg.
+- In der Auswahl der Personen für eine Gruppe steht hinter Vertrauten „(vertraute Person)“. Was
+  in die Gruppe geht, lesen sie mit.
+- **Antworten**: In den Optionen unter „Antworten als Ereignis“ einschaltbar, Vorgabe aus, dann
+  nur zu zweit oder auch aus Gruppen. Schreibt jemand Zuhause zurück, auch mit der Geste
+  „Antworten“, löst Home Assistant das Ereignis `family_sync_ping_antwort` aus, mit `name`,
+  `konto`, `text`, `gruppe` (Name der Gruppe oder leer), `gesendet` und `config_entry_id`. Nur
+  Nachrichten der letzten Stunde, nie verschwindende. Den Text hält die Integration nicht fest,
+  der Rekorder von Home Assistant aber schon. Siehe [Datenschutz](#datenschutz).
+- **Wem du traust**: Jede Person in der Unterhaltung löst das Ereignis aus, in Gruppen auch
+  Vertraute. `konto` ist geprüft, der Text nicht. Eine Automation prüft darum `konto` und
+  `gruppe`, nie nur den Text.
 - **Geänderter Schlüssel**: Richtet eine Person Ping neu ein, meldet Home Assistant das unter
   Reparaturen. Frag die Person, bevor du bestätigst. Bis dahin bekommt sie nichts von Zuhause.
 - **Neu einrichten**: Wird die Integration entfernt und neu eingerichtet, beginnt Zuhause neue
@@ -78,6 +104,23 @@ data:
 
 Die ältere Aktion `family_sync.ping_senden` mit `an`, `gruppe`, `text` und `titel` gilt weiter.
 Neue Automationen nehmen `send_ping`.
+
+Auf eine Antwort reagieren, etwa wenn Anna auf „Wer holt Brot?“ mit „Ich“ antwortet:
+
+```yaml
+triggers:
+  - trigger: event
+    event_type: family_sync_ping_antwort
+    event_data:
+      konto: anna
+conditions:
+  - condition: template
+    value_template: "{{ trigger.event.data.text | trim | lower == 'ich' }}"
+actions:
+  - action: input_boolean.turn_off
+    target:
+      entity_id: input_boolean.brot_fehlt
+```
 
 ## Drei Automationen zum Kopieren
 
@@ -163,6 +206,27 @@ Ausprobieren ohne zu warten: in der Automation oben rechts „⋮“, „Aktione
 und 3 kommt die Nachricht sofort. Nummer 2 braucht einen echten Termin: Leg in Family Sync einen in
 35 Minuten an, fünf Minuten später kommt die Nachricht.
 
+## Heute
+
+- **Termine heute** und **Termine morgen**: Zahl der Termine, im Attribut `termine` je Termin
+  `zeit`, `ganztaegig`, `titel`, `kalender` und `farbe`, nie Notiz oder Ort. Ganztägige zuerst,
+  vorläufige mit „(vorläufig)“. Welche Kalender zählen, steht in den Optionen unter „Kalender für
+  Termine heute und morgen“. Vorgabe sind alle außer „Essen“. Für die Küche lässt man
+  Arbeitskalender besser weg.
+- **Essen heute**: was im Kalender „Essen“ für heute geplant ist, mehrere mit Komma. Gibt es
+  nur, wenn Home Assistant einen solchen Kalender sieht.
+- **Essen diese Woche**: Zahl der Tage mit Essen, im Attribut `woche` der Montag, in `tage` je
+  Tag die Gerichte, in `topf` die Wünsche dieser Woche und in `topf_naechste` die der nächsten,
+  je mit `titel`, `von` und `likes`.
+
+```yaml
+type: markdown
+content: >
+  {% for t in state_attr('sensor.family_sync_musterfamilie_termine_heute', 'termine') or [] %}
+  **{{ t.zeit or 'ganztägig' }}** {{ t.titel }}
+  {% endfor %}
+```
+
 ## Familiengerichte
 
 Sind Familiengerichte für die Familie eingeschaltet und sieht Home Assistant die Sichtbarkeit
@@ -175,7 +239,16 @@ unter „Von der Familie gewünscht“. Home Assistant plant nie selbst ein.
 - `woche`: ein Tag dieser, der nächsten oder der übernächsten Woche, Vorgabe die nächste.
 - `an` oder `gruppe`: schickt den Vorschlag dazu als Karte in Ping, nur an Personen der Familie
   und an Gruppen ohne Vertraute.
+- `von`: legt den Wunsch im Namen einer Person der Familie in den Topf, etwa wenn ein Kind am
+  Tablett wählt. Vertraute gehen nicht. Ohne `von` wünscht Zuhause. Geprüft wird nur, dass es
+  eine Person der Familie ist, nicht, wer am Tablett steht. In den Apps sieht der Wunsch aus wie
+  ihr eigener.
 - Ist Einkauf für die Familie auf „nur lesen“ gestellt, schreibt und sendet die Aktion nichts.
+
+Für ein Tablett ohne Skripte gibt es die Auswahl **Familiengericht** und **Wunsch von** und den
+Knopf **In den Topf**. Der Knopf legt das gewählte Gericht für die nächste Woche in den Topf
+(`topf_naechste`) und setzt beide Auswahlen zurück. Ohne Knopfdruck vergisst Home Assistant die
+Wahl nach fünf Minuten.
 
 ```yaml
 action: family_sync.gericht_vorschlagen
@@ -214,14 +287,14 @@ die Woche ab 7. Dezember im Topf.“ Kennt es das Gericht nicht, sagt es das.
 
 | Was du siehst | Was dahintersteckt, und was hilft |
 |---|---|
-| „Der Code ist abgelaufen oder wurde nicht bestätigt“ | Der Code gilt zehn Minuten. Schick das Formular noch einmal ab, dann gibt es einen neuen Code. Der Admin bestätigt ihn in Family Sync auf der Seite Familie unter „Home Assistant“ |
+| „Der Code ist abgelaufen oder wurde nicht bestätigt“ | Der Code gilt zehn Minuten. Schick das Formular noch einmal ab, dann gibt es einen neuen Code. Der Admin bestätigt ihn in Family Sync unter Einstellungen, Familie verwalten, Home Assistant |
 | „Der Server ist nicht erreichbar“ | Adresse prüfen. Für Family Sync Online ist sie `https://link.family-sync.de`. Ein eigener Server braucht https, ohne https geht nur localhost |
 | „Der Code wurde für eine andere Familie bestätigt“ | Bei einer neuen Anmeldung muss der Admin derselben Familie bestätigen. Das falsch angemeldete Gerät meldet Home Assistant wieder ab |
-| „Konfigurieren“ meldet, Ping sei nicht bereit | Gruppen gibt es nur mit Ping. Der Admin schaltet Ping in Family Sync ein, Home Assistant richtet es danach in wenigen Minuten selbst ein. Kalender und Einkauf laufen auch ohne Ping |
+| „Neue Ping-Gruppe“ meldet, Ping sei nicht bereit | Gruppen gibt es nur mit Ping. Der Admin schaltet Ping in Family Sync ein, Home Assistant richtet es danach in wenigen Minuten selbst ein. Kalender und Einkauf laufen auch ohne Ping |
 | Keine Benachrichtigung „Ping an …“ für eine Person | Die Person hat Ping noch nicht eingerichtet. Sobald sie das tut, erscheint die Benachrichtigung |
 | „Keine Person und keine Ping-Gruppe …“ | Der Name in `to` passt zu niemandem. Wähle das Ziel im Editor aus der Liste oder nimm den Anzeigenamen aus Family Sync |
 | „Der Schlüssel von … hat sich geändert“ | Unter Einstellungen, Reparaturen bestätigen, nachdem du die Person gefragt hast. Bis dahin bekommt sie nichts von Zuhause |
-| „Höchstens 30 Nachrichten je Stunde …“ | Schutz gegen eine Automation, die sich im Kreis dreht. Prüfe den Auslöser, etwa mit `for:` oder `mode: single` |
+| „Höchstens 30 Nachrichten je Stunde …“ | Schutz gegen eine Automation, die sich im Kreis dreht. Prüfe den Auslöser, etwa mit `for:` oder `mode: single`. Die Grenze steht in den Optionen |
 | „Home Assistant ist bei Family Sync abgemeldet“ | Der Admin hat Home Assistant getrennt, oder das Token gilt nicht mehr. Unter Einstellungen, Geräte und Dienste wartet Family Sync auf eine neue Anmeldung, mit einem neuen Code |
 | Eine Liste lässt sich nur abhaken | Die Liste ändert nur, wer sie angelegt hat, oder Einkauf ist für die Familie auf „nur lesen“ gestellt |
 | Familiengerichte fehlen | Der Admin hat sie nicht eingeschaltet, oder Home Assistant sieht die Sichtbarkeit Familie nicht. Das legt der Admin beim Bestätigen des Codes fest |
@@ -247,8 +320,23 @@ Token.
 
 Den Schlüssel für Ping erzeugt Home Assistant selbst. Er liegt im Speicher von Home Assistant
 und damit in jeder Sicherung, nicht beim Server. Wer eine Sicherung hat, kann lesen, was an
-Zuhause ging, und als Zuhause schreiben, mehr nicht. Klartext von Nachrichten speichert Home
-Assistant nicht. Beim Entfernen der Integration wird der Schlüssel gelöscht.
+Zuhause ging, und als Zuhause schreiben, mehr nicht. Klartext von Nachrichten speichert die
+Integration nicht. Beim Entfernen der Integration wird der Schlüssel gelöscht.
+
+Antworten auf Ping gehen als Ereignis über Home Assistant, und der Rekorder speichert Ereignisse
+mit Inhalt in seiner Datenbank, bis sie nach `purge_keep_days` (Vorgabe zehn Tage) gelöscht
+werden. Darum ist das Ereignis zunächst aus. Wer es einschaltet, sagt es der Familie und nimmt es
+aus dem Rekorder:
+
+```yaml
+recorder:
+  exclude:
+    event_types:
+      - family_sync_ping_antwort
+```
+
+Die Spuren von Automationen (Traces) halten die Daten des Auslösers trotzdem fest, bis sie
+verfallen.
 
 ## Entwicklung
 
@@ -276,7 +364,10 @@ Home Assistant.
   items are merged.
 - **Ping**: Home Assistant writes end-to-end encrypted messages as “Home” to people of the family
   or to groups, for example from an automation. One notify entity per person, plus the action
-  `family_sync.send_ping`. Only when Ping is turned on for the family.
+  `family_sync.send_ping`. Replies come back as an event. Only when Ping is turned on for the
+  family.
+- **Today**: sensors for today's and tomorrow's events and for meals, for a kitchen tablet
+  without templates of your own.
 
 ### Setup
 
@@ -286,11 +377,17 @@ Home Assistant.
 3. Enter the server address. For Family Sync Online keep the default
    `https://link.family-sync.de`.
 4. Home Assistant shows a code and a link. The family admin opens the link, compares the code,
-   chooses the visibilities Home Assistant may see, and confirms. Home Assistant notices by
+   chooses the visibilities Home Assistant may see, and confirms. The link opens Settings, Manage
+   family, Home Assistant in Family Sync with the code filled in. Home Assistant notices by
    itself and is done within seconds.
 
 If something goes wrong, for example because the code expired, the reason is shown above the
 form, and another try gets a new code. See [Troubleshooting](#troubleshooting).
+
+Entity names start with the family name. If the device “Family Sync” is in an area, Home
+Assistant puts the area name in front, in the area “Office” for example
+`todo.office_family_sync_smith_family_groceries`. Leave the device without an area if you do not
+want that.
 
 Home Assistant signs in without a password as its own account of the family, “Home”. It sees only
 the visibilities the admin chooses, nothing private. It reads no notes, no mail and no contacts.
@@ -309,6 +406,10 @@ The admin disconnects it again on the Family page.
 A list only its owner changes (“Only I change”) allows only checking off in Home Assistant. If
 shopping is set to “read only” for the family, all lists are read only.
 
+**With Assist**: “Add milk to my shopping list” fills the built-in shopping list of Home
+Assistant, not the one from Family Sync. Name the list, for example “Add milk to Groceries”. If
+you do not need the built-in list, remove the “Shopping list” integration.
+
 ### Ping
 
 - **To a person**: the notify entity “Ping to Anna” or the action `family_sync.send_ping`. In the
@@ -321,7 +422,19 @@ shopping is set to “read only” for the family, all lists are read only.
 - If a person has the same name as a group, the action does not send to that name but asks you to
   pick the recipient from the list. An unknown name stops the whole action before anything is
   sent.
-- At most 30 messages per hour to the same conversation.
+- At most 30 messages per hour to the same conversation. The limit is under “Ping limit” in the
+  options and the count survives a restart.
+- When picking people for a group, trusted people are marked “(trusted person)”. They read what
+  goes to the group.
+- **Replies**: turned on in the options under “Replies as events”, off by default, then only
+  one-to-one or also from groups. When someone writes back to Home, also with the “Reply” gesture,
+  Home Assistant fires the event `family_sync_ping_antwort` with `name`, `konto`, `text`, `gruppe`
+  (group name or empty), `gesendet` and `config_entry_id`. Only messages from the last hour, never
+  disappearing ones. The integration does not keep the text, but Home Assistant's recorder does.
+  See [Privacy](#privacy).
+- **Whom to trust**: every person in the conversation fires the event, in groups trusted people
+  too. `konto` is verified, the text is not. So an automation checks `konto` and `gruppe`, never
+  only the text.
 - **Changed key**: if a person sets up Ping again, Home Assistant reports it under Repairs. Ask
   the person before you confirm. Until then they get nothing from Home.
 - **Set up again**: if the integration is removed and set up again, Home starts new
@@ -428,6 +541,19 @@ To try one without waiting: in the automation, top right “⋮”, “Run actio
 the message comes right away. Number 2 needs a real event: create one in Family Sync 35 minutes
 ahead, five minutes later the message comes.
 
+### Today
+
+- **Events today** and **Events tomorrow**: the number of events, and in the attribute `termine`
+  per event `zeit`, `ganztaegig`, `titel`, `kalender` and `farbe`, never notes or location.
+  All-day first, tentative ones marked “(vorläufig)”. Which calendars count is set in the options under
+  “Calendars for events today and tomorrow”. Default: all except meals. For a kitchen, better
+  leave out work calendars.
+- **Meals today**: what the meals calendar holds for today, several joined by commas. Only if
+  Home Assistant sees such a calendar.
+- **Meals this week**: the number of days with a meal, in the attribute `woche` the Monday, in
+  `tage` the dishes per day, in `topf` this week's wishes and in `topf_naechste` next week's, each
+  with `titel`, `von` and `likes`.
+
 ### Family dishes
 
 If family dishes are turned on for the family and Home Assistant sees the family visibility,
@@ -440,7 +566,14 @@ Home Assistant never plans by itself.
 - `woche`: a day of this week, next week or the week after. Default: next week.
 - `an` or `gruppe`: also sends the suggestion as a card in Ping, only to people of the family and
   to groups without trusted people.
+- `von`: puts the wish into the pot in the name of a family member, for example when a child picks
+  on the tablet. Not for trusted people. Without `von`, Home wishes. Only membership in the family
+  is checked, not who stands at the tablet. In the apps the wish looks like their own.
 - If shopping is set to “read only” for the family, the action writes and sends nothing.
+
+For a tablet without scripts there are the selects **Family dish** and **Wished by** and the
+button **Into the pot**. The button puts the chosen dish into next week's pot (`topf_naechste`)
+and resets both selects. Without a press, Home Assistant forgets the choice after five minutes.
 
 ```yaml
 action: family_sync.gericht_vorschlagen
@@ -457,14 +590,14 @@ restart Home Assistant. The sentences are German.
 
 | What you see | What is behind it, and what helps |
 |---|---|
-| “The code has expired or was not confirmed” | The code is valid for ten minutes. Submit the form again to get a new code. The admin confirms it in Family Sync on the Family page under “Home Assistant” |
+| “The code has expired or was not confirmed” | The code is valid for ten minutes. Submit the form again to get a new code. The admin confirms it in Family Sync under Settings, Manage family, Home Assistant |
 | “The server cannot be reached” | Check the address. For Family Sync Online it is `https://link.family-sync.de`. An own server needs https; without https only localhost works |
 | “The code was confirmed for a different family” | When signing in again, the admin of the same family must confirm. Home Assistant signs the wrongly connected device out again |
-| “Configure” says Ping is not ready | Groups need Ping. The admin turns Ping on in Family Sync, then Home Assistant sets it up by itself within a few minutes. Calendars and shopping work without Ping |
+| “New Ping group” says Ping is not ready | Groups need Ping. The admin turns Ping on in Family Sync, then Home Assistant sets it up by itself within a few minutes. Calendars and shopping work without Ping |
 | No notify entity “Ping to …” for a person | The person has not set up Ping yet. As soon as they do, the entity appears |
 | “There is no person or Ping group …” | The name in `to` matches nobody. Pick the recipient from the list in the editor or use the display name from Family Sync |
 | “The key of … has changed” | Confirm under Settings, Repairs after you asked the person. Until then they get nothing from Home |
-| “At most 30 messages per hour …” | Protection against an automation running in circles. Check the trigger, for example with `for:` or `mode: single` |
+| “At most 30 messages per hour …” | Protection against an automation running in circles. Check the trigger, for example with `for:` or `mode: single`. The limit is in the options |
 | “Home Assistant is signed out of Family Sync” | The admin disconnected Home Assistant, or the token is no longer valid. Under Settings, Devices & services, Family Sync waits for a new sign-in with a new code |
 | A list only allows checking off | Only the person who created it changes the list, or shopping is set to “read only” for the family |
 | Family dishes are missing | The admin has not turned them on, or Home Assistant does not see the family visibility. The admin sets that when confirming the code |
@@ -489,8 +622,21 @@ service in Home Assistant, dictated items go there. Diagnostics never show the t
 
 Home Assistant creates the key for Ping itself. It is stored in Home Assistant and therefore in
 every backup, not on the server. Whoever has a backup can read what was sent to Home and write as
-Home, nothing more. Home Assistant does not store message plain text. Removing the integration
+Home, nothing more. The integration does not store message plain text. Removing the integration
 deletes the key.
+
+Replies to Ping travel as an event in Home Assistant, and the recorder stores events with their
+data in its database until `purge_keep_days` removes them (ten days by default). That is why the event is
+off at first. Whoever turns it on tells the family and excludes it from the recorder:
+
+```yaml
+recorder:
+  exclude:
+    event_types:
+      - family_sync_ping_antwort
+```
+
+Automation traces still keep the trigger data until they expire.
 
 ### Development
 

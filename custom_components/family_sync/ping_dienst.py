@@ -8,6 +8,9 @@ Was Home Assistant hier anders macht als die Apps:
 - Kein Wiederherstellungsschlüssel, jede neue Einrichtung ist ein Neuanfang.
 - Beim ersten Kontakt mit einem Konto gilt dessen neueste Karte.
 - Nur eigene Unterhaltungen, kein gespeicherter Klartext, kein Ausgang über einen Neustart hinweg.
+- Antworten (`text` und `antwort`) gibt es an `bei_text`, nur wenn eingeschaltet (`melden`), nur
+  frische (gesendet in der letzten Stunde nach eigener Uhr), nie verschwindende. Hier wird der
+  Text nicht gespeichert (docs/HOME-ASSISTANT.md 12.1, L6, ping/docs/PING-PROTOKOLL.md 12).
 """
 
 from __future__ import annotations
@@ -15,7 +18,6 @@ from __future__ import annotations
 import asyncio
 import base64
 import time
-from collections import deque
 from collections.abc import Callable
 from typing import Any, Protocol
 
@@ -24,8 +26,11 @@ from .api import FamilySyncFehler, NichtErreichbar
 
 TAG_MS = 24 * 3600 * 1000
 FASSUNG = 1
-# Höchstens so viele Nachrichten je Stunde und Unterhaltung (docs/HOME-ASSISTANT.md 8.6).
+# Höchstens so viele Nachrichten je Stunde und Unterhaltung (docs/HOME-ASSISTANT.md 8.6). Die
+# Vorgabe, einstellbar in den Optionen (12.1, L10). Gezählt wird gespeichert, über Neustarts hinweg.
 JE_STUNDE = 30
+STUNDE_MS = 3600 * 1000
+MELDEN_AUS, MELDEN_ZU_ZWEIT, MELDEN_ALLE = "aus", "zu_zweit", "alle"
 
 ANGENOMMEN, GEAENDERT = "angenommen", "geaendert"
 
@@ -52,7 +57,7 @@ class PingFehler(Exception):
 
     Gründe: `aus` (kein Ping), `abgeloest` (eine andere Einrichtung hat eine neuere Karte),
     `karteFehlt` (die Person hat Ping nicht eingerichtet), `karteGeaendert` (Schlüssel geändert,
-    nicht bestätigt), `weg` (niemand außer Zuhause ist noch in der Familie), `keineEpoche`, `zuViele` (mehr als 30 je Stunde), `fremd` (jemand außerhalb von `nur` im
+    nicht bestätigt), `weg` (niemand außer Zuhause ist noch in der Familie), `keineEpoche`, `zuViele` (mehr als `je_stunde` je Stunde), `fremd` (jemand außerhalb von `nur` im
     Blatt), `unbekannt`.
     """
 
@@ -60,6 +65,7 @@ class PingFehler(Exception):
         super().__init__(f"{grund} {konto or ''}".strip())
         self.grund = grund
         self.konto = konto
+        self.grenze = JE_STUNDE  # nur für `zuViele`
 
 
 class Speicher(Protocol):
@@ -98,17 +104,22 @@ class PingDienst:
         konto: str,
         familie: str,
         uhr: Callable[[], int] = jetzt_ms,
+        je_stunde: int = JE_STUNDE,
     ) -> None:
         self.api = api
         self.speicher = speicher
         self.konto = konto
         self.familie = familie
         self.uhr = uhr
+        self.je_stunde = je_stunde
+        # Bekommt je Antwort: konto, text, unterhaltung, gruppe (Schlüssel oder None), gesendet.
+        self.bei_text: Callable[[dict[str, Any]], None] | None = None
+        # Welche Antworten an `bei_text` gehen: "aus", "zu_zweit" oder "alle" (auch aus Gruppen).
+        self.melden = MELDEN_AUS
         self.zustand = "aus"  # aus, bereit, abgeloest
         self.d: dict[str, Any] = {}
         self._schluessel: pk.Konto | None = None
         self._sperren: dict[str, asyncio.Lock] = {}
-        self._gesendet: dict[str, deque[float]] = {}
         # Personen der Familie mit Karte, ohne das Hauskonto (GET /v0/ping/cards?family=).
         self.personen: list[str] = []
         self._karten_geholt = float("-inf")
@@ -152,6 +163,7 @@ class PingDienst:
         d.setdefault("unterh", {})
         d.setdefault("kette", {})
         d.setdefault("gruppen", {})
+        d.setdefault("gesendet", {})
         if not d.get("A"):
             await self._einrichten(eigene)
         else:
@@ -484,7 +496,9 @@ class PingDienst:
                     continue
                 if kopf.art != pk.ART_INHALT:
                     continue
-                if inhalt["t"] == "verlassen":
+                if inhalt["t"] in ("text", "antwort"):
+                    self._melden(conv, kopf, inhalt)
+                elif inhalt["t"] == "verlassen":
                     gegangen = u.setdefault("gegangen", {}).setdefault(str(kopf.epoche), [])
                     if kopf.absender not in gegangen:
                         gegangen.append(kopf.absender)
@@ -493,6 +507,23 @@ class PingDienst:
             await self._sichern()
             if not r.get("mehr"):
                 return
+
+    def _melden(self, conv: str, kopf: pk.Kopf, inhalt: dict[str, Any]) -> None:
+        """Eine Antwort einer Person, wenn eingeschaltet. Nur frische: Nach einer zurückgespielten
+        Sicherung oder einer neu angelegten Unterhaltung kämen sonst alte noch einmal. Nie eine
+        verschwindende, die bliebe sonst im Rekorder."""
+        text = inhalt.get("text")
+        if self.bei_text is None or self.melden == MELDEN_AUS or kopf.absender == self.konto:
+            return
+        if not isinstance(text, str) or kopf.laeuft_ab:
+            return
+        gruppe = next((s for s, c in self.d["gruppen"].items() if c == conv), None)
+        if gruppe is not None and self.melden != MELDEN_ALLE:
+            return
+        if abs(self.uhr() - kopf.gesendet) > STUNDE_MS:
+            return
+        self.bei_text({"konto": kopf.absender, "text": text, "unterhaltung": conv, "gruppe": gruppe,
+                       "gesendet": kopf.gesendet})
 
     def _gegangen(self, conv: str) -> set[str]:
         """Wer in der aktuellen Epoche gegangen ist und im Blatt steht (Abschnitt 6)."""
@@ -534,13 +565,17 @@ class PingDienst:
     # MARK: Senden (Abschnitt 7)
 
     def _zaehlen(self, conv: str) -> None:
-        jetzt = time.monotonic()
-        q = self._gesendet.setdefault(conv, deque())
-        while q and q[0] < jetzt - 3600:
-            q.popleft()
-        if len(q) >= JE_STUNDE:
-            raise PingFehler("zuViele")
+        """Zählt gegen die Grenze je Stunde. Gespeichert wird mit dem Zähler in `_versiegeln`."""
+        jetzt = self.uhr()
+        alle = self.d.setdefault("gesendet", {})
+        q = [x for x in alle.get(conv, []) if isinstance(x, int) and jetzt - STUNDE_MS < x <= jetzt + STUNDE_MS]
+        if len(q) >= self.je_stunde:
+            alle[conv] = q
+            zu_viele = PingFehler("zuViele")
+            zu_viele.grenze = self.je_stunde
+            raise zu_viele
         q.append(jetzt)
+        alle[conv] = q
 
     async def senden_an_person(self, person: str, text: str) -> None:
         await self.inhalt_an_person(person, {"t": "text", "text": text})

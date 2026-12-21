@@ -66,6 +66,10 @@ gericht_vorschlagen:
       example: Eltern
       selector:
         text:
+    von:
+      example: anna
+      selector:
+        text:
     config_entry_id:
       selector:
         config_entry:

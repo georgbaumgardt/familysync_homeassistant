@@ -25,7 +25,7 @@ from .coordinator import FamilySyncConfigEntry, FamilySyncKoordinator
 from .fehler import eingabe
 from .notify import uid_gruppe, uid_person
 
-PLATFORMS = [Platform.CALENDAR, Platform.NOTIFY, Platform.SENSOR, Platform.TODO]
+PLATFORMS = [Platform.BUTTON, Platform.CALENDAR, Platform.NOTIFY, Platform.SELECT, Platform.SENSOR, Platform.TODO]
 CONFIG_SCHEMA = cv.config_entry_only_config_schema(DOMAIN)
 
 AKTION_SENDEN = "ping_senden"
@@ -62,6 +62,7 @@ SCHEMA_GERICHT = vol.Schema(
         vol.Optional("woche"): cv.date,
         vol.Exclusive("an", "ziel"): vol.All(cv.ensure_list, [cv.string]),
         vol.Exclusive("gruppe", "ziel"): cv.string,
+        vol.Optional("von"): cv.string,
     }
 )
 
@@ -86,7 +87,8 @@ async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
         k = _koordinator(hass, call.data.get("config_entry_id"))
         an = [_person(k, x) for x in call.data.get("an", [])] or None
         gruppe = _gruppe(k, call.data["gruppe"]) if "gruppe" in call.data else None
-        e = await gerichte.vorschlagen(k, call.data["gericht"], call.data.get("woche"), an, gruppe)
+        von = _person(k, call.data["von"]) if "von" in call.data else None
+        e = await gerichte.vorschlagen(k, call.data["gericht"], call.data.get("woche"), an, gruppe, von)
         return {"gericht": e.titel, "woche": e.woche.isoformat(), "neu": e.neu}
 
     hass.services.async_register(DOMAIN, AKTION_SENDEN, senden, schema=SCHEMA_SENDEN)
@@ -112,9 +114,12 @@ def _person(k: FamilySyncKoordinator, wer: str) -> str:
     """Kontoname oder Anzeigename, Groß und Klein egal."""
     if wer in k.personen:
         return wer
-    for konto, anzeige in k.personen.items():
-        if anzeige.casefold() == wer.strip().casefold():
-            return konto
+    treffer = [konto for konto, anzeige in k.personen.items() if anzeige.casefold() == wer.strip().casefold()]
+    if len(treffer) > 1:
+        # Nie still die erste: Ping ginge an die falsche Person, ein Wunsch stünde bei ihr.
+        raise eingabe("person_mehrmals", name=wer)
+    if treffer:
+        return treffer[0]
     raise eingabe("person_unbekannt", name=wer)
 
 

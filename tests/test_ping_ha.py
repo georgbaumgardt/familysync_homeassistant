@@ -142,7 +142,9 @@ async def test_gruppe_in_den_optionen(hass: HomeAssistant, server: FakeServer, e
     anna, ben = mit_ping
     await einrichten(hass, entry)
     r = await hass.config_entries.options.async_init(entry.entry_id)
-    assert r["step_id"] == "gruppe"  # ohne Gruppen gleich eine neue
+    assert r["type"] is FlowResultType.MENU
+    r = await hass.config_entries.options.async_configure(r["flow_id"], {"next_step_id": "neu"})
+    assert r["step_id"] == "gruppe"
     r = await hass.config_entries.options.async_configure(r["flow_id"], {"name": "Eltern", "personen": []})
     assert r["errors"] == {"personen": "keine_personen"}
     r = await hass.config_entries.options.async_configure(r["flow_id"], {"name": "Eltern", "personen": ["anna", "ben"]})

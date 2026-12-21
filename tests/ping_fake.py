@@ -297,7 +297,7 @@ class Mensch:
             out.append({"von": kopf.absender, "epoche": kopf.epoche, **inhalt})
         return out
 
-    async def schreiben(self, conv: str, inhalt: dict[str, Any]) -> None:
+    async def schreiben(self, conv: str, inhalt: dict[str, Any], gesendet: int = 1) -> None:
         c = self.server.convs[conv]
         i = len(c.epochen) - 1
         e = c.epochen[i]
@@ -307,7 +307,7 @@ class Mensch:
         K, _, _ = pk.epoche_oeffnen(e["blatt"], e["sig"], unb64(br["enc"]), unb64(br["ct"]),
                                     pk.Kontext(alle.get, lambda a, b: True, voriges, self.konto, [(self.fa(), self.k.dh_secret)]))
         self.zaehler += 1
-        n = pk.versiegeln(bytes.fromhex(conv), i, self.konto, self.geraet, self.zaehler, 1, inhalt, K, self.k.sig_seed)
+        n = pk.versiegeln(bytes.fromhex(conv), i, self.konto, self.geraet, self.zaehler, gesendet, inhalt, K, self.k.sig_seed)
         await self.api.ping_senden(conv, {"kopf": b64(n.kopf), "geheim": b64(n.geheim), "sig": b64(n.sig)})
 
 

@@ -300,6 +300,7 @@ async def test_neues_blatt_mit_vertrauten(hass: HomeAssistant, an: FakeServer, e
     await vera.einrichten()
     await einrichten(hass, entry)
     r = await hass.config_entries.options.async_init(entry.entry_id)
+    r = await hass.config_entries.options.async_configure(r["flow_id"], {"next_step_id": "neu"})
     await hass.config_entries.options.async_configure(r["flow_id"], {"name": "Eltern", "personen": ["anna", "ben"]})
     await hass.async_block_till_done()
     dienst = entry.runtime_data.ping.dienst

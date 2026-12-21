@@ -14,7 +14,7 @@
       }
     },
     "progress": {
-      "bestaetigen": "Open [Family Sync]({link}) as the family admin and confirm the code **{code}** on the Family page under “Home Assistant”. Check that the same code is shown there. The code is valid for ten minutes."
+      "bestaetigen": "Open [Family Sync]({link}) as the family admin. The link goes to Settings, Manage family, Home Assistant and fills in the code **{code}**. Check that the same code is shown there, tap “Weiter”, choose under “Was Home Assistant sieht” and tap “Verbinden”. The code is valid for ten minutes."
     },
     "error": {
       "adresse": "The address needs https; without https only localhost works.",
@@ -33,10 +33,13 @@
   "options": {
     "step": {
       "init": {
-        "title": "Ping groups from Home",
+        "title": "Family Sync options",
         "menu_options": {
-          "neu": "New group",
-          "bearbeiten": "Edit a group"
+          "neu": "New Ping group",
+          "bearbeiten": "Change Ping group",
+          "termine": "Calendars for events today and tomorrow",
+          "grenze": "Ping limit",
+          "antworten": "Replies as events"
         }
       },
       "bearbeiten": {
@@ -52,6 +55,27 @@
           "name": "Name",
           "personen": "People",
           "entfernen": "Stop writing to this group"
+        }
+      },
+      "termine": {
+        "title": "Events today and tomorrow",
+        "description": "The sensors “Events today” and “Events tomorrow” show time, title and calendar from these calendars, never notes or location. Meals have sensors of their own. For a kitchen tablet, better leave out work calendars.",
+        "data": {
+          "kalender": "Calendars"
+        }
+      },
+      "grenze": {
+        "title": "Ping limit",
+        "description": "At most this many messages per hour to the same person or group. This guards against an automation sending in a loop. The count survives a restart.",
+        "data": {
+          "ping_je_stunde": "Messages per hour"
+        }
+      },
+      "antworten": {
+        "title": "Replies as events",
+        "description": "When someone writes back to Home, Home Assistant can fire the event `family_sync_ping_antwort` with the text, for example for an automation. Home Assistant's recorder stores events with their text in its database and so in backups, and the person writing does not see that. Turn it on only if you need it, and exclude the event from the recorder (README). Disappearing messages never become events.",
+        "data": {
+          "ping_antworten": "Replies"
         }
       }
     },
@@ -82,6 +106,34 @@
       "familiengerichte": {
         "name": "Family dishes",
         "unit_of_measurement": "dishes"
+      },
+      "termine_heute": {
+        "name": "Events today",
+        "unit_of_measurement": "events"
+      },
+      "termine_morgen": {
+        "name": "Events tomorrow",
+        "unit_of_measurement": "events"
+      },
+      "essen_heute": {
+        "name": "Meals today"
+      },
+      "essen_woche": {
+        "name": "Meals this week",
+        "unit_of_measurement": "days"
+      }
+    },
+    "select": {
+      "gericht": {
+        "name": "Family dish"
+      },
+      "wunsch_von": {
+        "name": "Wished by"
+      }
+    },
+    "button": {
+      "in_den_topf": {
+        "name": "Into the pot"
       }
     }
   },
@@ -174,6 +226,10 @@
           "name": "Group",
           "description": "A Ping group from Home that gets the card, instead of people. Only groups without trusted people outside the family."
         },
+        "von": {
+          "name": "Wished by",
+          "description": "Family member who wishes for the dish, by name or account name. Shown in the pot instead of Home. Never a trusted person."
+        },
         "config_entry_id": {
           "name": "Family",
           "description": "Only needed with more than one connected family."
@@ -255,7 +311,7 @@
       "message": "The key of {name} has changed. Confirm it under Repairs."
     },
     "ping_zu_viele": {
-      "message": "At most 30 messages per hour to the same conversation."
+      "message": "At most {grenze} messages per hour to the same conversation. The limit is set in the options of the integration."
     },
     "ping_keine_epoche": {
       "message": "This conversation cannot be opened right now."
@@ -337,6 +393,24 @@
     },
     "assist_schon_im_topf": {
       "message": "{gericht} was already in the pot for the week of {woche}."
+    },
+    "wunsch_nicht_familie": {
+      "message": "{name} is not in the family. Only family members can wish for a dish."
+    },
+    "kein_gericht": {
+      "message": "Choose a family dish first."
+    },
+    "person_mehrmals": {
+      "message": "More than one person is called “{name}”. Use the account name."
+    }
+  },
+  "selector": {
+    "antworten": {
+      "options": {
+        "aus": "Off",
+        "zu_zweit": "Only one-to-one conversations",
+        "alle": "Also from groups of Home"
+      }
     }
   }
 }

@@ -1,5 +1,5 @@
 {
-  "zweck": "Rezepte, Protokoll Abschnitt 45 „Rezepte“ und Ping-Protokoll Abschnitt 7 „essen“. woche: ob ein Text eine Woche ist (ihr Montag als JJJJ-MM-TT). naechsteWoche: Vorgabe beim Vorschlagen. verfallen: ob ein Vorschlag ohne Übernahme verfallen ist. topfKennung: feste Kennung eines mealpot aus Woche und Notiz. gefallen: Zahl der Personen, die eine Karte mögen, aus den Reaktionen auf sie. kuechenchef: ob ein Konto in den Topf übernehmen darf. wochenTage: Vorgabe der Tage im Assistenten ab start bis vor den übernächsten Einkaufstag (null ohne). abends: ob ein Termin am Tag den Abend belegt. Erzeugt von rezepte_orakel.py.",
+  "zweck": "Rezepte, Protokoll Abschnitt 45 „Rezepte“ und Ping-Protokoll Abschnitt 7 „essen“. woche: ob ein Text eine Woche ist (ihr Montag als JJJJ-MM-TT). naechsteWoche: Vorgabe beim Vorschlagen. verfallen: ob ein Vorschlag ohne Übernahme verfallen ist. topfKennung: feste Kennung eines mealpot aus Woche und Notiz. gefallen: Zahl der Personen, die eine Karte mögen, aus den Reaktionen auf sie. kuechenchef: ob ein Konto in den Topf übernehmen darf. assistentTage: Vorgabe der Tage im Assistenten ab start bis einschließlich zum ersten Einkaufstag am Beginn oder danach (null ohne). abends: ob ein Termin am Tag den Abend belegt. Erzeugt von rezepte_orakel.py.",
   "woche": [
     {
       "name": "2026-11-30",
@@ -289,42 +289,42 @@
       "erwartet": false
     }
   ],
-  "wochenTage": [
+  "assistentTage": [
     {
       "name": "ohne Einkaufstag",
-      "start": "2026-11-29",
-      "uebernaechster": null,
+      "start": "2026-12-13",
+      "einkaufstag": null,
       "erwartet": 7
     },
     {
-      "name": "Samstag, morgen ist Einkauf",
-      "start": "2026-11-28",
-      "uebernaechster": "2026-12-05",
-      "erwartet": 7
-    },
-    {
-      "name": "Montag, Einkauf am Samstag",
-      "start": "2026-12-01",
-      "uebernaechster": "2026-12-12",
-      "erwartet": 11
-    },
-    {
-      "name": "heute Einkauf",
-      "start": "2026-11-29",
-      "uebernaechster": "2026-12-05",
+      "name": "Samstag geplant, Einkauf Freitag: Sonntag bis Freitag",
+      "start": "2026-12-13",
+      "einkaufstag": "2026-12-18",
       "erwartet": 6
     },
     {
+      "name": "am Einkaufstag geplant, wöchentlich: sieben",
+      "start": "2026-12-19",
+      "einkaufstag": "2026-12-25",
+      "erwartet": 7
+    },
+    {
+      "name": "Einkauf ist morgen: nur morgen",
+      "start": "2026-12-13",
+      "einkaufstag": "2026-12-13",
+      "erwartet": 1
+    },
+    {
       "name": "zu weit, gekappt",
-      "start": "2026-11-29",
-      "uebernaechster": "2026-12-31",
+      "start": "2026-12-13",
+      "einkaufstag": "2027-01-10",
       "erwartet": 14
     },
     {
-      "name": "am selben Tag, mindestens einer",
-      "start": "2026-11-29",
-      "uebernaechster": "2026-11-29",
-      "erwartet": 1
+      "name": "vierzehn passen genau",
+      "start": "2026-12-13",
+      "einkaufstag": "2026-12-26",
+      "erwartet": 14
     }
   ],
   "abends": [

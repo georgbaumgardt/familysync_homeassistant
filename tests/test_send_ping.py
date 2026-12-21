@@ -119,6 +119,8 @@ async def test_ping_senden_gilt_weiter(hass: HomeAssistant, server: FakeServer, 
 async def test_optionen_ohne_ping_sagen_warum(hass: HomeAssistant, server: FakeServer, entry) -> None:
     await einrichten(hass, entry)
     r = await hass.config_entries.options.async_init(entry.entry_id)
+    assert r["type"] is FlowResultType.MENU and r["menu_options"] == ["neu", "termine", "grenze", "antworten"]
+    r = await hass.config_entries.options.async_configure(r["flow_id"], {"next_step_id": "neu"})
     assert r["type"] is FlowResultType.ABORT and r["reason"] == "ping_aus"
 
 
@@ -126,6 +128,7 @@ async def test_optionen_abgeloest(hass: HomeAssistant, server: FakeServer, entry
     await einrichten(hass, entry)
     entry.runtime_data.ping.dienst.zustand = "abgeloest"
     r = await hass.config_entries.options.async_init(entry.entry_id)
+    r = await hass.config_entries.options.async_configure(r["flow_id"], {"next_step_id": "neu"})
     assert r["type"] is FlowResultType.ABORT and r["reason"] == "ping_abgeloest"
 
 
@@ -178,6 +181,7 @@ def test_uebersetzungen_passen_zusammen() -> None:
     benutzt |= {"assist_im_topf", "assist_schon_im_topf", "nur_lesen", "nur_kuechenchef", "einkauf_nur_lesen",
                 "nur_besitzer_oder_admin"}
     benutzt.discard("ping_schluessel")  # eine Reparatur unter `issues`, kein Fehler
+    benutzt.discard("antworten")  # eine Auswahl unter `selector`, kein Fehler
     vorhanden = {k.split(".")[1] for k in en if k.startswith("exceptions.")}
     assert benutzt <= vorhanden, benutzt - vorhanden
 

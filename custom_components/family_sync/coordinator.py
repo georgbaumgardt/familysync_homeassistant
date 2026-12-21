@@ -5,20 +5,38 @@ Ping (8)."""
 from __future__ import annotations
 
 import asyncio
+from collections.abc import Callable
 from dataclasses import dataclass
 from datetime import timedelta
 from typing import Any
 
 from homeassistant.config_entries import ConfigEntry
-from homeassistant.core import HomeAssistant
-from homeassistant.exceptions import ConfigEntryAuthFailed, ConfigEntryError, HomeAssistantError
+from homeassistant.core import HomeAssistant, callback
+from homeassistant.exceptions import (
+    ConfigEntryAuthFailed,
+    ConfigEntryError,
+    HomeAssistantError,
+)
+from homeassistant.helpers.event import async_call_later
 from homeassistant.helpers.update_coordinator import DataUpdateCoordinator, UpdateFailed
 from homeassistant.util import dt as dt_util
 
 from . import abgleich
 from .abgleich import Aenderung, Bereich, Uhr
 from .api import Abgemeldet, FamilySyncApi, FamilySyncFehler, NichtErreichbar
-from .const import CONF_KNOTEN, DOMAIN, LOGGER, NAECHSTE_TAGE
+from .const import (
+    CONF_ANTWORTEN,
+    CONF_GRUPPEN,
+    CONF_JE_STUNDE,
+    CONF_KNOTEN,
+    DOMAIN,
+    EREIGNIS_ANTWORT,
+    JE_STUNDE_VORGABE,
+    LOGGER,
+    NAECHSTE_TAGE,
+)
+
+AUSWAHL_SEKUNDEN = 300
 from .fehler import fehler
 from .ping import HausSpeicher, PingPflege
 from .ping_dienst import PingDienst
@@ -60,6 +78,11 @@ class FamilySyncKoordinator(DataUpdateCoordinator[Stand]):
         self.ping: PingPflege | None = None
         # Antwort von GET /v0/familiengerichte, nur wenn es sie für Home Assistant gibt.
         self.familiengerichte: dict[str, Any] | None = None
+        # Die Wahl am Tablett für „In den Topf“ (select.py, button.py), nur im Speicher.
+        self.auswahl_gericht: str | None = None
+        self.auswahl_von: str | None = None
+        self._auswahl_ende: Callable[[], None] | None = None
+        entry.async_on_unload(self._auswahl_abbrechen)
 
     # Konto und Rechte
 
@@ -114,7 +137,11 @@ class FamilySyncKoordinator(DataUpdateCoordinator[Stand]):
         self._kalender = kal.get("kalender", [])
         jetzt = dt_util.utcnow()
         if kal.get("stand") != self.kalender_stand or self.naechste_bis is None or self.naechste_bis < jetzt + timedelta(days=1):
-            von = jetzt - timedelta(days=1)
+            # Ab gestern, mindestens ab Montag dieser Woche: Der Sensor „Essen diese Woche“ zeigt
+            # die ganze Woche (docs/HOME-ASSISTANT.md 12.1, L4).
+            heute = dt_util.now().date()
+            montag = dt_util.start_of_local_day(heute - timedelta(days=heute.weekday()))
+            von = min(jetzt - timedelta(days=1), dt_util.as_utc(montag))
             bis = jetzt + timedelta(days=NAECHSTE_TAGE)
             t = await self.api.termine(von, bis, str(self.hass.config.time_zone))
             self.naechste = t.get("termine", [])
@@ -185,10 +212,54 @@ class FamilySyncKoordinator(DataUpdateCoordinator[Stand]):
         familie = self.me.get("family")
         if self.ping is None and familie and self.konto:
             entry_id = self.config_entry.entry_id
-            dienst = PingDienst(self.api, HausSpeicher(self.hass, entry_id), self.konto, familie)
+            je_stunde = int(self.config_entry.options.get(CONF_JE_STUNDE, JE_STUNDE_VORGABE))
+            dienst = PingDienst(self.api, HausSpeicher(self.hass, entry_id), self.konto, familie, je_stunde=je_stunde)
+            dienst.bei_text = self._antwort
+            dienst.melden = self.config_entry.options.get(CONF_ANTWORTEN, "aus")
             self.ping = PingPflege(self, dienst)
         if self.ping is not None:
             await self.ping.pflegen()
+
+    @callback
+    def auswahl_merken(self) -> None:
+        """Nach einer Wahl am Tablett: Nach fünf Minuten ohne „In den Topf“ ist sie vergessen,
+        damit der Nächste nicht im Namen der Person davor wünscht."""
+        self._auswahl_abbrechen()
+        self._auswahl_ende = async_call_later(self.hass, AUSWAHL_SEKUNDEN, self._auswahl_vergessen)
+        self.async_update_listeners()
+
+    @callback
+    def auswahl_vergessen(self) -> None:
+        self._auswahl_abbrechen()
+        self.auswahl_gericht = None
+        self.auswahl_von = None
+        self.async_update_listeners()
+
+    @callback
+    def _auswahl_vergessen(self, _jetzt: Any) -> None:
+        self._auswahl_ende = None
+        self.auswahl_vergessen()
+
+    @callback
+    def _auswahl_abbrechen(self) -> None:
+        if self._auswahl_ende is not None:
+            self._auswahl_ende()
+            self._auswahl_ende = None
+
+    @callback
+    def _antwort(self, n: dict[str, Any]) -> None:
+        """Eine Antwort in Ping als Ereignis (docs/HOME-ASSISTANT.md 12.1, L6). Der Text geht nur
+        auf den Bus, nur wenn in den Optionen eingeschaltet. Die Integration hält ihn nicht fest,
+        der Rekorder schon, siehe README."""
+        gruppen = self.config_entry.options.get(CONF_GRUPPEN, {})
+        self.hass.bus.async_fire(EREIGNIS_ANTWORT, {
+            "config_entry_id": self.config_entry.entry_id,
+            "konto": n["konto"],
+            "name": self.name_von(n["konto"]),
+            "text": n["text"],
+            "gruppe": gruppen.get(n["gruppe"]) if n.get("gruppe") else None,
+            "gesendet": dt_util.utc_from_timestamp(n["gesendet"] / 1000).isoformat(),
+        })
 
     def _stand(self) -> Stand:
         listen: dict[str, tuple[str, dict[str, Any]]] = {}

@@ -31,3 +31,17 @@ NAECHSTE_TAGE = 14
 
 # Optionen: Gruppen von Zuhause, Schlüssel -> Name (docs/HOME-ASSISTANT.md 8.3).
 CONF_GRUPPEN = "gruppen"
+
+# Optionen: welche Kalender die Sensoren „Termine heute“ und „Termine morgen“ zeigen, als
+# `space/id`. Fehlt der Schlüssel, alle außer „Essen“ (docs/HOME-ASSISTANT.md 12.1, L2).
+CONF_TERMIN_KALENDER = "termin_kalender"
+
+# Optionen: höchstens so viele Ping je Unterhaltung und Stunde (L10). Vorgabe wie bisher fest.
+CONF_JE_STUNDE = "ping_je_stunde"
+JE_STUNDE_VORGABE = 30
+JE_STUNDE_MAX = 120
+
+# Ereignis je Antwort in Text in einer Unterhaltung von Zuhause (L6).
+EREIGNIS_ANTWORT = "family_sync_ping_antwort"
+# Welche Antworten als Ereignis kommen: "aus" (Vorgabe), "zu_zweit" oder "alle" (L6).
+CONF_ANTWORTEN = "ping_antworten"

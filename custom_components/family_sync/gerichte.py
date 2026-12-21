@@ -114,9 +114,12 @@ async def vorschlagen(
     woche: date | None = None,
     an: list[str] | None = None,
     gruppe: str | None = None,
+    von: str | None = None,
 ) -> Ergebnis:
     """Legt ein Familiengericht als Wunsch in den Topf der Woche und schickt wahlweise die Karte.
-    Erst wird alles geprüft, dann geschrieben, dann gesendet."""
+    Erst wird alles geprüft, dann geschrieben, dann gesendet. `von` nennt die Person der Familie,
+    die sich das Gericht wünscht, etwa am Tablett in der Küche (docs/HOME-ASSISTANT.md 12.1, L11).
+    Sie steht dann in `by`, sonst das Hauskonto. Nie eine vertraute Person."""
     fg = liste(k)
     space: str = fg["space"]
     g = finden(fg["gerichte"], wer)
@@ -130,6 +133,12 @@ async def vorschlagen(
         raise eingabe("topf_ohne_schreiben")
     if an or gruppe:
         _empfaenger_pruefen(k, an or [], gruppe)
+    if von is not None and von != k.konto:
+        mitglieder_familie = familie(k)
+        if mitglieder_familie is None:
+            raise eingabe("karte_server_alt")
+        if von not in mitglieder_familie:
+            raise eingabe("wunsch_nicht_familie", name=k.name_von(von) or von)
 
     woche_text = w.isoformat()
     note: str = g["id"]
@@ -146,7 +155,7 @@ async def vorschlagen(
                 ("mealpot", ident, "week", woche_text),
                 ("mealpot", ident, "note", note),
                 ("mealpot", ident, "title", titel),
-                ("mealpot", ident, "by", k.konto),
+                ("mealpot", ident, "by", von or k.konto),
                 ("mealpot", ident, "likes", 0),
                 ("mealpot", ident, "deleted", False),
             ])

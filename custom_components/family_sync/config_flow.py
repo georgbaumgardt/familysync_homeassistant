@@ -7,7 +7,9 @@
 Eine erneute Anmeldung (401) läuft genauso und behält die Einrichtung.
 
 Die Optionen legen Gruppen von Zuhause für Ping an und ändern sie (docs/HOME-ASSISTANT.md 8.3).
-Die Personen gelten, wie das letzte Blatt sie nennt: Wer gegangen ist, fehlt auch hier.
+Die Personen gelten, wie das letzte Blatt sie nennt: Wer gegangen ist, fehlt auch hier. Vertraute
+sind in der Auswahl gekennzeichnet (12.1, L9). Dazu: welche Kalender die Sensoren der Termine
+zeigen (L2) und wie viele Ping je Stunde und Unterhaltung gehen (L10).
 """
 
 from __future__ import annotations
@@ -19,7 +21,6 @@ from collections.abc import Mapping
 from typing import Any
 
 import voluptuous as vol
-
 from homeassistant.config_entries import (
     SOURCE_REAUTH,
     ConfigEntry,
@@ -32,15 +33,38 @@ from homeassistant.config_entries import (
 from homeassistant.core import callback
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
 from homeassistant.helpers.selector import (
+    NumberSelector,
+    NumberSelectorConfig,
+    NumberSelectorMode,
     SelectOptionDict,
     SelectSelector,
     SelectSelectorConfig,
     TextSelector,
 )
 
+from . import gerichte, heute
 from .abgleich import neuer_knoten
-from .api import Abgemeldet, FamilySyncApi, FamilySyncFehler, NichtErreichbar, pruefe_adresse
-from .const import CONF_GRUPPEN, CONF_KNOTEN, CONF_SERVER, CONF_TOKEN, DOMAIN, LOGGER, STANDARD_SERVER
+from .api import (
+    Abgemeldet,
+    FamilySyncApi,
+    FamilySyncFehler,
+    NichtErreichbar,
+    pruefe_adresse,
+)
+from .const import (
+    CONF_ANTWORTEN,
+    CONF_GRUPPEN,
+    CONF_JE_STUNDE,
+    CONF_KNOTEN,
+    CONF_SERVER,
+    CONF_TERMIN_KALENDER,
+    CONF_TOKEN,
+    DOMAIN,
+    JE_STUNDE_MAX,
+    JE_STUNDE_VORGABE,
+    LOGGER,
+    STANDARD_SERVER,
+)
 from .ping_dienst import PingFehler
 from .ping_kern import KryptoFehler
 
@@ -228,7 +252,8 @@ def _grund(err: BaseException) -> str:
 
 
 class GruppenFlow(OptionsFlowWithReload):
-    """Gruppen von Zuhause: anlegen, Name und Personen ändern, vergessen."""
+    """Gruppen von Zuhause: anlegen, Name und Personen ändern, vergessen. Dazu die Kalender der
+    Termine und die Grenze für Ping."""
 
     def __init__(self) -> None:
         self._schluessel: str | None = None
@@ -252,11 +277,72 @@ class GruppenFlow(OptionsFlowWithReload):
         return dict(self.config_entry.options.get(CONF_GRUPPEN, {}))
 
     async def async_step_init(self, user_input: dict[str, Any] | None = None) -> ConfigFlowResult:
-        if self._pflege() is None:
-            return self._ohne_ping()
-        if not self._gruppen():
-            return await self.async_step_neu()
-        return self.async_show_menu(step_id="init", menu_options=["neu", "bearbeiten"])
+        if self.config_entry.state is not ConfigEntryState.LOADED:
+            return self.async_abort(reason="nicht_geladen")
+        menue = ["neu"]
+        if self._gruppen():
+            menue.append("bearbeiten")
+        menue += ["termine", "grenze", "antworten"]
+        return self.async_show_menu(step_id="init", menu_options=menue)
+
+    async def async_step_termine(self, user_input: dict[str, Any] | None = None) -> ConfigFlowResult:
+        """Welche Kalender „Termine heute“ und „Termine morgen“ zeigen. „Essen“ nie."""
+        k = self.config_entry.runtime_data
+        kalender = [x for x in k.data.kalender if not heute.ist_essen(x)]
+        if user_input is not None:
+            return self.async_create_entry(
+                data={**self.config_entry.options, CONF_TERMIN_KALENDER: list(user_input.get("kalender") or [])}
+            )
+        namen = [x.get("name") for x in kalender]
+        auswahl = [
+            SelectOptionDict(
+                value=heute.schluessel(x),
+                label=f"{x.get('name')} ({x.get('spaceName')})" if namen.count(x.get("name")) > 1 and x.get("spaceName") else str(x.get("name") or ""),
+            )
+            for x in kalender
+        ]
+        da = {o["value"] for o in auswahl}
+        jetzt = self.config_entry.options.get(CONF_TERMIN_KALENDER)
+        vorgabe = [s for s in (jetzt if jetzt is not None else heute.vorgabe(kalender)) if s in da]
+        return self.async_show_form(
+            step_id="termine",
+            data_schema=vol.Schema({
+                vol.Optional("kalender", default=vorgabe): SelectSelector(SelectSelectorConfig(options=auswahl, multiple=True)),
+            }),
+        )
+
+    async def async_step_antworten(self, user_input: dict[str, Any] | None = None) -> ConfigFlowResult:
+        """Ob Antworten in Ping als Ereignis kommen (L6). Vorgabe aus: Der Rekorder speichert
+        Ereignisse mit Text, und wer schreibt, weiß davon nichts."""
+        if user_input is not None:
+            return self.async_create_entry(
+                data={**self.config_entry.options, CONF_ANTWORTEN: user_input[CONF_ANTWORTEN]}
+            )
+        jetzt = self.config_entry.options.get(CONF_ANTWORTEN, "aus")
+        return self.async_show_form(
+            step_id="antworten",
+            data_schema=vol.Schema({
+                vol.Required(CONF_ANTWORTEN, default=jetzt): SelectSelector(
+                    SelectSelectorConfig(options=["aus", "zu_zweit", "alle"], translation_key="antworten")
+                ),
+            }),
+        )
+
+    async def async_step_grenze(self, user_input: dict[str, Any] | None = None) -> ConfigFlowResult:
+        """Höchstens so viele Ping je Stunde und Unterhaltung, gegen Fluten aus Automationen."""
+        if user_input is not None:
+            return self.async_create_entry(
+                data={**self.config_entry.options, CONF_JE_STUNDE: int(user_input[CONF_JE_STUNDE])}
+            )
+        jetzt = int(self.config_entry.options.get(CONF_JE_STUNDE, JE_STUNDE_VORGABE))
+        return self.async_show_form(
+            step_id="grenze",
+            data_schema=vol.Schema({
+                vol.Required(CONF_JE_STUNDE, default=jetzt): NumberSelector(
+                    NumberSelectorConfig(min=1, max=JE_STUNDE_MAX, step=1, mode=NumberSelectorMode.BOX)
+                ),
+            }),
+        )
 
     async def async_step_bearbeiten(self, user_input: dict[str, Any] | None = None) -> ConfigFlowResult:
         gruppen = self._gruppen()
@@ -313,7 +399,15 @@ class GruppenFlow(OptionsFlowWithReload):
                 await dienst.karten_abgleichen()
             except (FamilySyncFehler, NichtErreichbar):
                 fehler.setdefault("base", "nicht_erreichbar")
-        auswahl = [SelectOptionDict(value=p, label=k.name_von(p) or p) for p in dienst.personen]
+        familie = gerichte.familie(k)
+        vertraut = "vertraute Person" if (self.hass.config.language or "").startswith("de") else "trusted person"
+
+        def label(p: str) -> str:
+            # Vertraute erkennbar machen (L9): Was in die Gruppe geht, lesen sie mit.
+            name = k.name_von(p) or p
+            return f"{name} ({vertraut})" if familie is not None and p not in familie else name
+
+        auswahl = [SelectOptionDict(value=p, label=label(p)) for p in dienst.personen]
         name = (user_input or {}).get("name") or (gruppen.get(schluessel, "") if schluessel else "")
         personen = (user_input or {}).get("personen") or (dienst.gruppe_mitglieder(schluessel) if schluessel else [])
         schema: dict[Any, Any] = {

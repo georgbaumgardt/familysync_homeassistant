@@ -153,6 +153,8 @@ def fehler_von(err: Exception, name: str | None = None) -> HomeAssistantError:
         schluessel = PING_GRUENDE.get(err.grund)
         if schluessel is None:
             return fehler("ping_unbekannt", grund=err.grund)
+        if err.grund == "zuViele":
+            return fehler(schluessel, grenze=str(err.grenze))
         return fehler(schluessel, name=name or err.konto or "")
     if isinstance(err, Abgemeldet):
         return fehler("abgemeldet")
