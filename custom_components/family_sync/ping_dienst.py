@@ -30,6 +30,8 @@ FASSUNG = 1
 # Vorgabe, einstellbar in den Optionen (12.1, L10). Gezählt wird gespeichert, über Neustarts hinweg.
 JE_STUNDE = 30
 STUNDE_MS = 3600 * 1000
+# Zähler ab hier gehören zu Zuständen wie dem Live-Ort, nie zu Nachrichten (Ping-Protokoll Abschnitt 7).
+ZAEHLER_GRENZE = 2**32
 MELDEN_AUS, MELDEN_ZU_ZWEIT, MELDEN_ALLE = "aus", "zu_zweit", "alle"
 
 ANGENOMMEN, GEAENDERT = "angenommen", "geaendert"
@@ -170,7 +172,10 @@ class PingDienst:
             self._schluessel = pk.konto_aus(unb64(d["A"]))
             await self._eigene_pruefen(eigene)
         for roh in eigene:
-            self._karte_merken(roh, self.konto, ANGENOMMEN)
+            # Nur frühere eigene: Eine neuere als die zu `A` nennt hier nur der Server (Protokoll
+            # Abschnitt 3, „Eigene Karten“).
+            if pk.lese_karte(unb64(roh["karte"])).generation < self.generation:
+                self._karte_merken(roh, self.konto, ANGENOMMEN)
         self._karte_merken(d["eigen"], self.konto, ANGENOMMEN)
         await self._sichern()
 
@@ -470,15 +475,20 @@ class PingDienst:
         u = self.d["unterh"][conv]
         kette = {g["epoche"]: g for g in self.d["kette"].get(conv, [])}
         geraet = unb64(self.d["geraet"])
+        # Letzter Zähler je Absender und Gerät: Was der Server wiederholt oder vertauscht, löste sonst
+        # eine Automation ein zweites Mal aus (Protokoll Abschnitt 7, „Empfangen“).
+        empfang: dict[str, int] = u.setdefault("empfang", {})
         while True:
             r = await self.api.ping_nachrichten(conv, u["seq"])
             for n in r.get("nachrichten", []):
-                u["seq"] = max(u["seq"], int(n.get("seq", 0)))
+                if int(n.get("seq", 0)) <= u["seq"]:
+                    continue
+                u["seq"] = int(n["seq"])
                 try:
                     kopf = pk.lese_kopf(unb64(n["kopf"]))
                 except (pk.KryptoFehler, KeyError, ValueError):
                     continue
-                if kopf.absender == self.konto and pk.gleich(kopf.geraet, geraet):
+                if kopf.absender == self.konto and pk.gleich(kopf.geraet, geraet) and kopf.zaehler < ZAEHLER_GRENZE:
                     u["zaehler"] = max(u["zaehler"], kopf.zaehler)
                 e = kette.get(kopf.epoche)
                 if not e or not e.get("K") or not n.get("geheim"):
@@ -494,6 +504,10 @@ class PingDienst:
                     )
                 except (pk.KryptoFehler, KeyError, ValueError):
                     continue
+                von = f"{kopf.absender}|{kopf.geraet.hex()}"
+                if kopf.zaehler >= ZAEHLER_GRENZE or kopf.zaehler <= empfang.get(von, 0):
+                    continue
+                empfang[von] = kopf.zaehler
                 if kopf.art != pk.ART_INHALT:
                     continue
                 if inhalt["t"] in ("text", "antwort"):
@@ -596,7 +610,8 @@ class PingDienst:
                     raise PingFehler("karteFehlt", person)
                 self.aktuelle_karte(person)
                 await self._anlegen(conv, [person], None)
-            await self._senden(conv, inhalt)
+            # Zu zweit heißt: nur diese beiden im Blatt (Protokoll Abschnitt 6, „Zu zweit“).
+            await self._senden(conv, inhalt, nur={person})
 
     async def inhalt_an_gruppe(self, schluessel: str, inhalt: dict[str, Any], nur: set[str] | None = None) -> None:
         """`nur`: Sendet nur, solange außer Zuhause niemand sonst im Blatt steht, auch nach einem

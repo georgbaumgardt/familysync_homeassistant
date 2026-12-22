@@ -125,6 +125,295 @@
       "grund": "signatur"
     }
   ],
+  "eigene": {
+    "konto": "7",
+    "faelle": [
+      {
+        "name": "nur die eigene",
+        "A": "R3ABItzrj/oZUAM2gPISLvJb/FQ0goAm4B8JuNK/xsY=",
+        "ahnen": [],
+        "karten": [
+          {
+            "karte": "AAxQSU5HLUtBUlRFLTEAATcAAAAAjt4cnXq2FT7Cd8AOcjMuL7XE154R9Yf/KH1pScv8W/rJc3BOKmFVr/TUAnfe4QQCDMx7/xXqcioCb+Zd5/FeVgAAAZq8jckAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+            "sig": "9VPzeqB8KA5Ip/EGwe09VrAxUUtdMQwtr1l0s8iGnaCdsGuYEe8m6WEQUKEbxTLBKWKRe3eRnCDkSmNa7VhSCA==",
+            "vorSig": null
+          }
+        ],
+        "gilt": [
+          "geprueft"
+        ]
+      },
+      {
+        "name": "erneuert, über vorSig",
+        "A": "UglpzaenWxvI4iJX7OwTeCt2myZxr3+mF7CPoaZH+gY=",
+        "ahnen": [],
+        "karten": [
+          {
+            "karte": "AAxQSU5HLUtBUlRFLTEAATcAAAAAjt4cnXq2FT7Cd8AOcjMuL7XE154R9Yf/KH1pScv8W/rJc3BOKmFVr/TUAnfe4QQCDMx7/xXqcioCb+Zd5/FeVgAAAZq8jckAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+            "sig": "9VPzeqB8KA5Ip/EGwe09VrAxUUtdMQwtr1l0s8iGnaCdsGuYEe8m6WEQUKEbxTLBKWKRe3eRnCDkSmNa7VhSCA==",
+            "vorSig": null
+          },
+          {
+            "karte": "AAxQSU5HLUtBUlRFLTEAATcAAAABqBWWUcp40bzJGF8e3jWHTNYAFP++Skkv+lKek+Gw28OGFtBb3NTUJ2vhFzE1eM0hSlLgpmDVI5PXmpBWwa2RHAAAAZq8jckDqyXa0XLIlO42K0bkxxatWgWnI+lp8aLGXCZvk5YwSaU=",
+            "sig": "7TnoBP1vkkF0p1r3OTrAAQ6cIx30NOr7tgGIDNyLPQQzxSMNZo3gjmCAXPsgyQlRCWNLctoSKAfeQMcP37xdBg==",
+            "vorSig": "3XqwFUCgeshWeN9qdb6wNgtZoYcEoTfYs1+WZZgoWrs57wsgH9ok9cZZInjwKGNT0RtUKaFKscvGiNwogImJAA=="
+          }
+        ],
+        "gilt": [
+          "geprueft",
+          "geprueft"
+        ]
+      },
+      {
+        "name": "erneuert, ohne vorSig vom Server und ohne Ahnenbrief",
+        "A": "UglpzaenWxvI4iJX7OwTeCt2myZxr3+mF7CPoaZH+gY=",
+        "ahnen": [],
+        "karten": [
+          {
+            "karte": "AAxQSU5HLUtBUlRFLTEAATcAAAAAjt4cnXq2FT7Cd8AOcjMuL7XE154R9Yf/KH1pScv8W/rJc3BOKmFVr/TUAnfe4QQCDMx7/xXqcioCb+Zd5/FeVgAAAZq8jckAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+            "sig": "9VPzeqB8KA5Ip/EGwe09VrAxUUtdMQwtr1l0s8iGnaCdsGuYEe8m6WEQUKEbxTLBKWKRe3eRnCDkSmNa7VhSCA==",
+            "vorSig": null
+          },
+          {
+            "karte": "AAxQSU5HLUtBUlRFLTEAATcAAAABqBWWUcp40bzJGF8e3jWHTNYAFP++Skkv+lKek+Gw28OGFtBb3NTUJ2vhFzE1eM0hSlLgpmDVI5PXmpBWwa2RHAAAAZq8jckDqyXa0XLIlO42K0bkxxatWgWnI+lp8aLGXCZvk5YwSaU=",
+            "sig": "7TnoBP1vkkF0p1r3OTrAAQ6cIx30NOr7tgGIDNyLPQQzxSMNZo3gjmCAXPsgyQlRCWNLctoSKAfeQMcP37xdBg==",
+            "vorSig": null
+          }
+        ],
+        "gilt": [
+          null,
+          "geprueft"
+        ]
+      },
+      {
+        "name": "erneuert, ohne vorSig, mit Ahnenbrief",
+        "A": "UglpzaenWxvI4iJX7OwTeCt2myZxr3+mF7CPoaZH+gY=",
+        "ahnen": [
+          {
+            "generation": 0,
+            "A": "R3ABItzrj/oZUAM2gPISLvJb/FQ0goAm4B8JuNK/xsY="
+          }
+        ],
+        "karten": [
+          {
+            "karte": "AAxQSU5HLUtBUlRFLTEAATcAAAAAjt4cnXq2FT7Cd8AOcjMuL7XE154R9Yf/KH1pScv8W/rJc3BOKmFVr/TUAnfe4QQCDMx7/xXqcioCb+Zd5/FeVgAAAZq8jckAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+            "sig": "9VPzeqB8KA5Ip/EGwe09VrAxUUtdMQwtr1l0s8iGnaCdsGuYEe8m6WEQUKEbxTLBKWKRe3eRnCDkSmNa7VhSCA==",
+            "vorSig": null
+          },
+          {
+            "karte": "AAxQSU5HLUtBUlRFLTEAATcAAAABqBWWUcp40bzJGF8e3jWHTNYAFP++Skkv+lKek+Gw28OGFtBb3NTUJ2vhFzE1eM0hSlLgpmDVI5PXmpBWwa2RHAAAAZq8jckDqyXa0XLIlO42K0bkxxatWgWnI+lp8aLGXCZvk5YwSaU=",
+            "sig": "7TnoBP1vkkF0p1r3OTrAAQ6cIx30NOr7tgGIDNyLPQQzxSMNZo3gjmCAXPsgyQlRCWNLctoSKAfeQMcP37xdBg==",
+            "vorSig": null
+          }
+        ],
+        "gilt": [
+          "geprueft",
+          "geprueft"
+        ]
+      },
+      {
+        "name": "erfundene mit höherer Generation",
+        "A": "R3ABItzrj/oZUAM2gPISLvJb/FQ0goAm4B8JuNK/xsY=",
+        "ahnen": [],
+        "karten": [
+          {
+            "karte": "AAxQSU5HLUtBUlRFLTEAATcAAAAJ0tr/bXDDsyPKoZ6opbCaexDLkUhUDmbegjdCohFk5kUxuMR1NRbLDIuSPD0zihIJSdst0qEUk4JN4SYVJu9VcQAAAZq8jckIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+            "sig": "EZlrqx5t7OTZcN/aVMJalzizwsKskKZtW7M+mEPu4jmwvYSpUH6SLJeGW71b1ExqMdQ8S3Zy6eb+ZluZhvOsBw==",
+            "vorSig": null
+          },
+          {
+            "karte": "AAxQSU5HLUtBUlRFLTEAATcAAAAAjt4cnXq2FT7Cd8AOcjMuL7XE154R9Yf/KH1pScv8W/rJc3BOKmFVr/TUAnfe4QQCDMx7/xXqcioCb+Zd5/FeVgAAAZq8jckAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+            "sig": "9VPzeqB8KA5Ip/EGwe09VrAxUUtdMQwtr1l0s8iGnaCdsGuYEe8m6WEQUKEbxTLBKWKRe3eRnCDkSmNa7VhSCA==",
+            "vorSig": null
+          }
+        ],
+        "gilt": [
+          null,
+          "geprueft"
+        ]
+      },
+      {
+        "name": "erfundene neben der echten",
+        "A": "UglpzaenWxvI4iJX7OwTeCt2myZxr3+mF7CPoaZH+gY=",
+        "ahnen": [
+          {
+            "generation": 0,
+            "A": "R3ABItzrj/oZUAM2gPISLvJb/FQ0goAm4B8JuNK/xsY="
+          }
+        ],
+        "karten": [
+          {
+            "karte": "AAxQSU5HLUtBUlRFLTEAATcAAAAA0tr/bXDDsyPKoZ6opbCaexDLkUhUDmbegjdCohFk5kUxuMR1NRbLDIuSPD0zihIJSdst0qEUk4JN4SYVJu9VcQAAAZq8jckHAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+            "sig": "4Meqf7sYqn6Bu3OV9MzOlDZjRoJysJJjw4YLPUWl3EpnLHa5EOc3qp1uikujiGrAK4BO5zri8IVZiE7EnTRvDQ==",
+            "vorSig": null
+          },
+          {
+            "karte": "AAxQSU5HLUtBUlRFLTEAATcAAAAAjt4cnXq2FT7Cd8AOcjMuL7XE154R9Yf/KH1pScv8W/rJc3BOKmFVr/TUAnfe4QQCDMx7/xXqcioCb+Zd5/FeVgAAAZq8jckAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+            "sig": "9VPzeqB8KA5Ip/EGwe09VrAxUUtdMQwtr1l0s8iGnaCdsGuYEe8m6WEQUKEbxTLBKWKRe3eRnCDkSmNa7VhSCA==",
+            "vorSig": null
+          },
+          {
+            "karte": "AAxQSU5HLUtBUlRFLTEAATcAAAABqBWWUcp40bzJGF8e3jWHTNYAFP++Skkv+lKek+Gw28OGFtBb3NTUJ2vhFzE1eM0hSlLgpmDVI5PXmpBWwa2RHAAAAZq8jckDqyXa0XLIlO42K0bkxxatWgWnI+lp8aLGXCZvk5YwSaU=",
+            "sig": "7TnoBP1vkkF0p1r3OTrAAQ6cIx30NOr7tgGIDNyLPQQzxSMNZo3gjmCAXPsgyQlRCWNLctoSKAfeQMcP37xdBg==",
+            "vorSig": "3XqwFUCgeshWeN9qdb6wNgtZoYcEoTfYs1+WZZgoWrs57wsgH9ok9cZZInjwKGNT0RtUKaFKscvGiNwogImJAA=="
+          }
+        ],
+        "gilt": [
+          null,
+          "geprueft",
+          "geprueft"
+        ]
+      },
+      {
+        "name": "neuere echte Karte, das Gerät hat das alte A",
+        "A": "R3ABItzrj/oZUAM2gPISLvJb/FQ0goAm4B8JuNK/xsY=",
+        "ahnen": [],
+        "karten": [
+          {
+            "karte": "AAxQSU5HLUtBUlRFLTEAATcAAAAAjt4cnXq2FT7Cd8AOcjMuL7XE154R9Yf/KH1pScv8W/rJc3BOKmFVr/TUAnfe4QQCDMx7/xXqcioCb+Zd5/FeVgAAAZq8jckAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+            "sig": "9VPzeqB8KA5Ip/EGwe09VrAxUUtdMQwtr1l0s8iGnaCdsGuYEe8m6WEQUKEbxTLBKWKRe3eRnCDkSmNa7VhSCA==",
+            "vorSig": null
+          },
+          {
+            "karte": "AAxQSU5HLUtBUlRFLTEAATcAAAABqBWWUcp40bzJGF8e3jWHTNYAFP++Skkv+lKek+Gw28OGFtBb3NTUJ2vhFzE1eM0hSlLgpmDVI5PXmpBWwa2RHAAAAZq8jckDqyXa0XLIlO42K0bkxxatWgWnI+lp8aLGXCZvk5YwSaU=",
+            "sig": "7TnoBP1vkkF0p1r3OTrAAQ6cIx30NOr7tgGIDNyLPQQzxSMNZo3gjmCAXPsgyQlRCWNLctoSKAfeQMcP37xdBg==",
+            "vorSig": "3XqwFUCgeshWeN9qdb6wNgtZoYcEoTfYs1+WZZgoWrs57wsgH9ok9cZZInjwKGNT0RtUKaFKscvGiNwogImJAA=="
+          }
+        ],
+        "gilt": [
+          "geprueft",
+          null
+        ]
+      },
+      {
+        "name": "Neuanfang: frühere nur angenommen",
+        "A": "NdGNw+Xru3H+z4ktCus569UbWecpCXmsdyE2EiKdFos=",
+        "ahnen": [],
+        "karten": [
+          {
+            "karte": "AAxQSU5HLUtBUlRFLTEAATcAAAAAjt4cnXq2FT7Cd8AOcjMuL7XE154R9Yf/KH1pScv8W/rJc3BOKmFVr/TUAnfe4QQCDMx7/xXqcioCb+Zd5/FeVgAAAZq8jckAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+            "sig": "9VPzeqB8KA5Ip/EGwe09VrAxUUtdMQwtr1l0s8iGnaCdsGuYEe8m6WEQUKEbxTLBKWKRe3eRnCDkSmNa7VhSCA==",
+            "vorSig": null
+          },
+          {
+            "karte": "AAxQSU5HLUtBUlRFLTEAATcAAAABqBWWUcp40bzJGF8e3jWHTNYAFP++Skkv+lKek+Gw28OGFtBb3NTUJ2vhFzE1eM0hSlLgpmDVI5PXmpBWwa2RHAAAAZq8jckDqyXa0XLIlO42K0bkxxatWgWnI+lp8aLGXCZvk5YwSaU=",
+            "sig": "7TnoBP1vkkF0p1r3OTrAAQ6cIx30NOr7tgGIDNyLPQQzxSMNZo3gjmCAXPsgyQlRCWNLctoSKAfeQMcP37xdBg==",
+            "vorSig": "3XqwFUCgeshWeN9qdb6wNgtZoYcEoTfYs1+WZZgoWrs57wsgH9ok9cZZInjwKGNT0RtUKaFKscvGiNwogImJAA=="
+          },
+          {
+            "karte": "AAxQSU5HLUtBUlRFLTEAATcAAAACjbLJMe21WFTQAwGaM+Q31LQ22CjcKGmFQ6A4G+k5oPBTJD2vv8P6OaFhes9Kw/AA9P1jx4ZdYtxbHvRN91bmcgAAAZq8jckFAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+            "sig": "75EErHiMwowtUpvbJCp0PMQomlcU88JwNv1XVF9f550LFxOeWkKdUKvp+Y1SmQw5bGVUmScIWc6TFpJOsTq+Aw==",
+            "vorSig": null
+          }
+        ],
+        "gilt": [
+          "angenommen",
+          "angenommen",
+          "geprueft"
+        ]
+      },
+      {
+        "name": "nach dem Neuanfang erneuert",
+        "A": "VZRc58q058BcbgiG1qJ8m6am+clQOIdby8X5aY9Ejd4=",
+        "ahnen": [
+          {
+            "generation": 2,
+            "A": "NdGNw+Xru3H+z4ktCus569UbWecpCXmsdyE2EiKdFos="
+          }
+        ],
+        "karten": [
+          {
+            "karte": "AAxQSU5HLUtBUlRFLTEAATcAAAAAjt4cnXq2FT7Cd8AOcjMuL7XE154R9Yf/KH1pScv8W/rJc3BOKmFVr/TUAnfe4QQCDMx7/xXqcioCb+Zd5/FeVgAAAZq8jckAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+            "sig": "9VPzeqB8KA5Ip/EGwe09VrAxUUtdMQwtr1l0s8iGnaCdsGuYEe8m6WEQUKEbxTLBKWKRe3eRnCDkSmNa7VhSCA==",
+            "vorSig": null
+          },
+          {
+            "karte": "AAxQSU5HLUtBUlRFLTEAATcAAAACjbLJMe21WFTQAwGaM+Q31LQ22CjcKGmFQ6A4G+k5oPBTJD2vv8P6OaFhes9Kw/AA9P1jx4ZdYtxbHvRN91bmcgAAAZq8jckFAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+            "sig": "75EErHiMwowtUpvbJCp0PMQomlcU88JwNv1XVF9f550LFxOeWkKdUKvp+Y1SmQw5bGVUmScIWc6TFpJOsTq+Aw==",
+            "vorSig": null
+          },
+          {
+            "karte": "AAxQSU5HLUtBUlRFLTEAATcAAAAD+W/lN+JYY1JwGOZruRLK+ZYBSiiU/0+LI5Af8GKBZAzf8YPTPSufkmaEKEnm/ekEb/ECcojr5vVcdS5VksMbZwAAAZq8jckGqjG6sZxu09d3htGbEAXuj+eCC86yauq7REVEsI7j2k4=",
+            "sig": "k/pG4ocjEYYZ82KwDzdxlQBh47Iymt+s3RzSJdZRFvuEaWdh52Lk/SSL+CbCmn4SYxZ0kG357cIkjbNpv+2nDg==",
+            "vorSig": "8dEt8fMgSnW3DNB4yI8nJJwjKdpFAn8qcAx1kIueM8ZgM8SPkmoUXAIJT2d0ga4oK2TtPfVZkLivFMSIiVgbBg=="
+          },
+          {
+            "karte": "AAxQSU5HLUtBUlRFLTEAATcAAAAJ0tr/bXDDsyPKoZ6opbCaexDLkUhUDmbegjdCohFk5kUxuMR1NRbLDIuSPD0zihIJSdst0qEUk4JN4SYVJu9VcQAAAZq8jckIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+            "sig": "EZlrqx5t7OTZcN/aVMJalzizwsKskKZtW7M+mEPu4jmwvYSpUH6SLJeGW71b1ExqMdQ8S3Zy6eb+ZluZhvOsBw==",
+            "vorSig": null
+          }
+        ],
+        "gilt": [
+          "angenommen",
+          "geprueft",
+          "geprueft",
+          null
+        ]
+      },
+      {
+        "name": "Ahnenbrief nennt eine andere Generation",
+        "A": "UglpzaenWxvI4iJX7OwTeCt2myZxr3+mF7CPoaZH+gY=",
+        "ahnen": [
+          {
+            "generation": 5,
+            "A": "R3ABItzrj/oZUAM2gPISLvJb/FQ0goAm4B8JuNK/xsY="
+          }
+        ],
+        "karten": [
+          {
+            "karte": "AAxQSU5HLUtBUlRFLTEAATcAAAAAjt4cnXq2FT7Cd8AOcjMuL7XE154R9Yf/KH1pScv8W/rJc3BOKmFVr/TUAnfe4QQCDMx7/xXqcioCb+Zd5/FeVgAAAZq8jckAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+            "sig": "9VPzeqB8KA5Ip/EGwe09VrAxUUtdMQwtr1l0s8iGnaCdsGuYEe8m6WEQUKEbxTLBKWKRe3eRnCDkSmNa7VhSCA==",
+            "vorSig": null
+          },
+          {
+            "karte": "AAxQSU5HLUtBUlRFLTEAATcAAAABqBWWUcp40bzJGF8e3jWHTNYAFP++Skkv+lKek+Gw28OGFtBb3NTUJ2vhFzE1eM0hSlLgpmDVI5PXmpBWwa2RHAAAAZq8jckDqyXa0XLIlO42K0bkxxatWgWnI+lp8aLGXCZvk5YwSaU=",
+            "sig": "7TnoBP1vkkF0p1r3OTrAAQ6cIx30NOr7tgGIDNyLPQQzxSMNZo3gjmCAXPsgyQlRCWNLctoSKAfeQMcP37xdBg==",
+            "vorSig": null
+          }
+        ],
+        "gilt": [
+          null,
+          "geprueft"
+        ]
+      },
+      {
+        "name": "keine Karte zu A",
+        "A": "F+kDxoNg9o7mnGePEI+uqmxkwST9trVYud3OUkuZefg=",
+        "ahnen": [],
+        "karten": [
+          {
+            "karte": "AAxQSU5HLUtBUlRFLTEAATcAAAAAjt4cnXq2FT7Cd8AOcjMuL7XE154R9Yf/KH1pScv8W/rJc3BOKmFVr/TUAnfe4QQCDMx7/xXqcioCb+Zd5/FeVgAAAZq8jckAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+            "sig": "9VPzeqB8KA5Ip/EGwe09VrAxUUtdMQwtr1l0s8iGnaCdsGuYEe8m6WEQUKEbxTLBKWKRe3eRnCDkSmNa7VhSCA==",
+            "vorSig": null
+          }
+        ],
+        "gilt": [
+          null
+        ]
+      },
+      {
+        "name": "Karte eines anderen Kontos",
+        "A": "R3ABItzrj/oZUAM2gPISLvJb/FQ0goAm4B8JuNK/xsY=",
+        "ahnen": [],
+        "karten": [
+          {
+            "karte": "AAxQSU5HLUtBUlRFLTEAATcAAAAAjt4cnXq2FT7Cd8AOcjMuL7XE154R9Yf/KH1pScv8W/rJc3BOKmFVr/TUAnfe4QQCDMx7/xXqcioCb+Zd5/FeVgAAAZq8jckAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+            "sig": "9VPzeqB8KA5Ip/EGwe09VrAxUUtdMQwtr1l0s8iGnaCdsGuYEe8m6WEQUKEbxTLBKWKRe3eRnCDkSmNa7VhSCA==",
+            "vorSig": null
+          },
+          {
+            "karte": "AAxQSU5HLUtBUlRFLTEAAjEyAAAAANLa/21ww7MjyqGeqKWwmnsQy5FIVA5m3oI3QqIRZOZFMbjEdTUWywyLkjw9M4oSCUnbLdKhFJOCTeEmFSbvVXEAAAGavI3JAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+            "sig": "TJaboDikR+xupj3fjvp0al7J1mHuAb3OyPCQ0NgFBEzA54xzf74FVahdZP5vPMFK0ELu+MSZ+NQASdEgh3OHBA==",
+            "vorSig": null
+          }
+        ],
+        "gilt": [
+          "geprueft",
+          null
+        ]
+      }
+    ]
+  },
   "ungueltigeNachfolger": [
     {
       "bekannt": "AAxQSU5HLUtBUlRFLTEAAjEyAAAAANLa/21ww7MjyqGeqKWwmnsQy5FIVA5m3oI3QqIRZOZFMbjEdTUWywyLkjw9M4oSCUnbLdKhFJOCTeEmFSbvVXEAAAGavI3JAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",

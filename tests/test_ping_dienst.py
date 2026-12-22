@@ -338,3 +338,50 @@ async def test_karten_einer_unterhaltung_als_erster_kontakt(welt) -> None:
     d.d["kette"][d.kennung_zu_zweit("anna")] = []
     await d.epochen_abgleichen(d.kennung_zu_zweit("anna"))
     assert d.geaenderte() == []
+
+
+async def test_wiederholte_antwort_loest_nur_einmal_aus(welt) -> None:
+    """Der Server legt dieselbe Nachricht noch einmal vor: Eine Automation liefe sonst zweimal
+    (Ping-Protokoll Abschnitt 7, „Empfangen“)."""
+    s, anna, _ = welt
+    uhr = Uhr()
+    d = await dienst(s, uhr=uhr)
+    gemeldet: list[str] = []
+    d.bei_text, d.melden = (lambda e: gemeldet.append(e["text"])), "alle"
+    await d.senden_an_person("anna", "Soll ich aufmachen?")
+    conv = pk.kennung_zu_zweit(FAMILIE, HAUS, "anna").hex()
+    await anna.schreiben(conv, {"t": "text", "text": "Ja, mach auf"}, gesendet=uhr.t)
+    await d.abgleichen()
+    s.seq += 1
+    s.convs[conv].msgs.append({**s.convs[conv].msgs[-1], "seq": s.seq})
+    await d.abgleichen()
+    assert gemeldet == ["Ja, mach auf"]
+    await anna.schreiben(conv, {"t": "text", "text": "Danke"}, gesendet=uhr.t)
+    await d.abgleichen()
+    assert gemeldet == ["Ja, mach auf", "Danke"]
+
+
+async def test_untergeschobene_eigene_karte_gilt_nicht(welt) -> None:
+    """Eine Karte mit höherer Generation für Zuhause, die nur der Server nennt, nimmt es nicht an
+    (Ping-Protokoll Abschnitt 3, „Eigene Karten“)."""
+    s, _, _ = welt
+    sp = SpeicherImSpeicher()
+    await dienst(s, sp)
+    karte, sig = pk.karte_erstellen(pk.konto_aus(pk.zufall(32)), HAUS, 5, 1, neuanfang=True)
+    s.karten[HAUS].append({"karte": base64.b64encode(karte).decode(), "sig": base64.b64encode(sig).decode(), "vorSig": None})
+    d = await dienst(s, sp)
+    assert d.zustand == "abgeloest"
+    assert d._karte_von(pk.fingerabdruck(karte)) is None
+
+
+async def test_zu_zweit_nur_mit_dieser_person(welt) -> None:
+    """Steht in der Unterhaltung zu zweit noch jemand anderes, sendet Zuhause nichts hinein
+    (Ping-Protokoll Abschnitt 6, „Zu zweit“)."""
+    s, _, _ = welt
+    d = await dienst(s)
+    await d.senden_an_person("anna", "nur für Anna")
+    conv = pk.kennung_zu_zweit(FAMILIE, HAUS, "anna").hex()
+    await d._neue_epoche(conv, ["anna", "ben"])
+    with pytest.raises(PingFehler) as e:
+        await d.senden_an_person("anna", "geheim")
+    assert e.value.grund == "fremd"
