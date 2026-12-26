@@ -26,9 +26,8 @@ jobs:
       - uses: hacs/action@d556e736723344f83838d08488c983a15381059a # 22.5.0
         with:
           category: integration
-          # Das Bildzeichen liegt in custom_components/family_sync/brand (ab Home Assistant
-          # 2026.3), nicht in home-assistant/brands.
-          ignore: brands
+          # Ohne Ausnahmen (ignore), das verlangt die Standardliste von HACS. Das Bildzeichen
+          # liegt in custom_components/family_sync/brand.
 
   tests:
     runs-on: ubuntu-latest
