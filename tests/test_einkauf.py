@@ -17,11 +17,21 @@ def lade(name):
 EINGABE = lade("einkauf-eingabe.json")
 PRODUKT = lade("einkauf-produkt.json")
 KATEGORIEN = lade("einkauf-kategorien.json")
+ZAHLNAME = lade("einkauf-zahlname.json")
 
 
 @pytest.mark.parametrize("fall", EINGABE["zerlegen"], ids=lambda f: f["name"])
 def test_zerlegen(fall):
     assert einkauf.zerlege(fall["eingabe"]) == fall["erwartet"]
+
+
+@pytest.mark.parametrize("fall", ZAHLNAME["zerlegen"], ids=lambda f: f["name"])
+def test_zahlname(fall):
+    assert einkauf.zerlege(fall["eingabe"], fall["bekannt"]) == fall["erwartet"]
+
+
+def test_zahlnamen_aus_den_vektoren():
+    assert einkauf.daten()["zahlnamen"] == ZAHLNAME["zahlnamen"]
 
 
 @pytest.mark.parametrize("fall", EINGABE["anzeige"], ids=lambda f: f["name"])

@@ -13,6 +13,7 @@ import secrets
 import string
 import time
 import uuid
+from collections.abc import Iterable
 from dataclasses import dataclass, field
 from typing import Any
 
@@ -182,6 +183,12 @@ def zeile(a: dict[str, Any]) -> str:
 Aenderung = tuple[str, str, str, Any]  # Tabelle, Kennung, Feld, Wert
 
 
+def bekannte(b: Bereich) -> set[str]:
+    """Die normalisierten Namen der Produkte des Bereichs, für Namen wie „7 Up“."""
+    return {einkauf.normalisiere(p["name"]) for p in b.datensaetze("shopproduct").values()
+            if isinstance(p.get("name"), str) and not p.get("deleted")}
+
+
 def eintragen(
     b: Bereich, liste: str, text: str, konto: str, notiz: str | None = None, due: str | None = None
 ) -> tuple[list[Aenderung], list[str]]:
@@ -189,7 +196,8 @@ def eintragen(
     zerlegen, mit gleichen offenen zusammenlegen, sonst neuer Artikel mit Kategorie und Produkt.
     Gibt die Änderungen und die Namen zurück."""
     jetzt = jetzt_ms()
-    zeilen = [z for z in (einkauf.zerlege(t) for t in einkauf.aufteilen(text, True, komma=False)) if z]
+    bekannt = bekannte(b)
+    zeilen = [z for z in (einkauf.zerlege(t, bekannt) for t in einkauf.aufteilen(text, True, komma=False)) if z]
     notiz = einkauf.saeubere(notiz or "")
     if notiz and len(zeilen) == 1 and notiz != zeilen[0]["note"]:
         zeilen[0]["note"] = ", ".join(n for n in (zeilen[0]["note"], notiz) if n)[: einkauf.NOTIZ_MAX]
@@ -297,10 +305,10 @@ def zuruecknehmen(ident: str) -> list[Aenderung]:
     ]
 
 
-def umbenennen(ident: str, text: str) -> list[Aenderung]:
+def umbenennen(ident: str, text: str, bekannt: Iterable[str] = ()) -> list[Aenderung]:
     """Neuer Text: neu zerlegen, Name, Menge und Einheit schreiben. Die Notiz nur, wenn der Text
     eine mitbringt, sonst bliebe von einer vorhandenen nichts."""
-    z = einkauf.zerlege(text)
+    z = einkauf.zerlege(text, bekannt)
     if not z:
         return []
     aus: list[Aenderung] = [

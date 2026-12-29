@@ -1,4 +1,8 @@
-"""Diagnose ohne Geheimnisse: Adresse, Bereiche, Zahl der Kalender und Listen, nie das Token."""
+"""Diagnose ohne Geheimnisse und ohne Namen: Adresse, Art der Bereiche, Zahlen, nie das Token.
+
+Die Datei hängt an öffentlichen Issues. Der Familienname und die frei gewählten Namen der Bereiche
+fehlen deshalb ganz.
+"""
 
 from __future__ import annotations
 
@@ -17,11 +21,9 @@ async def async_get_config_entry_diagnostics(
     return {
         "server": entry.data[CONF_SERVER],
         "art": k.me.get("art"),
-        "familie": k.me.get("familyName"),
         "einkauf": k.einkauf_stand,
         "bereiche": [
-            {"name": a.get("name"), "kind": a.get("kind"), "mode": a.get("mode")}
-            for a in k.me.get("access", [])
+            {"kind": a.get("kind"), "mode": a.get("mode")} for a in k.me.get("access", [])
         ],
         "kalender": len(k.data.kalender) if k.data else 0,
         "listen": len(k.data.listen) if k.data else 0,

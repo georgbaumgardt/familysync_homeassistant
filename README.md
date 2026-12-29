@@ -300,8 +300,9 @@ die Woche ab 7. Dezember im Topf.“ Kennt es das Gericht nicht, sagt es das.
 | Familiengerichte fehlen | Der Admin hat sie nicht eingeschaltet, oder Home Assistant sieht die Sichtbarkeit Familie nicht. Das legt der Admin beim Bestätigen des Codes fest |
 
 **Diagnose**: Unter Einstellungen, Geräte und Dienste, Family Sync, „⋮“, „Diagnose
-herunterladen“. Sie nennt Adresse, Sichtbarkeiten, Zahlen und den Zustand von Ping, nie das Token
-und nie den Schlüssel. Häng sie an ein Issue.
+herunterladen“. Sie nennt die Adresse des Servers, Art und Rechte der Sichtbarkeiten, Zahlen und den
+Zustand von Ping. Der Familienname, die Namen der Sichtbarkeiten, das Token und der Schlüssel stehen
+nicht darin. Issues sind öffentlich: Sieh die Datei an, bevor du sie an ein Issue hängst.
 
 **Protokoll**: Für mehr Einzelheiten in `configuration.yaml` eintragen und neu starten, danach
 unter Einstellungen, System, Protokolle nachsehen:
@@ -316,7 +317,7 @@ logger:
 
 Was Home Assistant zeigt, sieht jeder vor dem Bildschirm. Wer in Home Assistant einen
 Sprachdienst in der Cloud nutzt, schickt diktierte Artikel dorthin. Die Diagnose nennt nie das
-Token.
+Token, den Familiennamen oder die Namen der Sichtbarkeiten.
 
 Den Schlüssel für Ping erzeugt Home Assistant selbst. Er liegt im Speicher von Home Assistant
 und damit in jeder Sicherung, nicht beim Server. Wer eine Sicherung hat, kann lesen, was an
@@ -603,8 +604,9 @@ restart Home Assistant. The sentences are German.
 | Family dishes are missing | The admin has not turned them on, or Home Assistant does not see the family visibility. The admin sets that when confirming the code |
 
 **Diagnostics**: Settings, Devices & services, Family Sync, “⋮”, “Download diagnostics”. They show
-address, visibilities, counts and the state of Ping, never the token and never the key. Attach
-them to an issue.
+the server address, the kind and mode of each visibility, counts and the state of Ping. They do not
+contain the family name, the names of the visibilities, the token or the key. Issues are public, so
+look at the file before you attach it to one.
 
 **Log**: for more detail, add this to `configuration.yaml`, restart, then look under Settings,
 System, Logs:
@@ -618,7 +620,8 @@ logger:
 ### Privacy
 
 What Home Assistant shows, everyone in front of the screen sees. If you use a cloud speech
-service in Home Assistant, dictated items go there. Diagnostics never show the token.
+service in Home Assistant, dictated items go there. Diagnostics never show the
+token, the family name or the names of the visibilities.
 
 Home Assistant creates the key for Ping itself. It is stored in Home Assistant and therefore in
 every backup, not on the server. Whoever has a backup can read what was sent to Home and write as

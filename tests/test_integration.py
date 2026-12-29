@@ -368,10 +368,17 @@ async def test_abgelehnter_push_meldet_fehler(hass: HomeAssistant, server: FakeS
         )
 
 
-async def test_diagnose_ohne_token(hass: HomeAssistant, server: FakeServer, entry) -> None:
+async def test_diagnose_ohne_token_und_namen(hass: HomeAssistant, server: FakeServer, entry) -> None:
     from custom_components.family_sync.diagnostics import async_get_config_entry_diagnostics
 
+    # Die Datei hängt an öffentlichen Issues: weder Familienname noch frei gewählte Namen.
+    server.me["familyName"] = "Nachname-Geheim"
+    server.me["access"][0]["name"] = "Vorname-Geheim"
     await einrichten(hass, entry)
+    assert entry.runtime_data.me["familyName"] == "Nachname-Geheim"
+    assert entry.runtime_data.me["access"][0]["name"] == "Vorname-Geheim"
     d = await async_get_config_entry_diagnostics(hass, entry)
     assert "t" * 40 not in str(d)
+    assert "Geheim" not in str(d)
+    assert d["bereiche"] == [{"kind": "family", "mode": "write"}]
     assert d["kalender"] == 1 and d["einkauf"] == "frei"

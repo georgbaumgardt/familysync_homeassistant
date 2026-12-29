@@ -15,6 +15,7 @@ import unicodedata
 from decimal import ROUND_HALF_UP, Decimal
 from functools import cache
 from pathlib import Path
+from collections.abc import Iterable
 from typing import Any
 
 NAME_MAX = 200
@@ -98,8 +99,15 @@ def _verbinde(a: str | None, b: str | None) -> str | None:
     return ", ".join(teile) if teile else None
 
 
-def zerlege(eingabe: str) -> dict[str, Any] | None:
-    """Eine Zeile in name, amount, unit und note. None, wenn nichts bleibt."""
+def ist_bekannt(n: str, bekannt: Iterable[str]) -> bool:
+    """Ob der normalisierte Text ein bekannter Artikel ist oder an einer Wortgrenze mit einem
+    beginnt: „7 up“, „7 up light“ (Protokoll Abschnitt 45, Eingabe, Schritt 5)."""
+    return any(n == b or n.startswith(b + " ") for b in [*daten()["zahlnamen"], *bekannt])
+
+
+def zerlege(eingabe: str, bekannt: Iterable[str] = ()) -> dict[str, Any] | None:
+    """Eine Zeile in name, amount, unit und note. None, wenn nichts bleibt. bekannt: die
+    normalisierten Namen der Produkte des Bereichs, für Namen wie „7 Up“."""
     t = saeubere(unicodedata.normalize("NFC", eingabe))
     if not t:
         return None
@@ -146,7 +154,8 @@ def zerlege(eingabe: str) -> dict[str, Any] | None:
                 menge, t = d, saeubere(rest[mx.end() :])
             elif e and mw:
                 menge, einheit, t = d, e["unit"], saeubere(rest[mw.end() :])
-            else:
+            elif rest and t[m.end()] == " " and not ist_bekannt(normalisiere(t), bekannt):
+                # Nur mit Leerzeichen davor und wenn die Zeile kein bekannter Artikel ist: „7 Up“.
                 menge, t = d, rest
 
     if menge is None:

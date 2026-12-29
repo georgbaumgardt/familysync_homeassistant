@@ -1,0 +1,295 @@
+{
+  "zweck": "Einkauf, Protokoll Abschnitt 45, Eingabe, Schritt 5: Eine führende Zahl ist nur Menge, wenn ein Leerzeichen und ein Name folgen und die Zeile kein bekannter Artikel ist. zahlnamen: die festen bekannten Artikel, normalisiert. zerlegen: eingabe, bekannt (normalisierte Namen der Produkte des Bereichs), erwartet wie in einkauf-eingabe.json. Eigene Datei, weil Home Assistant einkauf-eingabe.json noch nach der älteren Regel prüft.",
+  "zahlnamen": [
+    "7 up",
+    "5 minuten terrine",
+    "3 wetter taft"
+  ],
+  "zerlegen": [
+    {
+      "name": "fester Name",
+      "eingabe": "7 Up",
+      "bekannt": [],
+      "erwartet": {
+        "name": "7 Up",
+        "amount": null,
+        "unit": null,
+        "note": null
+      }
+    },
+    {
+      "name": "fester Name, andere Schreibweise",
+      "eingabe": "7 UP",
+      "bekannt": [],
+      "erwartet": {
+        "name": "7 UP",
+        "amount": null,
+        "unit": null,
+        "note": null
+      }
+    },
+    {
+      "name": "fester Name mit Notiz",
+      "eingabe": "7 Up (zuckerfrei)",
+      "bekannt": [],
+      "erwartet": {
+        "name": "7 Up",
+        "amount": null,
+        "unit": null,
+        "note": "zuckerfrei"
+      }
+    },
+    {
+      "name": "fester Name mit Menge davor",
+      "eingabe": "6 7 Up",
+      "bekannt": [],
+      "erwartet": {
+        "name": "7 Up",
+        "amount": 6,
+        "unit": null,
+        "note": null
+      }
+    },
+    {
+      "name": "fester Name mit x davor",
+      "eingabe": "6x 7 Up",
+      "bekannt": [],
+      "erwartet": {
+        "name": "7 Up",
+        "amount": 6,
+        "unit": null,
+        "note": null
+      }
+    },
+    {
+      "name": "fester Name aus drei Wörtern",
+      "eingabe": "5 Minuten Terrine",
+      "bekannt": [],
+      "erwartet": {
+        "name": "5 Minuten Terrine",
+        "amount": null,
+        "unit": null,
+        "note": null
+      }
+    },
+    {
+      "name": "Produkt des Bereichs",
+      "eingabe": "4 Jahreszeiten",
+      "bekannt": [
+        "4 jahreszeiten"
+      ],
+      "erwartet": {
+        "name": "4 Jahreszeiten",
+        "amount": null,
+        "unit": null,
+        "note": null
+      }
+    },
+    {
+      "name": "Produkt des Bereichs, andere Schreibweise",
+      "eingabe": "4  JAHRESZEITEN",
+      "bekannt": [
+        "4 jahreszeiten"
+      ],
+      "erwartet": {
+        "name": "4 JAHRESZEITEN",
+        "amount": null,
+        "unit": null,
+        "note": null
+      }
+    },
+    {
+      "name": "unbekannt bleibt Menge",
+      "eingabe": "4 Jahreszeiten",
+      "bekannt": [],
+      "erwartet": {
+        "name": "Jahreszeiten",
+        "amount": 4,
+        "unit": null,
+        "note": null
+      }
+    },
+    {
+      "name": "anderes Produkt bekannt",
+      "eingabe": "2 Lauch",
+      "bekannt": [
+        "4 jahreszeiten"
+      ],
+      "erwartet": {
+        "name": "Lauch",
+        "amount": 2,
+        "unit": null,
+        "note": null
+      }
+    },
+    {
+      "name": "bekannter Name am Anfang",
+      "eingabe": "7 Up Light",
+      "bekannt": [],
+      "erwartet": {
+        "name": "7 Up Light",
+        "amount": null,
+        "unit": null,
+        "note": null
+      }
+    },
+    {
+      "name": "bekannter Name mit Menge am Ende",
+      "eingabe": "7 Up x3",
+      "bekannt": [],
+      "erwartet": {
+        "name": "7 Up",
+        "amount": 3,
+        "unit": null,
+        "note": null
+      }
+    },
+    {
+      "name": "bekannter Name mit Menge am Ende, nachgestellt",
+      "eingabe": "5 Minuten Terrine 2x",
+      "bekannt": [],
+      "erwartet": {
+        "name": "5 Minuten Terrine",
+        "amount": 2,
+        "unit": null,
+        "note": null
+      }
+    },
+    {
+      "name": "bekannter Name nur bis zur Wortgrenze",
+      "eingabe": "7 Upper",
+      "bekannt": [],
+      "erwartet": {
+        "name": "Upper",
+        "amount": 7,
+        "unit": null,
+        "note": null
+      }
+    },
+    {
+      "name": "bekannter Name mit Notiz nach Komma",
+      "eingabe": "7 Up, kalt",
+      "bekannt": [],
+      "erwartet": {
+        "name": "7 Up",
+        "amount": null,
+        "unit": null,
+        "note": "kalt"
+      }
+    },
+    {
+      "name": "ungefähre Menge vor bekanntem Namen",
+      "eingabe": "etwas 7 Up",
+      "bekannt": [],
+      "erwartet": {
+        "name": "7 Up",
+        "amount": null,
+        "unit": null,
+        "note": "etwas"
+      }
+    },
+    {
+      "name": "dritter fester Name",
+      "eingabe": "3 Wetter Taft",
+      "bekannt": [],
+      "erwartet": {
+        "name": "3 Wetter Taft",
+        "amount": null,
+        "unit": null,
+        "note": null
+      }
+    },
+    {
+      "name": "Produkt des Bereichs am Anfang",
+      "eingabe": "4 Jahreszeiten groß",
+      "bekannt": [
+        "4 jahreszeiten"
+      ],
+      "erwartet": {
+        "name": "4 Jahreszeiten groß",
+        "amount": null,
+        "unit": null,
+        "note": null
+      }
+    },
+    {
+      "name": "ohne Leerzeichen keine Menge, Name danach",
+      "eingabe": "6Eier",
+      "bekannt": [],
+      "erwartet": {
+        "name": "6Eier",
+        "amount": null,
+        "unit": null,
+        "note": null
+      }
+    },
+    {
+      "name": "ohne Leerzeichen, Menge am Ende",
+      "eingabe": "7Up x3",
+      "bekannt": [],
+      "erwartet": {
+        "name": "7Up",
+        "amount": 3,
+        "unit": null,
+        "note": null
+      }
+    },
+    {
+      "name": "ohne Leerzeichen keine Menge",
+      "eingabe": "7Up",
+      "bekannt": [],
+      "erwartet": {
+        "name": "7Up",
+        "amount": null,
+        "unit": null,
+        "note": null
+      }
+    },
+    {
+      "name": "ohne Leerzeichen keine Menge, Ziffer danach im Namen",
+      "eingabe": "8x4",
+      "bekannt": [],
+      "erwartet": {
+        "name": "8x4",
+        "amount": null,
+        "unit": null,
+        "note": null
+      }
+    },
+    {
+      "name": "ohne Leerzeichen, Einheit bleibt",
+      "eingabe": "500g Hack",
+      "bekannt": [],
+      "erwartet": {
+        "name": "Hack",
+        "amount": 500,
+        "unit": "g",
+        "note": null
+      }
+    },
+    {
+      "name": "nur die Zahl",
+      "eingabe": "3",
+      "bekannt": [],
+      "erwartet": {
+        "name": "3",
+        "amount": null,
+        "unit": null,
+        "note": null
+      }
+    },
+    {
+      "name": "Zahl mit Einheit, Name bekannt",
+      "eingabe": "2 l Milch",
+      "bekannt": [
+        "2 l milch"
+      ],
+      "erwartet": {
+        "name": "Milch",
+        "amount": 2,
+        "unit": "l",
+        "note": null
+      }
+    }
+  ]
+}

@@ -204,7 +204,7 @@ class FamilySyncEinkaufsliste(FamilySyncEntity, TodoListEntity):
             self._ausgeblendet.discard(item.uid)
         inhalt: list[abgleich.Aenderung] = []
         if item.summary is not None and item.summary != abgleich.zeile(a):
-            inhalt += abgleich.umbenennen(item.uid, item.summary)
+            inhalt += abgleich.umbenennen(item.uid, item.summary, abgleich.bekannte(b))
         if item.description != (a.get("note") or None):
             inhalt = [x for x in inhalt if x[2] != "note"]
             inhalt.append(("shopitem", item.uid, "note", item.description or ""))
