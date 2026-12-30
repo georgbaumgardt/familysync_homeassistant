@@ -101,6 +101,46 @@ test("Einkauf: nach Kategorie und Liste, Unbekanntes geht nicht verloren", () =>
   gleich(k.einkaufsgruppen({}, "liste"), { gruppen: [], erledigt: [] });
 });
 
+test("Angebotene Ansichten und die beim Öffnen", () => {
+  const alle = ["tag", "woche", "monat", "agenda"];
+  gleich(k.ansichtenwahl(undefined, undefined), { ansichten: alle, ansicht: "woche" }); // wie 1.5.0
+  gleich(k.ansichtenwahl([], "monat"), { ansichten: alle, ansicht: "monat" });
+  gleich(k.ansichtenwahl(["agenda", "tag"], "agenda"), { ansichten: ["tag", "agenda"], ansicht: "agenda" });
+  gleich(k.ansichtenwahl(["agenda", "monat"], "woche"), { ansichten: ["monat", "agenda"], ansicht: "monat" }); // nicht angeboten
+  gleich(k.ansichtenwahl(["agenda"]), { ansichten: ["agenda"], ansicht: "agenda" });
+});
+
+test("Tage der Woche: der Wunsch gilt, soweit er lesbar bleibt", () => {
+  gleich([2, 4, 6, 7].map((w) => k.wochenspalten(1250, 16, 6.5, w)), [2, 4, 6, 7]);
+  ist(k.wochenspalten(390, 16, 6.5, 7), 4);
+  ist(k.wochenspalten(160, 12, 5.2, 7), 2);
+  for (const n of [2, 4, 6]) {
+    gleich(k.zeitraum("woche", "2027-01-13", { spalten: n }).length, n);
+    ist(k.blaettern("woche", "2027-01-13", -1, { spalten: n }), k.plusTage("2027-01-13", -n));
+  }
+});
+
+test("Gezeigte Stunden: fest eingestellt, und nichts verschwindet", () => {
+  const l = [{ von: 300, bis: 360 }, { von: 600, bis: 660 }];
+  gleich(k.stundenfenster(l), { von: 5, bis: 21 });
+  gleich(k.stundenfenster(l, { von: null, bis: null }), { von: 5, bis: 21 });
+  gleich(k.stundenfenster(l, { von: 8, bis: 18 }), { von: 8, bis: 18 });
+  gleich(k.stundenfenster(l, { von: 18, bis: 8 }), { von: 18, bis: 19 }); // verdreht, etwa beim Tippen
+  gleich(k.stundenfenster([], { bis: 6 }), { von: 5, bis: 6 });
+  gleich(k.stundenfenster([], { von: 23, bis: null }), { von: 23, bis: 24 });
+  const lagen = [{ von: 300, bis: 480 }, { von: 420, bis: 600 }, { von: 1070, bis: 1200 }, { von: 1080, bis: 1140 }, { von: 480, bis: 480 }];
+  const { drin, draussen } = k.zuschneiden(lagen, { von: 8, bis: 18 });
+  gleich(draussen.map((x) => x.von), [300, 1080]);
+  gleich(drin.map((x) => [x.ab, x.von, x.bis]), [[420, 480, 600], [1070, 1050, 1080], [480, 480, 480]]);
+  ist(k.zuschneiden(lagen, { von: 0, bis: 24 }).draussen.length, 0);
+});
+
+test("Dichte: normal ist der Stand von 1.5.0, sonst enger", () => {
+  gleich(k.DICHTEN.normal, { stunde: 3, spalte: 6.5, agenda: 8.5, rand: 3.1 });
+  for (const w of ["stunde", "spalte", "rand"]) ok(k.DICHTEN.normal[w] > k.DICHTEN.kompakt[w] && k.DICHTEN.kompakt[w] > k.DICHTEN.sehr_kompakt[w], w);
+  for (const s of ["de", "en"]) gleich(Object.keys(k.TEXTE[s].dichten), Object.keys(k.DICHTEN));
+});
+
 test("Texte in beiden Sprachen vollständig", () => {
   const namen = (o) => Object.entries(o).flatMap(([n, w]) => (w && typeof w === "object" ? namen(w).map((x) => `${n}.${x}`) : [n])).sort();
   gleich(namen(k.TEXTE.en), namen(k.TEXTE.de));

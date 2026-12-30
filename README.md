@@ -70,7 +70,7 @@ Einzelheiten. Die Karte ändert nichts.
 ```yaml
 type: custom:family-sync-kalender
 ansicht: agenda          # tag, woche, monat oder agenda
-groesse: wand            # klein, normal, gross oder wand (lesbar aus zwei Metern)
+groesse: wand            # Schrift: mini, klein, normal, gross oder wand (lesbar aus zwei Metern)
 tage: 5                  # Tage in der Agenda
 wetter: weather.zuhause  # wahlweise
 ```
@@ -86,6 +86,37 @@ type: custom:family-sync-einkauf
 gruppen: kategorie       # oder liste
 groesse: normal
 ```
+
+**Weniger Platz verwenden.** Jede Karte lässt sich einzeln enger stellen. `dichte` macht Knöpfe,
+Abstände und Stunden kleiner, `groesse` die Schrift. Am Touchgerät bleiben die Tippflächen größer.
+Jeder Teil des Kopfes lässt sich ausschalten, ohne alle beginnt die Karte gleich mit dem Inhalt.
+
+```yaml
+type: custom:family-sync-kalender
+dichte: sehr_kompakt     # normal, kompakt oder sehr_kompakt
+groesse: klein
+ansichten: [woche, agenda]  # was die Karte anbietet, bei nur einer entfällt die Auswahl
+ansicht: agenda          # beim Öffnen. Wird sie nicht angeboten, gilt die erste angebotene
+tage_woche: 5            # 2 bis 7, weniger als 7 beginnen bei heute
+stunden_von: 8           # was außerhalb liegt, steht oben im Raster
+stunden_bis: 18
+datum: true              # Teile des Kopfes, jeweils true oder false
+blaettern: true
+auswahl: true            # Auswahl der Ansichten
+legende: false           # Kalender zum Ein- und Ausblenden
+```
+
+```yaml
+type: custom:family-sync-einkauf
+dichte: kompakt
+kopf: false              # Überschrift und Anzahl
+sortierung: false        # Auswahl Kategorien oder Listen
+eintragen: false         # Feld zum Eintragen
+```
+
+Führt kein Weg zurück, weil Blättern oder Auswahl fehlt, öffnet ein Tipp auf einen Tag ein Blatt
+statt der Tagesansicht. In Abschnitten lassen sich beide Karten bis auf 4 Spalten und 3 Zeilen
+kleiner ziehen. Ohne diese Angaben sehen die Karten aus wie bisher.
 
 Farben und Maße folgen dem Design von Home Assistant. Ein Design kann sie überschreiben, etwa
 `fs-radius`, `fs-karte`, `fs-text`, `fs-jetzt` oder `fs-groesse`.
@@ -482,10 +513,18 @@ Home Assistant and reload the page.
 
 - **Calendar** (`custom:family-sync-kalender`): day, week, month and agenda in the calendar colours,
   all-day events on top, a line for now, optionally meals and weather. Tap for details. Read only.
-  Options: `ansicht` (`tag`, `woche`, `monat`, `agenda`), `groesse` (`klein`, `normal`, `gross`,
-  `wand`, readable from two metres), `tage`, `kalender`, `wetter`, `essen`, `notizen`.
+  Options: `ansicht` (`tag`, `woche`, `monat`, `agenda`), `groesse` (text size: `mini`, `klein`, `normal`,
+  `gross`, `wand`, readable from two metres), `tage`, `kalender`, `wetter`, `essen`, `notizen`.
 - **Shopping** (`custom:family-sync-einkauf`): “All shopping” by category or list, check off and
   add. Options: `gruppen` (`kategorie`, `liste`), `groesse`, `eintragen`, `erledigte`.
+
+To use less space, set each card on its own. `dichte` (`normal`, `kompakt`, `sehr_kompakt`) makes
+buttons, spacing and hours smaller, touch areas stay larger on touch devices. Calendar: `ansichten`
+lists the views offered (with only one the switcher disappears), `ansicht` is the view when opened,
+`tage_woche` (2 to 7, fewer than 7 start today), `stunden_von` and `stunden_bis` set the hours of the
+grid (events outside are listed above it), `datum`, `blaettern`, `auswahl` and `legende` turn the
+parts of the header on or off. Shopping: `kopf`, `sortierung` and `eintragen`. In sections both cards
+shrink down to 4 columns and 3 rows. Without these options the cards look as before.
 
 The editor of each card has all options. The cards need a browser from about 2022, iPadOS 15.4 or
 later.

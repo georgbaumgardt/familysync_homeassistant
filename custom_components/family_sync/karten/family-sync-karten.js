@@ -27,11 +27,19 @@
       auf: "Liste", keineListe: "Keine Einkaufslisten von Family Sync gefunden.", nichtDa: "Family Sync ist gerade nicht erreichbar.",
       sonstiges: "Sonstiges", stamm: "Stammartikel, bleibt stehen", dringend: "dringend", nurLesen: "nur lesen", gescheitert: "Das hat nicht geklappt.",
       gezaehlt: "Kauf gezählt", listeFehlt: "Diese Liste ist in Home Assistant ausgeschaltet.",
+      abschnitte: { ansichten: "Ansichten", kopf: "Kopf", inhalt: "Inhalt", groesse: "Größe und Dichte" },
       f: { titel: "Überschrift", kalender: "Kalender (leer heißt alle)", ansicht: "Ansicht beim Öffnen", tage: "Tage in der Agenda",
-        groesse: "Größe", essen: "Essen des Tages zeigen", wetter: "Wetter", notizen: "Notizen beim Antippen zeigen",
+        ansichten: "Angebotene Ansichten (leer heißt alle)", tage_woche: "Tage in der Woche", stunden_von: "Stunden von", stunden_bis: "Stunden bis",
+        datum: "Datum", blaettern: "Blättern und Heute", auswahl: "Auswahl der Ansichten", legende: "Kalender zum Ein- und Ausblenden",
+        dichte: "Dichte", kopf: "Überschrift und Anzahl", sortierung: "Auswahl Kategorien oder Listen",
+        groesse: "Schriftgröße", essen: "Essen des Tages zeigen", wetter: "Wetter", notizen: "Notizen beim Antippen zeigen",
         entity: "Liste „Alle Einkäufe“ (leer heißt von selbst)", gruppen: "Sortierung beim Öffnen", eintragen: "Feld zum Eintragen",
         erledigte: "Erledigtes zeigen" },
-      groessen: { klein: "Klein", normal: "Normal", gross: "Groß", wand: "Wand, lesbar aus zwei Metern" },
+      hilfe: { ansicht: "Wird sie nicht angeboten, gilt die erste angebotene.", tage_woche: "Leer heißt so viele, wie Platz haben. Weniger als 7 beginnen bei heute.",
+        dichte: "Kleinere Knöpfe und Abstände, die Schrift bleibt.", auswahl: "Aus heißt: Die Karte zeigt nur die Ansicht beim Öffnen.", kopf: "Aus heißt: ohne Überschrift und ohne die Zahl der offenen Artikel.",
+        stunden_von: "Leer heißt ab 7 Uhr, bei frühen Terminen früher.", stunden_bis: "Leer heißt bis 21 Uhr, bei späten Terminen später. Was außerhalb liegt, steht oben im Raster." },
+      dichten: { normal: "Normal", kompakt: "Kompakt", sehr_kompakt: "Sehr kompakt" },
+      groessen: { mini: "Sehr klein", klein: "Klein", normal: "Normal", gross: "Groß", wand: "Wand, lesbar aus zwei Metern" },
     },
     en: {
       tag: "Day", woche: "Week", monat: "Month", agenda: "Agenda", heute: "Today", ansicht: "View",
@@ -45,11 +53,19 @@
       auf: "List", keineListe: "No Family Sync shopping lists found.", nichtDa: "Family Sync cannot be reached right now.",
       sonstiges: "Other", stamm: "staple, stays on the list", dringend: "urgent", nurLesen: "read only", gescheitert: "That did not work.",
       gezaehlt: "purchase counted", listeFehlt: "This list is disabled in Home Assistant.",
+      abschnitte: { ansichten: "Views", kopf: "Header", inhalt: "Content", groesse: "Size and density" },
       f: { titel: "Heading", kalender: "Calendars (empty means all)", ansicht: "View when opened", tage: "Days in the agenda",
-        groesse: "Size", essen: "Show meals of the day", wetter: "Weather", notizen: "Show notes when tapped",
+        ansichten: "Views offered (empty means all)", tage_woche: "Days in the week", stunden_von: "Hours from", stunden_bis: "Hours to",
+        datum: "Date", blaettern: "Paging and today", auswahl: "View switcher", legende: "Calendars to show and hide",
+        dichte: "Density", kopf: "Heading and count", sortierung: "Switcher for categories or lists",
+        groesse: "Text size", essen: "Show meals of the day", wetter: "Weather", notizen: "Show notes when tapped",
         entity: "“All shopping” list (empty finds it)", gruppen: "Sorting when opened", eintragen: "Field to add items",
         erledigte: "Show done items" },
-      groessen: { klein: "Small", normal: "Normal", gross: "Large", wand: "Wall, readable from two metres" },
+      hilfe: { ansicht: "If it is not offered, the first one offered applies.", tage_woche: "Empty means as many as fit. Fewer than 7 start today.",
+        dichte: "Smaller buttons and spacing, the text size stays.", auswahl: "Off means the card only shows the view when opened.", kopf: "Off means no heading and no count of open items.",
+        stunden_von: "Empty means from 7:00, earlier for early events.", stunden_bis: "Empty means until 21:00, later for late events. Events outside are listed above the grid." },
+      dichten: { normal: "Normal", kompakt: "Compact", sehr_kompakt: "Very compact" },
+      groessen: { mini: "Very small", klein: "Small", normal: "Normal", gross: "Large", wand: "Wall, readable from two metres" },
     },
   };
   const texte = (sprache) => (String(sprache || "").toLowerCase().startsWith("de") ? TEXTE.de : TEXTE.en);
@@ -57,8 +73,14 @@
   // ---------------------------------------------------------------- Rechnen: Tage
 
   const ANSICHTEN = ["tag", "woche", "monat", "agenda"];
-  const GROESSEN = ["klein", "normal", "gross", "wand"];
-  const EM = { klein: 14, normal: 16, gross: 19, wand: 26 };
+  const GROESSEN = ["mini", "klein", "normal", "gross", "wand"];
+  /** Je Dichte in em: Höhe einer Stunde, Breite eines Tages in Woche und Agenda, Rand einer Woche im Monat. */
+  const DICHTEN = {
+    normal: { stunde: 3, spalte: 6.5, agenda: 8.5, rand: 3.1 },
+    kompakt: { stunde: 2.2, spalte: 5.6, agenda: 8, rand: 2.75 },
+    sehr_kompakt: { stunde: 1.6, spalte: 5.2, agenda: 8, rand: 2.4 },
+  };
+  const EM = { mini: 12, klein: 14, normal: 16, gross: 19, wand: 26 };
   const TAG_MS = 86400000;
   const zwei = (n) => String(n).padStart(2, "0");
   /** Tage rechnen in Weltzeit, damit die Zeitumstellung nie einen Tag verschluckt. */
@@ -119,15 +141,26 @@
     return plusTage(anker, richtung * (ansicht === "tag" ? 1 : ansicht === "agenda" ? tage : spalten));
   }
 
-  /** Wie viele Tage die Woche nebeneinander lesbar zeigt: 7, 5 oder 3, je nach Breite und Schrift. */
-  function wochenspalten(breite, em) {
-    const n = Math.floor((breite / em - 3.4) / 6.5);
-    return n >= 7 ? 7 : n >= 5 ? 5 : 3;
+  /**
+   * Wie viele Tage die Woche nebeneinander lesbar zeigt: 7, 5 oder 3, in engen Dichten auch 2.
+   * Ein Wunsch gilt, soweit er lesbar bleibt.
+   */
+  function wochenspalten(breite, em, je = 6.5, wunsch = 0) {
+    const n = Math.floor((breite / em - 3.4) / je);
+    if (wunsch) return Math.max(2, Math.min(7, wunsch, Math.floor((breite / em - 3.4) / Math.min(je, 5.2))));
+    return n >= 7 ? 7 : n >= 5 ? 5 : n < 2 && je < 6.5 ? 2 : 3;
+  }
+
+  /** Die angebotenen Ansichten in fester Folge und die beim Öffnen. Leer heißt alle. */
+  function ansichtenwahl(angeboten, ansicht) {
+    const liste = angeboten && angeboten.length ? ANSICHTEN.filter((a) => angeboten.includes(a)) : ANSICHTEN;
+    const erste = ansicht || "woche";
+    return { ansichten: liste, ansicht: liste.includes(erste) ? erste : liste[0] };
   }
 
   /** Spalten der Agenda: ab drei nebeneinander, sonst stehen die Tage untereinander. */
-  function agendaspalten(breite, em) {
-    const n = Math.floor(breite / em / 8.5);
+  function agendaspalten(breite, em, je = 8.5) {
+    const n = Math.floor(breite / em / je);
     return n < 3 ? 1 : Math.min(7, n);
   }
 
@@ -228,14 +261,30 @@
     return { sichtbar: liste.filter((b) => b.zeile < platz), mehr };
   }
 
-  /** Volle Stunden des Rasters: 7 bis 21 Uhr, weiter, wenn ein Termin früher oder später liegt. */
-  function stundenfenster(lagen) {
+  /**
+   * Volle Stunden des Rasters: 7 bis 21 Uhr, weiter, wenn ein Termin früher oder später liegt.
+   * Was eingestellt ist, bleibt fest.
+   */
+  function stundenfenster(lagen, fest = {}) {
     let von = 7, bis = 21;
     for (const l of lagen) {
       von = Math.min(von, Math.floor(l.von / 60));
       bis = Math.max(bis, Math.ceil(Math.max(l.bis, l.von + 30) / 60));
     }
-    return { von, bis: Math.min(24, bis) };
+    if (typeof fest.von === "number") von = fest.von;
+    if (typeof fest.bis === "number") bis = fest.bis;
+    bis = Math.min(24, bis);
+    return von < bis ? { von, bis } : typeof fest.von === "number" ? { von, bis: Math.min(24, von + 1) } : { von: Math.max(0, bis - 1), bis };
+  }
+
+  /** Teilt Lagen am Fenster: `drin` passt ins Raster, `draussen` liegt ganz davor oder danach. */
+  function zuschneiden(lagen, { von, bis }, mindest = 30) {
+    const a = von * 60, b = bis * 60, drin = [], draussen = [];
+    for (const l of lagen) {
+      if ((l.von < a && l.bis <= a) || l.von >= b) draussen.push(l);
+      else drin.push({ ...l, ab: l.von, von: Math.max(a, Math.min(l.von, b - mindest)), bis: Math.min(l.bis, b) });
+    }
+    return { drin, draussen };
   }
 
   // ---------------------------------------------------------------- Rechnen: Farben
@@ -277,9 +326,9 @@
   }
 
   const rechnen = {
-    texte, plusTage, plusMonate, wochentag, wochenstart, wochen, kalenderwoche, wand, zeitraum, blaettern, wochenspalten, agendaspalten, termin, ersterTag, letzterTag,
+    texte, plusTage, plusMonate, wochentag, wochenstart, wochen, kalenderwoche, wand, zeitraum, blaettern, wochenspalten, agendaspalten, ansichtenwahl, zuschneiden, termin, ersterTag, letzterTag,
     amTag, oben, reihe, lageAm, spuren, balken, begrenzen, stundenfenster, farbe, durchscheinend, kontrast, schriftAuf, einkaufsgruppen,
-    TEXTE, DUNKEL,
+    TEXTE, DUNKEL, DICHTEN,
   };
   if (typeof module !== "undefined" && module.exports) module.exports = rechnen;
   if (typeof HTMLElement === "undefined" || typeof customElements === "undefined") return;
@@ -327,6 +376,7 @@
       display: block; height: 100%; color: var(--_text);
     }
     :host([dunkel]) { --_jetzt: var(--fs-jetzt, #ff6b66); --_band: var(--fs-band, rgba(88, 192, 138, .10)); --_flaeche: var(--fs-flaeche, rgba(190, 205, 198, .13)); }
+    :host([groesse="mini"]) { --_groesse: var(--fs-groesse, 12px); }
     :host([groesse="klein"]) { --_groesse: var(--fs-groesse, 14px); }
     :host([groesse="gross"]) { --_groesse: var(--fs-groesse, 19px); }
     :host([groesse="wand"]) { --_groesse: var(--fs-groesse, 26px); }
@@ -353,6 +403,29 @@
     .hinweis button { font-weight: 700; text-decoration: underline; min-height: 2em; }
     .leer { padding: 2.5em 1em; text-align: center; color: var(--_leise); }
     .nur-vorlesen { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+    /* Dichte: kleinere Knöpfe und Abstände. Am Touchgerät reicht die Tippfläche über den Knopf hinaus. */
+    :host([dichte="kompakt"]) { --_knopf: 34px; --_ueber: 5px; }
+    :host([dichte="sehr_kompakt"]) { --_knopf: 28px; --_ueber: 8px; }
+    :host([dichte]) .kopf { gap: .3em .6em; padding: .5em .8em .45em; }
+    :host([dichte]) .kopf h2 { font-size: 1.2em; }
+    :host([dichte]) .rund { min-width: max(2em, var(--_knopf)); height: max(2em, var(--_knopf)); position: relative; }
+    :host([dichte]) .rund.wort { padding: 0 .8em; }
+    :host([dichte]) .wahl { padding: 1px; }
+    :host([dichte]) .wahl button { height: max(1.9em, calc(var(--_knopf) - 2px)); padding: 0 .75em; position: relative; }
+    :host([dichte]) .hinweis { margin: 0 .8em .4em; padding: .35em .6em; }
+    :host([dichte]) .leer { padding: 1em .8em; }
+    :host([dichte="sehr_kompakt"]) .kopf { gap: .25em .5em; padding: .35em .6em .3em; }
+    :host([dichte="sehr_kompakt"]) .kopf h2 { font-size: 1.1em; }
+    :host([dichte="sehr_kompakt"]) .rund { height: max(1.8em, var(--_knopf)); }
+    @media (pointer: coarse) {
+      :host([dichte]) .kopf .rund::after, :host([dichte]) .wahl button::after { content: ""; position: absolute; left: 0; right: 0; top: calc(-1 * var(--_ueber)); bottom: calc(-1 * var(--_ueber)); }
+      :host([dichte][dichte]) .kopf { row-gap: calc(2 * var(--_ueber)); padding-bottom: calc(var(--_ueber) + 1px); } :host([dichte][dichte]) .wahl { row-gap: calc(2 * var(--_ueber)); }
+    }
+    /* Reicht die Höhe nicht für Kopf und Inhalt, rollt die ganze Karte, statt etwas abzuschneiden. */
+    :host([niedrig]) ha-card { overflow-y: auto; }
+    :host([niedrig]) ha-card > :last-child { flex: 0 0 auto; height: 7em; }
+    :host([winzig][winzig]) .wahl { width: 100%; flex-wrap: wrap; border-radius: 1.2em; } :host([winzig][winzig]) .wahl button { flex: 1 1 40%; text-align: center; padding: 0 .3em; }
     @media (prefers-reduced-motion: no-preference) { button, .blatt { transition: background-color .15s, color .15s, opacity .15s; } }
   `;
 
@@ -380,6 +453,33 @@
     get _t() { return texte(this._sprache); }
     get _em() { return parseFloat(getComputedStyle(this).getPropertyValue("--fs-groesse")) || EM[this._konfig.groesse]; }
     get schmal() { return this._breite > 0 && this._breite < 40 * this._em; }
+    get _dichte() { return DICHTEN[this._konfig.dichte]; }
+    /** Karten aus 1.5.0 bleiben, wie sie waren: Regeln für wenig Platz nur auf Wunsch oder im Kalender unter fünf Zeilen, seinem Mindestmaß dort. */
+    get _klein() { return this._konfig.dichte !== "normal" || this._konfig.groesse === "mini" || this._unterMass; }
+    get _unterMass() { return false; }
+    /** Merkmale für die Gestalt. Ohne Dichte bleibt alles, wie es in 1.5.0 war. */
+    _merkmale() {
+      this.setAttribute("groesse", this._konfig.groesse);
+      if (this._konfig.dichte === "normal") this.removeAttribute("dichte"); else this.setAttribute("dichte", this._konfig.dichte);
+      this.toggleAttribute("schmal", this.schmal);
+      this.toggleAttribute("winzig", this._klein && this._breite > 0 && this._breite < 17 * this._em);
+    }
+    /**
+     * Wird der Inhalt unter dem Kopf abgeschnitten und hat keine fünf Zeilen, rollt die ganze Karte.
+     * Gemessen wird ohne die Merkmale, sonst hebt sich die Wirkung bei jedem Zeichnen selbst auf.
+     */
+    _pruefeHoehe() {
+      const stelle = this._karte.scrollTop;
+      this.removeAttribute("niedrig");
+      this.removeAttribute("flach");
+      const teile = [...this._karte.children].filter((e) => !e.hidden && e.className !== "laedt"), koerper = teile.pop();
+      if (!koerper || !this._klein) return;
+      const wenig = 5 * this._em, kopf = teile.reduce((h, e) => h + e.offsetHeight, 0), fest = this._karte.querySelector(".raster > .fest");
+      const niedrig = kopf > 0 && this._hoehe > 0 && this._hoehe - kopf < wenig && koerper.scrollHeight > koerper.clientHeight + 1;
+      this.toggleAttribute("niedrig", niedrig);
+      this.toggleAttribute("flach", !!fest && fest.offsetHeight > 0 && fest.parentNode.clientHeight - fest.offsetHeight < wenig);
+      if (niedrig) this._karte.scrollTop = stelle;
+    }
     _sage(text) { if (this._ansage.textContent !== text) this._ansage.textContent = text; }
 
     connectedCallback() {
@@ -409,9 +509,10 @@
     _jetztZeichnen() {
       const vorher = this.shadowRoot.activeElement, fokus = vorher && vorher.dataset ? vorher.dataset.fokus : null;
       const roll = this._karte.querySelector("[data-roll]"), stelle = roll && { oben: roll.scrollTop, was: roll.dataset.roll };
-      this.setAttribute("groesse", this._konfig.groesse);
+      this._merkmale();
       this._karte.setAttribute("lang", this._sprache);
       this._karte.replaceChildren(...this._inhalt().filter(Boolean));
+      this._pruefeHoehe();
       if (fokus) { const e = [...this._karte.querySelectorAll("[data-fokus]")].find((x) => x.dataset.fokus === fokus); if (e) e.focus({ preventScroll: true }); }
       const neu = this._karte.querySelector("[data-roll]");
       if (neu && stelle && neu.dataset.roll === stelle.was && !this._rollneu) neu.scrollTop = stelle.oben;
@@ -430,7 +531,14 @@
 
   const auswahl = (werte, namen) => ({ select: { mode: "dropdown", options: werte.map((w) => ({ value: w, label: namen[w] })) } });
   const formularsprache = () => texte(document.documentElement.lang || navigator.language);
-  const formular = (schema) => ({ schema, computeLabel: (s) => formularsprache().f[s.name] || s.name });
+  const formular = (schema) => ({ schema, computeLabel: (s) => formularsprache().f[s.name] || s.name, computeHelper: (s) => nimm(formularsprache().hilfe, s.name, undefined) });
+  const abschnitt = (name, icon, schema) => ({ type: "expandable", name: "", title: formularsprache().abschnitte[name], icon, flatten: true, schema });
+  const schalter = (name, an = true) => ({ name, ...(an ? { default: true } : {}), selector: { boolean: {} } });
+  const zahl = (name, min, max, mehr) => ({ name, selector: { number: { min, max, mode: "box" } }, ...mehr });
+  const paar = (...schema) => ({ type: "grid", name: "", schema });
+  const groessenwahl = (t) => ({ ...abschnitt("groesse", "mdi:arrow-expand", [paar({ name: "dichte", selector: auswahl(Object.keys(DICHTEN), t.dichten) }, { name: "groesse", selector: auswahl(GROESSEN, t.groessen) })]), expanded: true });
+  const leer = (w) => w === undefined || w === null || w === "";
+  const pruefe = (k, name, werte) => { if (!leer(k[name]) && !werte.includes(k[name])) throw new Error(`${name}: ${werte.join(", ")}`); };
 
   // ---------------------------------------------------------------- Kalender
 
@@ -453,14 +561,15 @@
       return formular([
         { name: "titel", selector: { text: {} } },
         { name: "kalender", selector: { entity: { multiple: true, filter: { domain: "calendar", integration: "family_sync" } } } },
-        { type: "grid", name: "", schema: [
+        abschnitt("ansichten", "mdi:view-week-outline", [
+          { name: "ansichten", selector: { select: { multiple: true, mode: "list", options: ANSICHTEN.map((w) => ({ value: w, label: t[w] })) } } },
           { name: "ansicht", selector: auswahl(ANSICHTEN, t) },
-          { name: "groesse", selector: auswahl(GROESSEN, t.groessen) },
-        ] },
-        { name: "tage", default: 5, selector: { number: { min: 1, max: 14, mode: "box" } } },
-        { name: "wetter", selector: { entity: { filter: { domain: "weather" } } } },
-        { name: "essen", default: true, selector: { boolean: {} } },
-        { name: "notizen", selector: { boolean: {} } },
+          paar(zahl("tage_woche", 2, 7), zahl("tage", 1, 14, { default: 5 })),
+          paar(zahl("stunden_von", 0, 23), zahl("stunden_bis", 1, 24)),
+        ]),
+        abschnitt("kopf", "mdi:page-layout-header", ["datum", "blaettern", "auswahl", "legende"].map((n) => schalter(n))),
+        abschnitt("inhalt", "mdi:calendar-text-outline", [{ name: "wetter", selector: { entity: { filter: { domain: "weather" } } } }, schalter("essen"), schalter("notizen", false)]),
+        groessenwahl(t),
       ]);
     }
 
@@ -484,20 +593,40 @@
     setConfig(roh) {
       const k = roh || {};
       if (k.kalender !== undefined && k.kalender !== null && !(Array.isArray(k.kalender) && k.kalender.every((x) => typeof x === "string" && KALENDER.test(x)))) throw new Error("kalender: calendar.…");
-      if (k.ansicht !== undefined && !ANSICHTEN.includes(k.ansicht)) throw new Error("ansicht: " + ANSICHTEN.join(", "));
-      if (k.groesse !== undefined && !GROESSEN.includes(k.groesse)) throw new Error("groesse: " + GROESSEN.join(", "));
+      pruefe(k, "ansicht", ANSICHTEN);
+      pruefe(k, "groesse", GROESSEN);
+      pruefe(k, "dichte", Object.keys(DICHTEN));
+      if (!leer(k.ansichten) && !(Array.isArray(k.ansichten) && k.ansichten.every((a) => ANSICHTEN.includes(a)))) throw new Error("ansichten: [" + ANSICHTEN.join(", ") + "]");
+      const stunde = (name, min, max) => {
+        if (leer(k[name])) return null;
+        // Begrenzen statt ablehnen: Beim Tippen im Editor steht vor der 18 erst eine 1.
+        const n = Math.round(Number(k[name]));
+        return Number.isNaN(n) ? null : Math.max(min, Math.min(max, n));
+      };
+      const von = stunde("stunden_von", 0, 23), bis = stunde("stunden_bis", 1, 24);
       const alt = this._konfig;
       this._konfig = {
-        titel: k.titel ? String(k.titel) : "", kalender: k.kalender || [], ansicht: k.ansicht || "woche", groesse: k.groesse || "normal",
+        titel: k.titel ? String(k.titel) : "", kalender: k.kalender || [], ...ansichtenwahl(k.ansichten, k.ansicht), groesse: k.groesse || "normal", dichte: k.dichte || "normal",
+        tageWoche: leer(k.tage_woche) ? 0 : Math.min(7, Math.max(2, Math.round(Number(k.tage_woche)) || 7)), stunden: { von, bis },
+        datum: k.datum !== false, blaettern: k.blaettern !== false, auswahl: k.auswahl !== false, legende: k.legende !== false,
         tage: Math.min(14, Math.max(1, Math.round(Number(k.tage)) || 5)), essen: k.essen !== false, notizen: k.notizen === true,
         wetter: typeof k.wetter === "string" && k.wetter.startsWith("weather.") ? k.wetter : "",
       };
-      if (!alt || alt.ansicht !== this._konfig.ansicht) this._ansicht = this._konfig.ansicht;
+      if (!alt || alt.ansicht !== this._konfig.ansicht || !this._konfig.auswahl || !this._konfig.ansichten.includes(this._ansicht)) this._ansicht = this._konfig.ansicht;
+      // Ohne Legende ließe sich ein ausgeblendeter Kalender nicht wieder einblenden.
+      if (!this._konfig.legende) this._aus.clear();
+      this._stundeEm = 0;
       if (this._hass) { this._letzteMarke = this._marke(); this._neueDaten(); }
       this.zeichnen();
     }
-    getCardSize() { return 12; }
-    getGridOptions() { return { columns: "full", rows: 12, min_columns: 6, min_rows: 5 }; }
+    getCardSize() { return { normal: 12, kompakt: 9, sehr_kompakt: 7 }[this._konfig ? this._konfig.dichte : "normal"]; }
+    getGridOptions() { return { columns: "full", rows: { normal: 12, kompakt: 9, sehr_kompakt: 7 }[this._konfig ? this._konfig.dichte : "normal"], min_columns: 4, min_rows: 3 }; }
+
+    get _unterMass() { return this._hoehe > 0 && this._hoehe < 300; }
+    /** Die Ansichten zum Wählen. Nur eine oder ausgeschaltet heißt: keine Auswahl. */
+    get _wechsel() { return this._konfig.auswahl && this._konfig.ansichten.length > 1 ? this._konfig.ansichten : []; }
+    /** Zum Tag springen nur, wenn Auswahl und „Heute“ den Weg zurück zeigen. Sonst öffnet der Tag ein Blatt. */
+    _zumTag(tag) { if (this._konfig.blaettern && this._wechsel.includes("tag")) this._gehe("tag", tag); else this._zeigeTag(tag); }
 
     get _zone() {
       const eigene = this._hass.locale && this._hass.locale.time_zone === "local" && Intl.DateTimeFormat().resolvedOptions().timeZone;
@@ -512,7 +641,7 @@
         return w ? (w.firstDay + 6) % 7 : 0;
       } catch (_) { return 0; }
     }
-    get _spalten() { return wochenspalten(this._breite, this._em); }
+    get _spalten() { return wochenspalten(this._breite, this._em, this._dichte.spalte, this._konfig.tageWoche); }
     _jetzt() { return wand(Date.now(), this._zone); }
 
     /** Die Kalender der Karte: gewählt oder alle von Family Sync. */
@@ -645,6 +774,8 @@
       if (tag && letzterTag(t) > tag) return `${this._t.ab} ${this._uhr(t.start)}`;
       return t.bis > t.von ? `${this._uhr(t.start)} – ${this._uhr(t.ende)}` : this._uhr(t.start);
     }
+    /** Nur der Beginn, bei Terminen aus dem Vortag das Ende. */
+    _zeitKurz(t, tag) { return ersterTag(t) < tag ? `${this._t.bis} ${this._uhr(t.ende)}` : this._uhr(t.start); }
     _langText(t) {
       const wie = { weekday: "long", day: "numeric", month: "long" };
       const a = this._datum(ersterTag(t), wie), b = this._datum(letzterTag(t), wie);
@@ -679,9 +810,12 @@
       this._essen = new Map();
       if (k.essen) for (const x of alle) if (this._je.get(x.kalender).essen) for (const tag of tage) if (amTag(x, tag)) this._essen.set(tag, [...new Set([...(this._essen.get(tag) || []), x.titel || t.essen])]);
       const termine = alle.filter((x) => !this._je.get(x.kalender).essen).sort(reihe);
-      this.toggleAttribute("schmal", this.schmal);
+      this._termine = termine;
+      const kopf = this._kopf(tage), legende = k.legende ? this._legende(kalender.filter((x) => !(x.essen && k.essen))) : null;
+      this.toggleAttribute("kopflos", !kopf && !legende && !this._fehler.length);
       const koerper = this._ansicht === "monat" ? this._monat(tage, termine) : this._ansicht === "agenda" ? this._agenda(tage, termine) : this._raster(tage, termine);
-      return [this._kopf(tage), this._legende(kalender.filter((x) => !(x.essen && k.essen))),
+      return [kopf, legende,
+        this._wartet && !k.datum && el("div", { class: "laedt" }, t.laedt),
         this._fehler.length ? el("div", { class: "hinweis", role: "status" }, t.fehler + this._fehler.join(", "), el("button", { type: "button", onclick: () => this._laden(true) }, t.nochmal)) : null,
         koerper];
     }
@@ -699,14 +833,17 @@
       const anker = this._anker || this._heute;
       const weiter = (r) => () => this._gehe(this._ansicht, blaettern(this._ansicht, anker, r, opt));
       const neben = this._ansicht === "woche" && spalten === 7 ? `${t.kw} ${kalenderwoche(tage[0])}` : "";
+      const k = this._konfig, wechsel = this._wechsel;
+      const titel = [k.titel && el(k.datum ? "span" : "h2", k.datum ? { class: "neben" } : null, k.titel),
+        ...(k.datum ? [el("h2", null, this._ueberschrift(tage)), neben && el("span", { class: "neben" }, neben), this._ansicht === "tag" && this._wetterAm(tage[0]), this._wartet && el("span", { class: "neben" }, t.laedt)] : [])].filter(Boolean);
+      if (!titel.length && !k.blaettern && !wechsel.length) return null;
       return el("div", { class: "kopf" },
-        el("div", { class: "titel" }, this._konfig.titel && el("span", { class: "neben" }, this._konfig.titel),
-          el("h2", null, this._ueberschrift(tage)), neben && el("span", { class: "neben" }, neben), this._ansicht === "tag" && this._wetterAm(tage[0]), this._wartet && el("span", { class: "neben" }, t.laedt)),
-        el("div", { class: "gruppe" },
+        titel.length > 0 && el("div", { class: "titel" }, titel),
+        k.blaettern && el("div", { class: "gruppe" },
           el("button", { type: "button", class: "rund", "aria-label": t.zurueck, "data-fokus": "zurueck", onclick: weiter(-1) }, symbol("mdi:chevron-left")),
           el("button", { type: "button", class: "rund wort", "data-fokus": "heute", onclick: () => this._gehe(this._ansicht, null) }, t.heute),
           el("button", { type: "button", class: "rund", "aria-label": t.vor, "data-fokus": "vor", onclick: weiter(1) }, symbol("mdi:chevron-right"))),
-        this._wahl(t.ansicht, ANSICHTEN.map((a) => [a, a === "woche" && spalten < 7 ? `${spalten} ${t.tage}` : t[a]]), this._ansicht, (a) => this._gehe(a, this._anker)));
+        wechsel.length > 0 && this._wahl(t.ansicht, wechsel.map((a) => [a, a === "woche" && spalten < 7 ? `${spalten} ${t.tage}` : t[a]]), this._ansicht, (a) => this._gehe(a, this._anker)));
     }
 
     _legende(kalender) {
@@ -727,7 +864,7 @@
         type: "button", class: `termin ${klasse}${t.vorlaeufig ? " vorlaeufig" : ""}${vorbei ? " vorbei" : ""}`, "data-fokus": t.schluessel + tag,
         stil: { "--farbe": k.farbe, "--grund": durchscheinend(k.farbe, (dunkel ? 0.28 : 0.16) * (vorbei ? 0.6 : 1)), "--auf": schriftAuf(k.farbe), ...stil },
         "aria-label": [t.titel || this._t.termin, this._langText(t), t.vorlaeufig && this._t.vorlaeufig, `${this._t.kalender} ${k.name}`].filter(Boolean).join(", "),
-        onclick: () => { this._von = t.schluessel + tag; this._zeige(t); },
+        onclick: () => { if (!this._blatt.open) this._von = t.schluessel + tag; this._zeige(t); },
       }, inhalt);
     }
 
@@ -742,46 +879,78 @@
         zeile("mdi:map-marker-outline", x.ort, t.ort),
         this._konfig.notizen && zeile("mdi:text", x.notiz, t.notiz),
         el("button", { type: "button", class: "rund wort", autofocus: true, onclick: () => this._blatt.close() }, x.schliessen)));
-      this._blatt.setAttribute("aria-label", t.titel || x.termin);
+      this._oeffneBlatt(t.titel || x.termin);
+    }
+
+    /** Ein Tag als Blatt: alles, was in der Karte keinen Platz hat. */
+    _zeigeTag(tag, von = "tag-") {
+      const x = this._t, name = this._datum(tag, { weekday: "long", day: "numeric", month: "long" });
+      const hier = (this._termine || []).filter((t) => amTag(t, tag)), essen = (this._essen.get(tag) || []).join(", ");
+      this._von = von + tag;
+      this._blatt.replaceChildren(el("div", { class: "blattinhalt tagblatt" }, el("h3", null, name, this._wetterAm(tag)),
+        essen && el("div", { class: "mahl" }, symbol("mdi:silverware-fork-knife"), el("span", { class: "nur-vorlesen" }, x.essen + ": "), el("span", null, essen)),
+        this._karten(hier, tag),
+        el("button", { type: "button", class: "rund wort", autofocus: true, onclick: () => this._blatt.close() }, x.schliessen)));
+      this._oeffneBlatt(name);
+    }
+    _oeffneBlatt(name) {
+      this._blatt.setAttribute("aria-label", name);
       this._beruehrt = Date.now(); // Vorleser wie VoiceOver klicken ohne Finger und Taste.
-      if (!this._blatt.open) this._blatt.showModal();
+      if (!this._blatt.open) this._blatt.showModal(); else this._blatt.querySelector("[autofocus]").focus();
+    }
+
+    /** Die Termine eines Tages untereinander, für Agenda, Monat und Blatt. */
+    _karten(hier, tag) {
+      const x = this._t;
+      return [...hier.map((t) => this._knopf(t, "karte", {}, tag, el("span", { class: "zeit" }, this._zeitText(t, tag)), el("span", { class: "name" }, t.titel || x.termin))),
+        !hier.length && !this._wartet && el("p", { class: "nichts" }, x.nichts)];
     }
 
     _tagkopf(tag, ...dazu) {
       const heute = tag === this._heute;
       return el("button", { type: "button", class: "tagkopf" + (heute ? " heute" : ""), "data-fokus": "tag-" + tag, "aria-current": heute ? "date" : null,
-        "aria-label": this._datum(tag, { weekday: "long", day: "numeric", month: "long" }), onclick: () => this._gehe("tag", tag) },
+        "aria-label": this._datum(tag, { weekday: "long", day: "numeric", month: "long" }), onclick: () => this._zumTag(tag) },
       el("span", { class: "wtag" }, this._datum(tag, { weekday: "short" })), el("span", { class: "zahl" }, String(+tag.slice(8))), dazu);
     }
 
     _raster(tage, termine) {
       const x = this._t, spalten = { "--tage": tage.length };
       const unten = termine.filter((t) => !oben(t));
-      const je = tage.map((tag) => spuren(unten.filter((t) => amTag(t, tag)).map((t) => ({ t, ...lageAm(t, tag) }))));
-      const { von, bis } = stundenfenster(je.flat());
+      const roh = tage.map((tag) => unten.filter((t) => amTag(t, tag)).map((t) => ({ t, ...lageAm(t, tag) })));
+      const { von, bis } = stundenfenster(roh.flat(), this._konfig.stunden);
+      // Eine Stunde ist so hoch wie eingestellt, mit freiem Platz höher. Kein Block wird niedriger als eine Zeile.
+      const stunde = Math.max(this._dichte.stunde, this._stundeEm || 0), mindest = Math.max(30, Math.ceil((1.35 / stunde) * 60));
+      const teile = roh.map((l) => zuschneiden(l, { von, bis }, mindest)), je = teile.map((l) => spuren(l.drin, mindest));
       const lang = (bis - von) * 60, stelle = (m) => `${((m - von * 60) / lang) * 100}%`;
       this._fenster = { von, bis };
       const ganz = balken(tage, termine.filter(oben));
+      // Was außerhalb der eingestellten Stunden liegt, steht oben mit der Uhrzeit, statt zu verschwinden.
+      const reihen = ganz.reduce((n, b) => Math.max(n, b.zeile + 1), 0);
+      const rest = teile.flatMap((l, i) => l.draussen.sort((a, b) => a.von - b.von).map(({ t }, n) => ({ t, spalte: i, zeile: reihen + n, viele: l.draussen.length })));
+      const klein = this._konfig.groesse === "mini" ? 1 : 1.11; // Schrift im Block: 1 oder 0.9
       const stunden = Array.from({ length: bis - von }, (_, i) => von + i);
       const uhr = (h) => this._uhr(`2000-01-01T${zwei(h % 24)}:00`).replace(/:00( |$)/, (_, y) => (y ? " " : ":00"));
       return el("div", { class: "raster" + (tage.length === 1 ? " einer" : ""), stil: spalten, "data-roll": this._ansicht + tage[0] },
         el("div", { class: "fest" },
-          tage.length > 1 && el("div", { class: "reihe koepfe" }, el("span", null), tage.map((tag) => this._tagkopf(tag, this._wetterAm(tag)))),
+          (tage.length > 1 || !this._konfig.datum) && el("div", { class: "reihe koepfe" }, el("span", null), tage.map((tag) => this._tagkopf(tag, this._wetterAm(tag)))),
           this._essen.size ? el("div", { class: "reihe essen" }, el("span", { class: "rand", title: x.essen }, symbol("mdi:silverware-fork-knife"), el("span", { class: "nur-vorlesen" }, x.essen)),
             tage.map((tag) => el("span", { class: "gericht" }, (this._essen.get(tag) || []).join(", ")))) : null,
-          ganz.length ? el("div", { class: "reihe ganz" }, ganz.map((b) => this._knopf(b.t, `voll${b.vorher ? " vorher" : ""}${b.nachher ? " nachher" : ""}`,
-            { "grid-column": `${b.spalte + 2} / span ${b.breite}`, "grid-row": b.zeile + 1 }, tage[0], el("span", { class: "name" }, b.t.titel || x.termin)))) : null),
+          ganz.length + rest.length ? el("div", { class: "reihe ganz" }, ganz.map((b) => this._knopf(b.t, `voll${b.vorher ? " vorher" : ""}${b.nachher ? " nachher" : ""}`,
+            { "grid-column": `${b.spalte + 2} / span ${b.breite}`, "grid-row": b.zeile + 1 }, tage[0], el("span", { class: "name" }, b.t.titel || x.termin))),
+          rest.filter((b) => b.zeile < reihen + (b.viele > 2 ? 1 : 2)).map((b) => this._knopf(b.t, "zeile1", { "grid-column": b.spalte + 2, "grid-row": b.zeile + 1 }, tage[b.spalte], el("span", { class: "zeit" }, this._zeitKurz(b.t, tage[b.spalte])), el("span", { class: "name" }, b.t.titel || x.termin))),
+          rest.filter((b) => b.viele > 2 && b.zeile === reihen + 1).map((b) => el("button", { type: "button", class: "rest", "data-fokus": "rest-" + tage[b.spalte], stil: { "grid-column": b.spalte + 2, "grid-row": reihen + 2 },
+            onclick: () => this._zeigeTag(tage[b.spalte], "rest-") }, `+${b.viele - 1} ${x.weitere}`))) : null),
         el("div", { class: "stunden", stil: { "--stunden": bis - von } },
           stunden.map((h) => el("div", { class: "linie", stil: { top: stelle(h * 60) } }, h > von && el("span", null, uhr(h)))),
           el("div", { class: "reihe spalten" }, el("span", null), tage.map((tag, i) => el("div", { class: "spalte" + (tag === this._heute ? " heute" : "") },
             je[i].map((l) => {
-              const dauer = Math.max(30, l.bis - l.von), hoehe = Math.min(dauer, bis * 60 - l.von);
-              // Nur ganze Zeilen: 3em je Stunde, Schrift 0.9, Zeile 1.2, unten die Uhrzeit.
-              const zeilen = Math.max(1, Math.floor(((dauer / 60) * 3.33 - 1.7) / 1.2)), breit = (this._breite / this._em - 3.4) / tage.length / l.spuren;
+              const dauer = Math.max(mindest, l.bis - l.von), em = (dauer / 60) * stunde, hoehe = Math.min(dauer, bis * 60 - l.von);
+              // Nur ganze Zeilen: Schrift 0.9, Zeile 1.2, unten die Uhrzeit.
+              const zeilen = Math.max(1, Math.floor((em * klein - 1.7) / 1.2)), breit = (this._breite / this._em - 3.4) / tage.length / l.spuren;
               const titel = l.t.titel || x.termin;
-              return this._knopf(l.t, "block" + (breit < 5 ? " eng" : "") + (dauer < 45 ? " kurz" : dauer < 75 ? " mittel" : ""), {
+              return this._knopf(l.t, "block" + (breit < 5 ? " eng" : "") + (breit < 5 || (breit < 8 && l.ab % 60 === 0) ? " knapp" : "") + (em < (klein === 1 ? 2.6 : 2.25) ? " kurz" : em < 3.75 ? " mittel" : ""), {
                 top: stelle(l.von), height: `${(hoehe / lang) * 100}%`, left: `${(l.spur / l.spuren) * 100}%`, width: `${100 / l.spuren}%`, "--zeilen": zeilen,
-              }, tag, el("span", { class: "name" }, zeilen > 1 ? titel.split(/\s+/).flatMap((w) => [el("span", null, w), " "]) : titel), el("span", { class: "zeit" }, dauer < 75 || (breit < 7.5 && l.von > 0) ? this._uhr(l.t.start) : this._zeitText(l.t, tag)));
+              }, tag, el("span", { class: "name" }, zeilen > 1 ? titel.split(/\s+/).flatMap((w) => [el("span", null, w), " "]) : titel), el("span", { class: "zeit" }, em < 3.75 || (breit < 7.5 && l.ab > 0) ? this._uhr(l.t.start) : this._zeitText(l.t, tag)));
             }),
             tag === this._heute ? el("div", { class: "jetzt", "aria-hidden": "true" }) : null)))));
     }
@@ -807,19 +976,20 @@
 
     _agenda(tage, termine) {
       const x = this._t;
-      return el("div", { class: "agenda", stil: { "--tage": Math.min(tage.length, agendaspalten(this._breite, this._em)) }, "data-roll": "agenda" + tage[0] }, tage.map((tag) => {
+      return el("div", { class: "agenda", stil: { "--tage": Math.min(tage.length, agendaspalten(this._breite, this._em, this._dichte.agenda)) }, "data-roll": "agenda" + tage[0] }, tage.map((tag) => {
         const hier = termine.filter((t) => amTag(t, tag));
         const essen = (this._essen.get(tag) || []).join(", ");
         return el("section", { class: "tagspalte" + (tag === this._heute ? " heute" : ""), "aria-label": this._datum(tag, { weekday: "long", day: "numeric", month: "long" }) },
           this._tagkopf(tag, this._wetterAm(tag)),
           essen && el("div", { class: "mahl" }, symbol("mdi:silverware-fork-knife"), el("span", { class: "nur-vorlesen" }, x.essen + ": "), el("span", null, essen)),
-          hier.map((t) => this._knopf(t, "karte", {}, tag, el("span", { class: "zeit" }, this._zeitText(t, tag)), el("span", { class: "name" }, t.titel || x.termin))),
-          !hier.length && !this._wartet && el("p", { class: "nichts" }, x.nichts));
+          this._karten(hier, tag));
       }));
     }
 
     _monat(tage, termine) {
-      const x = this._t, monat = (this._anker || this._heute).slice(0, 7), schmal = this.schmal;
+      const x = this._t, monat = (this._anker || this._heute).slice(0, 7), wochenzahl = tage.length / 7;
+      // Kompakt und zu niedrig für Zeilen mit Titeln: Punkte wie am Telefon, der Tag daneben.
+      const niedrig = this._konfig.dichte !== "normal" && this._hoehe > 0 && this._hoehe / this._em - 5 < wochenzahl * (this._dichte.rand + 1.5), schmal = this.schmal || niedrig;
       const reihen = [];
       for (let i = 0; i < tage.length; i += 7) reihen.push(tage.slice(i, i + 7));
       if (schmal && !tage.includes(this._gewaehlt || "")) this._gewaehlt = tage.includes(this._heute) && this._heute.startsWith(monat) ? this._heute : monat + "-01";
@@ -833,8 +1003,8 @@
             return el("button", { type: "button", "data-fokus": "tag-" + tag, class: `zelle${heute ? " heute" : ""}${tag.startsWith(monat) ? "" : " fremd"}${i >= 5 ? " ende" : ""}${schmal && tag === this._gewaehlt ? " gewaehlt" : ""}`,
               stil: { "grid-column": i + 1 }, "aria-current": heute ? "date" : null, "aria-pressed": schmal ? String(tag === this._gewaehlt) : null,
               "aria-label": `${this._datum(tag, { weekday: "long", day: "numeric", month: "long" })}, ${hier.length} ${hier.length === 1 ? x.termin : x.termine}`,
-              onclick: () => { if (schmal) { this._gewaehlt = tag; this.zeichnen(); } else this._gehe("tag", tag); } },
-            el("span", { class: "zahl" }, String(+tag.slice(8))),
+              onclick: () => { if (schmal) { this._gewaehlt = tag; this.zeichnen(); } else this._zumTag(tag); } },
+            el("span", { class: "zahl" }, !schmal && !this._konfig.datum && tag.endsWith("-01") ? this._datum(tag, { day: "numeric", month: "short" }) : String(+tag.slice(8))),
             schmal && el("span", { class: "punktreihe" }, [...new Set(hier.map((t) => t.kalender))].slice(0, 4).map((id) => el("span", { class: "punkt", stil: { "--farbe": this._je.get(id).farbe } }))),
             !schmal && mehr[i] > 0 && el("span", { class: "mehr" }, `+${mehr[i]} ${x.weitere}`));
           }), !schmal && el("div", { class: "lagen" }, sichtbar.map((b) => {
@@ -845,25 +1015,31 @@
         }));
       if (!schmal) return gitter;
       const tag = this._gewaehlt, hier = termine.filter((t) => amTag(t, tag)), essen = (this._essen.get(tag) || []).join(", ");
-      return el("div", { class: "monatsteil", "data-roll": "monat" + monat }, gitter, el("section", { class: "tagspalte", "aria-live": "polite" },
+      return el("div", { class: "monatsteil" + (niedrig && this._breite > 30 * this._em ? " quer" : ""), "data-roll": "monat" + monat }, gitter, el("section", { class: "tagspalte", "aria-live": "polite" },
         el("h3", null, this._datum(tag, { weekday: "long", day: "numeric", month: "long" }), this._wetterAm(tag)),
         essen && el("div", { class: "mahl" }, symbol("mdi:silverware-fork-knife"), el("span", null, essen)),
-        hier.map((t) => this._knopf(t, "karte", {}, tag, el("span", { class: "zeit" }, this._zeitText(t, tag)), el("span", { class: "name" }, t.titel || x.termin))),
-        !hier.length && !this._wartet && el("p", { class: "nichts" }, x.nichts)));
+        this._karten(hier, tag)));
     }
 
     /** Wie viele Zeilen in eine Woche des Monats passen. */
     _messen() {
+      const k = this._konfig, stunden = this._karte.querySelector(".stunden");
+      if (stunden && this._fenster && (k.dichte !== "normal" || k.stunden.von !== null || k.stunden.bis !== null)) {
+        const em = Math.round((stunden.clientHeight / (this._fenster.bis - this._fenster.von) / parseFloat(getComputedStyle(stunden).fontSize)) * 10) / 10;
+        const alt = Math.max(this._dichte.stunde, this._stundeEm || 0);
+        if (Math.abs(Math.max(this._dichte.stunde, em) - alt) > 0.15) { this._stundeEm = em; this._jetztZeichnen(); }
+        return;
+      }
       const woche = this._karte.querySelector(".monatswoche");
       if (!woche || !woche.querySelector(".lagen")) return;
-      const em = parseFloat(getComputedStyle(woche).fontSize), platz = Math.max(1, Math.min(8, Math.floor(0.05 + (woche.clientHeight - 3.1 * em) / (Math.max(1.45 * em, 24) + 0.1 * em))));
+      const em = parseFloat(getComputedStyle(woche).fontSize), platz = Math.max(1, Math.min(8, Math.floor(0.05 + (woche.clientHeight - this._dichte.rand * em) / (parseFloat(getComputedStyle(woche.querySelector(".lagen")).gridAutoRows) + 0.1 * em))));
       if (platz !== this._platz) { this._platz = platz; this._jetztZeichnen(); }
     }
   }
 
   FamilySyncKalender.STIL = `
     :host { min-height: 0; }
-    ha-card { max-height: var(--fs-hoehe, calc(100vh - var(--header-height, 56px) - 16px)); }
+    ha-card { position: relative; max-height: var(--fs-hoehe, calc(100vh - var(--header-height, 56px) - 16px)); }
     .gruppe { display: inline-flex; gap: .35em; }
     .legende { display: flex; flex-wrap: wrap; gap: .35em; padding: 0 1em .7em; }
     .legende button { display: inline-flex; align-items: center; gap: .45em; min-height: max(2.1em, 40px); padding: 0 .8em 0 .65em; border-radius: 2em; background: var(--_flaeche); font-size: .9em; font-weight: 600; }
@@ -903,7 +1079,7 @@
     .einer .fest { padding-top: .4em; } .einer .gericht { text-align: left; }
     .ganz { row-gap: 3px; }
     .ganz .termin { margin: 0 3px; }
-    .stunden { position: relative; flex: 1 0 auto; min-height: calc(var(--stunden) * 3em); }
+    .stunden { position: relative; flex: 1 0 auto; min-height: calc(var(--stunden) * var(--_stunde, 3em)); }
     .linie { position: absolute; left: 3.4em; right: 0; border-top: 1px solid var(--_linie); opacity: .75; }
     .linie:first-child { border-top: 0; }
     .linie span { position: absolute; right: 100%; top: -.7em; width: 4em; padding-right: .55em; text-align: right; font-size: .82em; color: var(--_leise); font-variant-numeric: tabular-nums; }
@@ -934,7 +1110,7 @@
     .mahl ha-icon { color: var(--_leise); }
     .nichts { margin: .2em .1em; color: var(--_leise); font-size: .92em; }
 
-    .monat { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; overflow: hidden; }
+    .monat { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; overflow-x: hidden; overflow-y: auto; }
     .wochentage { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); color: var(--_leise); font-weight: 600; font-size: .9em; padding-bottom: .3em; }
     .wochentage span { padding: 0 .6em; }
     .monatswoche { position: relative; flex: 1 1 6.2em; min-height: 5.4em; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); border-top: 1px solid var(--_linie); overflow: hidden; }
@@ -962,7 +1138,7 @@
     .punkte .zelle.gewaehlt { background: var(--_flaeche); }
     .punktreihe { display: flex; gap: .2em; } .punktreihe .punkt { width: .5em; height: .5em; border: 0; }
 
-    .blatt { border: 0; padding: 0; border-radius: 18px; width: min(30em, calc(100vw - 2em)); max-height: 85vh; background: var(--_karte); color: var(--_text); font-size: calc(var(--_groesse) * 1.1); line-height: 1.35; box-shadow: 0 12px 48px rgba(0, 0, 0, .35); }
+    .blatt { border: 0; padding: 0; border-radius: 18px; width: min(30em, calc(100vw - 2em)); max-height: 85vh; background: var(--_karte); color: var(--_text); font-size: max(15px, calc(var(--_groesse) * 1.1)); line-height: 1.35; box-shadow: 0 12px 48px rgba(0, 0, 0, .35); }
     .blatt::backdrop { background: rgba(8, 18, 13, .5); }
     .blattinhalt { padding: 1.3em 1.4em 1.2em; border-left: .5em solid var(--farbe); display: flex; flex-direction: column; gap: .7em; }
     .blatt h3 { margin: 0; font-size: 1.4em; line-height: 1.2; overflow-wrap: anywhere; }
@@ -977,6 +1153,53 @@
     :host([schmal]) .legende { padding: 0 .8em .6em; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; } :host([schmal]) .legende button { flex: none; }
     :host([schmal]) .wahl { width: 100%; } :host([schmal]) .wahl button { flex: 1; padding: 0 .3em; text-align: center; }
     :host([schmal]) .agenda { padding: 0 .8em .8em; }
+    .ganz .zeile1 { font-size: .88em; line-height: 1.5; align-self: start; width: auto; }
+    .tagblatt { border-left: 0; } .tagblatt h3 { display: flex; justify-content: space-between; align-items: center; gap: .6em; }
+    .monatsteil.quer { display: flex; } .quer .punkte { flex: 1 1 50%; } .quer .tagspalte { flex: 1 1 50%; border-top: 0; border-left: 1px solid var(--_linie); }
+
+    :host([kopflos]) .raster { border-top: 0; } :host([kopflos]) .agenda { padding-top: .6em; } :host([kopflos]) .monat { padding-top: .5em; }
+    .laedt { position: absolute; right: .8em; bottom: .5em; z-index: 5; color: var(--_leise); pointer-events: none; }
+    :host([flach]) .raster > .fest { display: contents; } :host([flach]) .koepfe { position: sticky; top: 0; z-index: 4; background: var(--_karte); }
+    .rest { font-size: .8em; font-weight: 600; color: var(--_leise); padding: 0 .5em; min-height: 1.7em; white-space: nowrap; overflow: hidden; }
+    :host([niedrig]) .kopf, :host([niedrig]) .legende { flex: none; }
+
+    :host([dichte="kompakt"]) { --_stunde: 2.2em; } :host([dichte="sehr_kompakt"]) { --_stunde: 1.6em; }
+    :host([dichte]) .legende { gap: .25em; padding: 0 .8em .4em; }
+    :host([dichte]) .legende button { min-height: max(1.7em, calc(var(--_knopf) - 6px)); padding: 0 .6em 0 .5em; position: relative; }
+    @media (pointer: coarse) { :host([dichte]) .legende button::after { content: ""; position: absolute; left: 0; right: 0; top: calc(-1 * var(--_ueber)); bottom: calc(-1 * var(--_ueber)); }
+      :host([dichte][dichte]) .legende { row-gap: calc(2 * var(--_ueber)); padding-top: var(--_ueber); padding-bottom: var(--_ueber); }
+      :host([dichte][dichte]) .tagkopf { min-height: 32px; } :host([dichte][dichte]) .punkte .monatswoche { min-height: max(2.5em, 36px); }
+      :host([dichte="kompakt"]) { --_stunde: max(2.2em, 24px); } :host([dichte="sehr_kompakt"]) { --_stunde: max(1.6em, 24px); }
+    }
+    :host([dichte]) .tagkopf { padding: .15em .1em .2em; gap: 0 .35em; } :host([dichte]) .tagkopf .zahl { font-size: 1.2em; }
+    :host([dichte]) .blatt .rund { height: max(2.6em, 44px); }
+    :host([dichte]) .raster, :host([dichte]) .agenda, :host([dichte]) .monat, :host([dichte]) .monatsteil { scrollbar-width: thin; } :host([dichte][dunkel]) { color-scheme: dark; }
+    :host([dichte]) .koepfe .wetter { flex: 1 0 100%; justify-content: center; }
+    :host([dichte]) .block.kurz .name { flex: 0 1 auto; min-width: 0; } :host([dichte]) .block.kurz.knapp .zeit { display: none; }
+    :host([dichte]) .ganz { row-gap: 2px; } :host([dichte]) .ganz .voll { padding-top: .06em; padding-bottom: .06em; }
+    :host([dichte]) .essen { padding-bottom: .15em; } :host([dichte="sehr_kompakt"]) .essen .gericht { -webkit-line-clamp: 1; }
+    :host([dichte]) .block { padding-top: .1em; padding-bottom: 0; }
+    :host([dichte]) .agenda { gap: .4em; padding: 0 .8em .6em; } :host([dichte]) .agenda .tagspalte { padding: .2em .4em .45em; }
+    :host([dichte]) .tagspalte { gap: .25em; } :host([dichte]) .karte { padding: .22em .5em .26em; } :host([dichte]) .mahl { padding-bottom: 0; }
+    :host([dichte]) .monatswoche { min-height: 4.3em; } :host([dichte]) .zelle { padding: .1em .15em; } :host([dichte]) .zelle .zahl { min-width: 1.45em; height: 1.45em; line-height: 1.45em; }
+    :host([dichte]) .lagen { top: 1.65em; grid-auto-rows: max(1.45em, 20px); }
+    @media (pointer: coarse) { :host([dichte][dichte]) .lagen { grid-auto-rows: max(1.45em, 24px); } } :host([dichte]) .wochentage { padding-bottom: .1em; }
+    :host([dichte]) .punkte .monatswoche { min-height: 2.5em; } :host([dichte]) .punkte .zelle { gap: .05em; }
+    :host([dichte]) .monatsteil .tagspalte { padding: .5em .8em .6em; }
+    :host([dichte="sehr_kompakt"]) .legende { padding: 0 .6em .3em; }
+    :host([dichte="sehr_kompakt"]) .tagkopf { padding: .05em .1em .1em; } :host([dichte="sehr_kompakt"]) .tagkopf .zahl { font-size: 1.05em; }
+    :host([dichte="sehr_kompakt"]) .agenda { gap: .25em; padding: 0 .5em .4em; } :host([dichte="sehr_kompakt"]) .agenda .tagspalte { padding: .1em .3em .3em; }
+    :host([dichte="sehr_kompakt"]) .tagspalte { gap: .15em; }
+    :host([dichte="sehr_kompakt"]) .tagspalte .karte { padding: .12em .4em .14em; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 .45em; }
+    :host([dichte="sehr_kompakt"]) .monatswoche { min-height: 3.9em; } :host([dichte="sehr_kompakt"]) .lagen { top: 1.45em; grid-auto-rows: max(1.4em, 17px); }
+    :host([dichte="sehr_kompakt"]) .zelle .zahl { min-width: 1.35em; height: 1.35em; line-height: 1.35em; }
+    :host([dichte="sehr_kompakt"]) .punkte .monatswoche { min-height: 2em; }
+    :host([dichte="sehr_kompakt"]) .monatsteil .tagspalte { padding: .35em .6em .4em; }
+    :host([dichte][kopflos]) .agenda { padding-top: .4em; }
+    /* Sehr kleine Grundschrift: Was sonst eine Stufe kleiner steht, bleibt bei der Grundschrift. */
+    :host([groesse="mini"]) .block, :host([groesse="mini"]) .voll, :host([groesse="mini"]) .lagen .termin, :host([groesse="mini"]) .ganz .zeile1, :host([groesse="mini"]) .essen, :host([groesse="mini"]) .legende button, :host([groesse="mini"]) .wetter, :host([groesse="mini"]) .wochentage, :host([groesse="mini"]) .mahl { font-size: 1em; }
+    :host([groesse="mini"]) .essen { grid-template-columns: 3.4em repeat(var(--tage), minmax(0, 1fr)); }
+    :host([groesse="mini"]) .block.eng, :host([groesse="mini"]) .linie span, :host([groesse="mini"]) .zelle .mehr, :host([groesse="mini"]) .karte .zeit { font-size: .92em; }
     @media (forced-colors: active) { .voll, .block, .karte, .zeile1 { border: 1px solid; } .jetzt { border-top-color: Highlight; } }
   `;
 
@@ -997,13 +1220,13 @@
       const t = formularsprache();
       return formular([
         { name: "titel", selector: { text: {} } },
-        { type: "grid", name: "", schema: [
+        abschnitt("kopf", "mdi:page-layout-header", ["kopf", "sortierung", "eintragen"].map((n) => schalter(n))),
+        abschnitt("inhalt", "mdi:cart-outline", [
           { name: "gruppen", selector: auswahl(["kategorie", "liste"], { kategorie: t.kategorien, liste: t.listen }) },
-          { name: "groesse", selector: auswahl(GROESSEN, t.groessen) },
-        ] },
-        { name: "eintragen", default: true, selector: { boolean: {} } },
-        { name: "erledigte", selector: { boolean: {} } },
-        { name: "entity", selector: { entity: { filter: { domain: "todo", integration: "family_sync" } } } },
+          schalter("erledigte"),
+          { name: "entity", selector: { entity: { filter: { domain: "todo", integration: "family_sync" } } } },
+        ]),
+        groessenwahl(t),
       ]);
     }
 
@@ -1023,16 +1246,18 @@
     setConfig(roh) {
       const k = roh || {};
       if (k.entity !== undefined && k.entity !== null && k.entity !== "" && !(typeof k.entity === "string" && LISTE.test(k.entity))) throw new Error("entity: todo.…");
-      if (k.gruppen !== undefined && !["kategorie", "liste"].includes(k.gruppen)) throw new Error("gruppen: kategorie, liste");
-      if (k.groesse !== undefined && !GROESSEN.includes(k.groesse)) throw new Error("groesse: " + GROESSEN.join(", "));
+      pruefe(k, "gruppen", ["kategorie", "liste"]);
+      pruefe(k, "groesse", GROESSEN);
+      pruefe(k, "dichte", Object.keys(DICHTEN));
       const alt = this._konfig;
-      this._konfig = { titel: k.titel ? String(k.titel) : "", entity: k.entity || "", gruppen: k.gruppen || "kategorie", groesse: k.groesse || "normal", eintragen: k.eintragen !== false, erledigte: k.erledigte !== false };
-      if (!alt || alt.gruppen !== this._konfig.gruppen) this._nach = this._konfig.gruppen;
+      this._konfig = { titel: k.titel ? String(k.titel) : "", entity: k.entity || "", gruppen: k.gruppen || "kategorie", groesse: k.groesse || "normal", dichte: k.dichte || "normal",
+        kopf: k.kopf !== false, sortierung: k.sortierung !== false, eintragen: k.eintragen !== false, erledigte: k.erledigte !== false };
+      if (!alt || alt.gruppen !== this._konfig.gruppen || !this._konfig.sortierung) this._nach = this._konfig.gruppen;
       this._letzteMarke = null;
       this.zeichnen();
     }
-    getCardSize() { return 8; }
-    getGridOptions() { return { columns: 12, min_columns: 6 }; }
+    getCardSize() { return { normal: 8, kompakt: 6, sehr_kompakt: 5 }[this._konfig ? this._konfig.dichte : "normal"]; }
+    getGridOptions() { return { columns: 12, min_columns: 4, min_rows: 3 }; }
 
     _entity() {
       const h = this._hass;
@@ -1099,15 +1324,15 @@
       const [oben, unten] = this._teile();
       this._oben.replaceChildren(...oben.filter(Boolean));
       this._unten.replaceChildren(...unten.filter(Boolean));
+      this._pruefeHoehe();
       this._unten.scrollTop = stelle;
       if (fokus && vorher !== this.shadowRoot.activeElement) { const e = [...this._karte.querySelectorAll("[data-fokus]")].find((x) => x.dataset.fokus === fokus); if (e) e.focus({ preventScroll: true }); }
     }
 
     _teile() {
       const x = this._t, s = this._entity();
-      this.setAttribute("groesse", this._konfig.groesse);
+      this._merkmale();
       this._karte.setAttribute("lang", this._sprache);
-      this.toggleAttribute("schmal", this.schmal);
       const attr = s && s.attributes, da = attr && Array.isArray(attr.artikel) && Array.isArray(attr.listen);
       this._eingabe(da ? attr : { listen: [] });
       if (!da) return [[], [el("div", { class: "leer" }, s && s.state === "unavailable" ? x.nichtDa : x.keineListe)]];
@@ -1115,10 +1340,12 @@
       const { gruppen, erledigt } = einkaufsgruppen(attr, this._nach, new Set(this._eben.keys()));
       const offen = `${attr.artikel.filter((a) => !a.erledigt).length} ${x.offen}`;
       this._sage(offen);
+      const k = this._konfig, wahl = k.sortierung && listen.size > 1;
+      this.toggleAttribute("kopflos", !k.kopf && !wahl);
       return [[
-        el("div", { class: "kopf" },
-          el("div", { class: "titel" }, el("h2", null, this._konfig.titel || x.alleEinkaeufe), el("span", { class: "neben" }, offen)),
-          listen.size > 1 && this._wahl(x.sortierung, [["kategorie", x.kategorien], ["liste", x.listen]], this._nach, (n) => { this._nach = n; this.zeichnen(); })),
+        (k.kopf || wahl) && el("div", { class: "kopf" },
+          k.kopf && el("div", { class: "titel" }, el("h2", null, k.titel || x.alleEinkaeufe), el("span", { class: "neben" }, offen)),
+          wahl && this._wahl(x.sortierung, [["kategorie", x.kategorien], ["liste", x.listen]], this._nach, (n) => { this._nach = n; this.zeichnen(); })),
         this._meldung && el("div", { class: "hinweis", role: "alert" }, this._meldung),
       ], [
         !gruppen.length && el("div", { class: "leer" }, symbol("mdi:check-circle-outline"), el("p", null, x.leer)),
@@ -1196,6 +1423,27 @@
     .erledigt summary { cursor: pointer; font-weight: 700; color: var(--_leise); min-height: 2.6em; display: flex; align-items: center; gap: .5em; }
     .erledigt summary::before { content: ""; width: .5em; height: .5em; border: solid; border-width: 0 2px 2px 0; transform: rotate(-45deg); margin: 0 .3em; }
     .erledigt[open] summary::before { transform: rotate(45deg); }
+    :host([kopflos]) .eingabe, :host([kopflos]) .eingabe[hidden] + .rolle { padding-top: .8em; }
+    :host([kopflos]) .hinweis { margin-top: .7em; }
+    :host([dichte]) .eingabe { gap: .35em; padding: 0 .8em .45em; }
+    :host([dichte]) .eingabe input, :host([dichte]) .eingabe select, :host([dichte]) .eingabe .rund { height: max(2.1em, var(--_knopf)); } :host([dichte]) .eingabe .rund { min-width: max(2.1em, var(--_knopf)); }
+    :host([dichte]:not([winzig])) .eingabe { flex-wrap: nowrap; } :host([dichte]:not([winzig])) .eingabe input { flex: 1 1 8em; } :host([dichte]:not([winzig])) .eingabe select { flex: 0 1 auto; max-width: 45%; }
+    :host([dichte]) .eingabe input { min-width: 6em; padding: 0 .8em; } :host([dichte]) .eingabe select { padding: 0 .6em 0 .8em; } :host([dichte]) .rolle { scrollbar-width: thin; }
+    :host([dichte]) .rolle { padding: 0 .8em .6em; } :host([dichte]) .gruppen { columns: 14em; column-gap: 1.2em; } :host([dichte]) section { margin-bottom: .5em; } :host([dichte]) h3 { padding: .15em 0; }
+    :host([dichte]) .artikel { min-height: 2.35em; padding: .15em .1em; gap: .6em; } :host([dichte]) .haken { width: 1.45em; height: 1.45em; } :host([dichte]) .was { font-size: 1em; line-height: 1.2; }
+    :host([dichte]) .erledigt summary { min-height: 2em; }
+    :host([dichte][kopflos]) .eingabe, :host([dichte][kopflos]) .eingabe[hidden] + .rolle { padding-top: .45em; }
+    :host([dichte="sehr_kompakt"]) .eingabe { padding: 0 .6em .3em; } :host([dichte="sehr_kompakt"]) .rolle { padding: 0 .6em .4em; }
+    :host([dichte="sehr_kompakt"]) .gruppen { columns: 12em; column-gap: 1em; } :host([dichte="sehr_kompakt"]) section { margin-bottom: .3em; } :host([dichte="sehr_kompakt"]) h3 { padding: .05em 0; }
+    :host([dichte="sehr_kompakt"]) .artikel { min-height: 1.75em; padding: .05em; } :host([dichte="sehr_kompakt"]) .haken { width: 1.25em; height: 1.25em; }
+    :host([dichte="sehr_kompakt"]) .worte { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 .5em; }
+    :host([groesse="mini"]) .unter, :host([groesse="mini"]) .marke { font-size: .92em; }
+    @media (pointer: coarse) {
+      :host([dichte][dichte]) .artikel { min-height: max(2.35em, 40px); }
+      :host([dichte]) .eingabe input, :host([dichte]) .eingabe select, :host([dichte]) .eingabe .rund { height: max(2.1em, 40px); min-width: 40px; }
+      :host([dichte]) .eingabe input, :host([dichte]) .eingabe select { font-size: max(1em, 16px); }
+    }
+    :host([winzig]) h3 span:not(.anzahl) { min-width: 0; overflow-wrap: anywhere; }
     .leer ha-icon { --mdc-icon-size: 3em; } .leer p { margin: .5em 0 0; font-size: 1.1em; }
     :host([schmal]) .eingabe { flex-wrap: wrap; } :host([schmal]) .eingabe input { flex-basis: 100%; } :host([schmal]) .eingabe select { flex: 1; max-width: none; }
   `;
