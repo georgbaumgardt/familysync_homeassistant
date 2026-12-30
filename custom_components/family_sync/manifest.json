@@ -1,6 +1,7 @@
 {
   "domain": "family_sync",
   "name": "Family Sync",
+  "after_dependencies": ["frontend", "http"],
   "categories": [
     "productivity_information.calendars_todos",
     "productivity_information.shopping_groceries"
@@ -12,5 +13,5 @@
   "iot_class": "cloud_push",
   "issue_tracker": "https://github.com/georgbaumgardt/familysync_homeassistant/issues",
   "requirements": [],
-  "version": "1.4.2"
+  "version": "1.5.0"
 }

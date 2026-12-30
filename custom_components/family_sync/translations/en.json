@@ -38,6 +38,7 @@
           "neu": "New Ping group",
           "bearbeiten": "Change Ping group",
           "termine": "Calendars for events today and tomorrow",
+          "zielliste": "List for new items in All shopping",
           "grenze": "Ping limit",
           "antworten": "Replies as events"
         }
@@ -62,6 +63,13 @@
         "description": "The sensors “Events today” and “Events tomorrow” show time, title and calendar from these calendars, never notes or location. Meals have sensors of their own. For a kitchen tablet, better leave out work calendars.",
         "data": {
           "kalender": "Calendars"
+        }
+      },
+      "zielliste": {
+        "title": "New items in “All shopping”",
+        "description": "“All shopping” shows the items of every list Home Assistant can see. New items you add there go to this list.",
+        "data": {
+          "zielliste": "List"
         }
       },
       "grenze": {
@@ -134,6 +142,11 @@
     "button": {
       "in_den_topf": {
         "name": "Into the pot"
+      }
+    },
+    "todo": {
+      "alle_einkaeufe": {
+        "name": "All shopping"
       }
     }
   },
@@ -402,6 +415,12 @@
     },
     "person_mehrmals": {
       "message": "More than one person is called “{name}”. Use the account name."
+    },
+    "zielliste_fehlt": {
+      "message": "The list for new items no longer exists, or none is selected. Choose one in the options of the integration."
+    },
+    "zielliste_gesperrt": {
+      "message": "Home Assistant cannot add items to the chosen list. Choose another list in the options of the integration."
     }
   },
   "selector": {

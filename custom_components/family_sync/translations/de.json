@@ -38,6 +38,7 @@
           "neu": "Neue Ping-Gruppe",
           "bearbeiten": "Ping-Gruppe ändern",
           "termine": "Kalender für Termine heute und morgen",
+          "zielliste": "Liste für neue Artikel in Alle Einkäufe",
           "grenze": "Grenze für Ping",
           "antworten": "Antworten als Ereignis"
         }
@@ -62,6 +63,13 @@
         "description": "Aus diesen Kalendern zeigen die Sensoren „Termine heute“ und „Termine morgen“ Uhrzeit, Titel und Kalender, nie Notiz oder Ort. „Essen“ steht in eigenen Sensoren. Arbeitskalender lässt man für ein Tablett in der Küche besser weg.",
         "data": {
           "kalender": "Kalender"
+        }
+      },
+      "zielliste": {
+        "title": "Neue Artikel in „Alle Einkäufe“",
+        "description": "„Alle Einkäufe“ zeigt die Artikel aller Listen, die Home Assistant sieht. Was du dort neu einträgst, kommt in diese Liste.",
+        "data": {
+          "zielliste": "Liste"
         }
       },
       "grenze": {
@@ -134,6 +142,11 @@
     "button": {
       "in_den_topf": {
         "name": "In den Topf"
+      }
+    },
+    "todo": {
+      "alle_einkaeufe": {
+        "name": "Alle Einkäufe"
       }
     }
   },
@@ -402,6 +415,12 @@
     },
     "person_mehrmals": {
       "message": "Mehr als eine Person heißt „{name}“. Nimm den Kontonamen."
+    },
+    "zielliste_fehlt": {
+      "message": "Die Liste für neue Artikel gibt es nicht mehr, oder keine ist gewählt. Wähle eine in den Optionen der Integration."
+    },
+    "zielliste_gesperrt": {
+      "message": "In die gewählte Liste darf Home Assistant nichts eintragen. Wähle eine andere Liste in den Optionen der Integration."
     }
   },
   "selector": {

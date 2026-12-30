@@ -22,6 +22,7 @@ from . import einkauf
 TAG_MS = 24 * 60 * 60 * 1000
 ZAEHLER_MAX = 99999
 SERVER_KNOTEN = "einkaufserver"
+SONSTIGES = "sonstiges"
 
 
 def neuer_knoten() -> str:
@@ -148,6 +149,44 @@ def listen(b: Bereich) -> dict[str, dict[str, Any]]:
         for i, d in b.datensaetze("shoplist").items()
         if lebt(d) and not d.get("template") and isinstance(d.get("name"), str)
     }
+
+
+def listenfolge(ident: str, liste: dict[str, Any]) -> tuple[str, str, str]:
+    """Die Folge der Listen in der Übersicht der Apps: Sortierschlüssel, dann Name."""
+    return (liste.get("order") or "", einkauf.normalisiere(liste.get("name") or ""), ident)
+
+
+def kategorien(bereiche: list[Bereich]) -> dict[str, str]:
+    """Schlüssel und Namen aller Kategorien in Folge: Grundliste, dann die eigenen aller Bereiche
+    (docs/EINKAUF.md 6.5). Eine umbenannte der Grundliste behält ihren Platz."""
+    eigene: dict[str, dict[str, Any]] = {}
+    for b in bereiche:
+        for ident, k in b.datensaetze("shopcategory").items():
+            if lebt(k) and isinstance(k.get("name"), str) and k["name"]:
+                eigene.setdefault(ident, k)
+    aus = {k["key"]: (eigene.get(k["key"]) or k)["name"] for k in einkauf.daten()["grundliste"]}
+    for ident, k in sorted(eigene.items(), key=lambda p: (p[1].get("order") or "", p[0])):
+        aus.setdefault(ident, k["name"])
+    return aus
+
+
+def alle_artikel(
+    bereiche: dict[str, Bereich], listen: dict[str, tuple[str, dict[str, Any]]], folge: list[str], jetzt: int
+) -> list[tuple[str, str, str, dict[str, Any]]]:
+    """Alles einzukaufen (docs/EINKAUF.md 6.5): Kennung, Liste, Kategorie, Artikel. Erst Offenes,
+    dann nach Kategorie, Liste (in der Folge von `listen`), dringend, Sortierschlüssel, Kennung."""
+    rang = {ident: n for n, ident in enumerate(listen)}
+    stelle = {key: n for n, key in enumerate(folge)}
+    aus = []
+    for space, b in bereiche.items():
+        for i, a in b.datensaetze("shopitem").items():
+            liste = a.get("list")
+            if liste not in listen or listen[liste][0] != space or not sichtbar(a, jetzt):
+                continue
+            kat = a.get("category")
+            aus.append((i, liste, kat if kat in stelle else SONSTIGES, a))
+    aus.sort(key=lambda z: (erledigt(z[3]), stelle.get(z[2], len(stelle)), rang[z[1]], not z[3].get("urgent"), z[3].get("order") or "", z[0]))
+    return aus
 
 
 def sichtbar(a: dict[str, Any], jetzt: int) -> bool:

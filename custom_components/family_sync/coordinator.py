@@ -75,6 +75,8 @@ class FamilySyncKoordinator(DataUpdateCoordinator[Stand]):
         self.naechste_bis: Any = None
         self.bereiche: dict[str, Bereich] = {}
         self._schreiben = asyncio.Lock()
+        # Mit „Erledigte entfernen“ ausgeblendet, für die Listen und „Alle Einkäufe“ gemeinsam.
+        self.ausgeblendet: set[str] = set()
         self.ping: PingPflege | None = None
         # Antwort von GET /v0/familiengerichte, nur wenn es sie für Home Assistant gibt.
         self.familiengerichte: dict[str, Any] | None = None
@@ -103,6 +105,13 @@ class FamilySyncKoordinator(DataUpdateCoordinator[Stand]):
     def darf_schreiben(self, space: str) -> bool:
         a = self.zugriff(space)
         return bool(a and (a.get("write") or a.get("mode") == "write")) and self.einkauf_stand == "frei"
+
+    def nur_abhaken(self, liste: dict[str, Any]) -> bool:
+        """„Nur ich ändere“: Home Assistant ist weder Besitzer noch Admin."""
+        return liste.get("editors") == "owner" and liste.get("owner") != self.konto
+
+    def darf_eintragen(self, space: str, liste: dict[str, Any]) -> bool:
+        return self.darf_schreiben(space) and not self.nur_abhaken(liste)
 
     def name_von(self, konto: str | None) -> str | None:
         if not konto:
@@ -266,6 +275,7 @@ class FamilySyncKoordinator(DataUpdateCoordinator[Stand]):
         for space, b in self.bereiche.items():
             for ident, liste in abgleich.listen(b).items():
                 listen[ident] = (space, liste)
+        listen = dict(sorted(listen.items(), key=lambda p: abgleich.listenfolge(p[0], p[1][1])))
         return Stand(kalender=list(self._kalender), listen=listen)
 
     # Warten

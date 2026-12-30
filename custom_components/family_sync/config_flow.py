@@ -9,7 +9,7 @@ Eine erneute Anmeldung (401) läuft genauso und behält die Einrichtung.
 Die Optionen legen Gruppen von Zuhause für Ping an und ändern sie (docs/HOME-ASSISTANT.md 8.3).
 Die Personen gelten, wie das letzte Blatt sie nennt: Wer gegangen ist, fehlt auch hier. Vertraute
 sind in der Auswahl gekennzeichnet (12.1, L9). Dazu: welche Kalender die Sensoren der Termine
-zeigen (L2) und wie viele Ping je Stunde und Unterhaltung gehen (L10).
+zeigen (L2), wohin „Alle Einkäufe“ neue Artikel einträgt (12.2) und wie viele Ping je Stunde und Unterhaltung gehen (L10).
 """
 
 from __future__ import annotations
@@ -59,6 +59,7 @@ from .const import (
     CONF_SERVER,
     CONF_TERMIN_KALENDER,
     CONF_TOKEN,
+    CONF_ZIELLISTE,
     DOMAIN,
     JE_STUNDE_MAX,
     JE_STUNDE_VORGABE,
@@ -282,7 +283,10 @@ class GruppenFlow(OptionsFlowWithReload):
         menue = ["neu"]
         if self._gruppen():
             menue.append("bearbeiten")
-        menue += ["termine", "grenze", "antworten"]
+        menue.append("termine")
+        if self._ziellisten():
+            menue.append("zielliste")
+        menue += ["grenze", "antworten"]
         return self.async_show_menu(step_id="init", menu_options=menue)
 
     async def async_step_termine(self, user_input: dict[str, Any] | None = None) -> ConfigFlowResult:
@@ -309,6 +313,32 @@ class GruppenFlow(OptionsFlowWithReload):
             data_schema=vol.Schema({
                 vol.Optional("kalender", default=vorgabe): SelectSelector(SelectSelectorConfig(options=auswahl, multiple=True)),
             }),
+        )
+
+    def _ziellisten(self) -> list[SelectOptionDict]:
+        """Die Listen, in die Home Assistant eintragen darf, gleiche Namen mit der Sichtbarkeit dahinter."""
+        k = self.config_entry.runtime_data
+        namen = [liste["name"] for _, liste in k.data.listen.values()]
+        aus = []
+        for ident, (space, liste) in k.data.listen.items():
+            if k.darf_eintragen(space, liste):
+                bereich = (k.zugriff(space) or {}).get("name")
+                mehrmals = namen.count(liste["name"]) > 1 and bereich
+                aus.append(SelectOptionDict(value=ident, label=f"{liste['name']} ({bereich})" if mehrmals else liste["name"]))
+        return aus
+
+    async def async_step_zielliste(self, user_input: dict[str, Any] | None = None) -> ConfigFlowResult:
+        """In welche Liste „Alle Einkäufe“ neue Artikel einträgt (docs/HOME-ASSISTANT.md 12.2)."""
+        if user_input is not None:
+            return self.async_create_entry(
+                data={**self.config_entry.options, CONF_ZIELLISTE: user_input[CONF_ZIELLISTE]}
+            )
+        auswahl = self._ziellisten()
+        jetzt = self.config_entry.options.get(CONF_ZIELLISTE)
+        feld = vol.Required(CONF_ZIELLISTE, default=jetzt) if jetzt in {o["value"] for o in auswahl} else vol.Required(CONF_ZIELLISTE)
+        return self.async_show_form(
+            step_id="zielliste",
+            data_schema=vol.Schema({feld: SelectSelector(SelectSelectorConfig(options=auswahl))}),
         )
 
     async def async_step_antworten(self, user_input: dict[str, Any] | None = None) -> ConfigFlowResult:

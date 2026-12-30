@@ -4,10 +4,11 @@ Kalender, Einkaufslisten und Nachrichten mit Ping aus [Family Sync](https://fami
 Home Assistant.
 
 - **Kalender**: Je Kalender der Familie eine Kalender-Entität mit der Farbe aus Family Sync.
-  Serien löst der Server auf. Nur lesen.
+  Serien löst der Server auf. Nur lesen. Dazu eine eigene Karte mit Tag, Woche, Monat und Agenda.
 - **Einkaufslisten**: Je Liste eine To-do-Liste. Artikel eintragen, auch per Sprache, als
   gekauft abhaken, zurücknehmen, entfernen. Eingaben wie „2 l Milch und Toastbrot“ werden wie
-  in den Apps zerlegt, gleiche offene Artikel zusammengelegt.
+  in den Apps zerlegt, gleiche offene Artikel zusammengelegt. „Alle Einkäufe“ fasst alle Listen
+  zusammen, mit eigener Karte.
 - **Ping**: Home Assistant schreibt als „Zuhause“ Ende zu Ende verschlüsselt an Personen der
   Familie oder an Gruppen, etwa aus einer Automation. Je Person eine Benachrichtigung, dazu die
   Aktion `family_sync.send_ping`. Antworten kommen als Ereignis zurück. Nur, wenn Ping für die
@@ -17,8 +18,9 @@ Home Assistant.
 
 ## Einrichten
 
-1. In HACS dieses Repository als benutzerdefiniertes Repository vom Typ „Integration“
-   hinzufügen und **Family Sync** installieren, dann Home Assistant neu starten.
+1. In HACS nach **Family Sync** suchen, installieren und Home Assistant neu starten. Findet die
+   Suche nichts, dieses Repository in HACS als benutzerdefiniertes Repository vom Typ
+   „Integration“ hinzufügen.
 2. Unter Einstellungen, Geräte und Dienste „Integration hinzufügen“, **Family Sync**.
 3. Die Adresse des Servers eintragen. Für Family Sync Online bleibt die Vorgabe
    `https://link.family-sync.de`.
@@ -39,6 +41,57 @@ Home Assistant meldet sich ohne Passwort als eigenes Konto der Familie an, „Zu
 nur die Sichtbarkeiten, die der Admin wählt, und keine privaten. Es liest keine Notizen, keine Post
 und keine Kontakte. Der Admin trennt es auf der Seite Familie wieder.
 
+### Was Home Assistant sieht, ändern
+
+Home Assistant zeigt Kalender und Listen nur aus den Sichtbarkeiten, die der Admin beim Bestätigen
+angehakt hat. Vorgewählt ist nur die ganze Familie. Fehlt ein Kalender oder eine Liste:
+
+1. In Family Sync als Admin Einstellungen, Familie verwalten, Karte **Home Assistant** öffnen.
+   Unter „Sieht:“ stehen die gewählten Sichtbarkeiten.
+2. In Home Assistant noch einmal „Integration hinzufügen“, **Family Sync**. Es erscheint ein neuer
+   Code mit Link.
+3. In derselben Karte unter „Was Home Assistant sieht“ alles anhaken, was erscheinen soll, und den
+   Code bestätigen. Home Assistant meldet danach, die Familie sei schon eingerichtet. Das ist
+   richtig so, die neue Auswahl gilt, und Listen und Kalender erscheinen von selbst.
+
+Eine Liste in **Privat** sieht Home Assistant nie. Leg sie in Einkauf mit der Sichtbarkeit Familie
+an, wenn sie in die Küche soll.
+
+## Karten für das Dashboard
+
+Beide Karten bringt die Integration mit, es ist nichts weiter zu installieren. Dashboard
+bearbeiten, „Karte hinzufügen“, nach „Family Sync“ suchen. Fehlen sie gleich nach dem Installieren
+oder nach einem Update, Home Assistant neu starten und die Seite im Browser neu laden.
+
+**Family Sync Kalender**: Tag, Woche, Monat und Agenda mit Blöcken in den Farben der Kalender,
+ganztägige Termine oben, eine Linie für jetzt, auf Wunsch Essen und Wetter. Tippen zeigt
+Einzelheiten. Die Karte ändert nichts.
+
+```yaml
+type: custom:family-sync-kalender
+ansicht: agenda          # tag, woche, monat oder agenda
+groesse: wand            # klein, normal, gross oder wand (lesbar aus zwei Metern)
+tage: 5                  # Tage in der Agenda
+wetter: weather.zuhause  # wahlweise
+```
+
+Alles davon steht auch im Editor der Karte. Ohne `kalender` zeigt sie alle Kalender aus Family
+Sync. Den Ort eines Termins sieht man erst nach dem Antippen, Notizen nur mit `notizen: true`.
+Arbeitskalender lässt man für ein Tablett in der Küche besser weg.
+
+**Family Sync Einkauf**: „Alle Einkäufe“ nach Kategorien oder nach Listen, abhaken und eintragen.
+
+```yaml
+type: custom:family-sync-einkauf
+gruppen: kategorie       # oder liste
+groesse: normal
+```
+
+Farben und Maße folgen dem Design von Home Assistant. Ein Design kann sie überschreiben, etwa
+`fs-radius`, `fs-karte`, `fs-text`, `fs-jetzt` oder `fs-groesse`.
+
+Die Karten brauchen einen Browser ab etwa 2022, auf dem iPad ab iPadOS 15.4.
+
 ## Was Home Assistant mit Einkauf tut
 
 | In Home Assistant | In Family Sync |
@@ -52,9 +105,17 @@ und keine Kontakte. Der Admin trennt es auf der Seite Familie wieder.
 Eine Liste, die nur ihr Besitzer ändert („Nur ich ändere“), lässt in Home Assistant nur das
 Abhaken zu. Ist Einkauf für die Familie auf „nur lesen“ gestellt, sind alle Listen nur lesbar.
 
+**Alle Einkäufe** zeigt die Artikel aller Listen, die Home Assistant sieht. Die Beschreibung nennt
+die Liste. Abhaken und Entfernen wirken in der Liste des Artikels, mit ihren Rechten. Neue Artikel
+kommen in eine feste Liste: anfangs die erste deiner Übersicht, zu ändern unter „Konfigurieren“,
+„Liste für neue Artikel in Alle Einkäufe“. Gibt es sie nicht mehr, sagt Home Assistant das, statt
+woanders einzutragen.
+
 **Mit Assist**: „Setz Milch auf die Einkaufsliste“ füllt die eingebaute Einkaufsliste von Home
-Assistant, nicht die von Family Sync. Nenn die Liste beim Namen, etwa „Setz Milch auf
-Wocheneinkauf“. Wer die eingebaute Liste nicht braucht, entfernt die Integration
+Assistant, nicht die von Family Sync. Gib deiner Liste einen Sprachnamen: Entität öffnen,
+Zahnrad, „Sprachassistenten“, Alias „Wocheneinkauf“. Dann geht „Setz Milch auf Wocheneinkauf“. Ohne
+Alias kennt Assist nur den vollen Namen mit „Family Sync“ und der Familie davor. „Alle Einkäufe“ ist
+für Sprache anfangs nicht freigegeben, damit Assist immer die echte Liste trifft. Wer die eingebaute Liste nicht braucht, entfernt die Integration
 „Einkaufsliste“, dann bleibt nur die von Family Sync.
 
 ## Ping
@@ -297,6 +358,9 @@ die Woche ab 7. Dezember im Topf.“ Kennt es das Gericht nicht, sagt es das.
 | „Höchstens 30 Nachrichten je Stunde …“ | Schutz gegen eine Automation, die sich im Kreis dreht. Prüfe den Auslöser, etwa mit `for:` oder `mode: single`. Die Grenze steht in den Optionen |
 | „Home Assistant ist bei Family Sync abgemeldet“ | Der Admin hat Home Assistant getrennt, oder das Token gilt nicht mehr. Unter Einstellungen, Geräte und Dienste wartet Family Sync auf eine neue Anmeldung, mit einem neuen Code |
 | Eine Liste lässt sich nur abhaken | Die Liste ändert nur, wer sie angelegt hat, oder Einkauf ist für die Familie auf „nur lesen“ gestellt |
+| Ein Kalender oder eine Liste fehlt | Sie liegt in Privat oder in einer Sichtbarkeit, die Home Assistant nicht sieht. Siehe [Was Home Assistant sieht, ändern](#was-home-assistant-sieht-ändern) |
+| Karte zeigt „Custom element doesn't exist“ | Home Assistant nach dem Installieren oder Aktualisieren neu starten, dann die Seite neu laden. Sehr alte Browser können die Karten nicht zeigen |
+| „In „…“ darf Home Assistant nichts eintragen“ oder „Die Liste für neue Artikel gibt es nicht mehr“ | Unter „Konfigurieren“ eine andere Liste für neue Artikel wählen |
 | Familiengerichte fehlen | Der Admin hat sie nicht eingeschaltet, oder Home Assistant sieht die Sichtbarkeit Familie nicht. Das legt der Admin beim Bestätigen des Codes fest |
 
 **Diagnose**: Unter Einstellungen, Geräte und Dienste, Family Sync, „⋮“, „Diagnose
@@ -347,6 +411,7 @@ gespiegelt. Fehler und Wünsche gern als Issue hier. Tests:
 ```
 pip install -r requirements_test.txt
 python -m pytest
+node --test tests/karten.test.js
 ```
 
 Lizenz: Apache 2.0.
@@ -372,8 +437,8 @@ Home Assistant.
 
 ### Setup
 
-1. In HACS, add this repository as a custom repository of type “Integration” and install
-   **Family Sync**, then restart Home Assistant.
+1. In HACS, search for **Family Sync**, install it and restart Home Assistant. If the search finds
+   nothing, add this repository in HACS as a custom repository of type “Integration”.
 2. Under Settings, Devices & services, “Add integration”, **Family Sync**.
 3. Enter the server address. For Family Sync Online keep the default
    `https://link.family-sync.de`.
@@ -394,6 +459,37 @@ Home Assistant signs in without a password as its own account of the family, “
 the visibilities the admin chooses, nothing private. It reads no notes, no mail and no contacts.
 The admin disconnects it again on the Family page.
 
+### Change what Home Assistant sees
+
+Home Assistant shows calendars and lists only from the visibilities the admin ticked when
+confirming. Only the whole family is preselected. If a calendar or a list is missing:
+
+1. In Family Sync, as admin, open Settings, Manage family, card **Home Assistant**. It names the
+   visibilities chosen now.
+2. In Home Assistant, choose “Add integration”, **Family Sync** once more. A new code appears.
+3. In the same card, tick everything Home Assistant should see and confirm the code. Home Assistant
+   then says the family is already configured. That is expected: the new choice applies, and lists
+   and calendars appear by themselves.
+
+Home Assistant never sees a **private** list. Create it with the visibility Family in Einkauf if it
+belongs in the kitchen.
+
+### Dashboard cards
+
+Both cards come with the integration, there is nothing else to install. Edit the dashboard, “Add
+card”, search for “Family Sync”. If they are missing right after installing or updating, restart
+Home Assistant and reload the page.
+
+- **Calendar** (`custom:family-sync-kalender`): day, week, month and agenda in the calendar colours,
+  all-day events on top, a line for now, optionally meals and weather. Tap for details. Read only.
+  Options: `ansicht` (`tag`, `woche`, `monat`, `agenda`), `groesse` (`klein`, `normal`, `gross`,
+  `wand`, readable from two metres), `tage`, `kalender`, `wetter`, `essen`, `notizen`.
+- **Shopping** (`custom:family-sync-einkauf`): “All shopping” by category or list, check off and
+  add. Options: `gruppen` (`kategorie`, `liste`), `groesse`, `eintragen`, `erledigte`.
+
+The editor of each card has all options. The cards need a browser from about 2022, iPadOS 15.4 or
+later.
+
 ### What Home Assistant does with shopping
 
 | In Home Assistant | In Family Sync |
@@ -407,8 +503,17 @@ The admin disconnects it again on the Family page.
 A list only its owner changes (“Only I change”) allows only checking off in Home Assistant. If
 shopping is set to “read only” for the family, all lists are read only.
 
+**All shopping** shows the items of every list Home Assistant can see, the description names the
+list. Checking off and removing act on the item in its own list, with the rights of that list. New
+items go to one fixed list: at first the first one of your overview, to change under “Configure”,
+“List for new items in All shopping”. If it is gone, Home Assistant says so instead of adding the
+item elsewhere.
+
 **With Assist**: “Add milk to my shopping list” fills the built-in shopping list of Home
-Assistant, not the one from Family Sync. Name the list, for example “Add milk to Groceries”. If
+Assistant, not the one from Family Sync. Give your list a voice name: open the entity, gear icon,
+“Voice assistants”, alias “Groceries”. Then “Add milk to Groceries” works. Without an alias Assist
+only knows the full name with “Family Sync” and the family in front. “All shopping” is not exposed to
+voice at first, so Assist always finds the real list. If
 you do not need the built-in list, remove the “Shopping list” integration.
 
 ### Ping
@@ -601,6 +706,8 @@ restart Home Assistant. The sentences are German.
 | “At most 30 messages per hour …” | Protection against an automation running in circles. Check the trigger, for example with `for:` or `mode: single`. The limit is in the options |
 | “Home Assistant is signed out of Family Sync” | The admin disconnected Home Assistant, or the token is no longer valid. Under Settings, Devices & services, Family Sync waits for a new sign-in with a new code |
 | A list only allows checking off | Only the person who created it changes the list, or shopping is set to “read only” for the family |
+| A calendar or a list is missing | It is private or in a visibility Home Assistant does not see. See [Change what Home Assistant sees](#change-what-home-assistant-sees) |
+| A card says “Custom element doesn't exist” | Restart Home Assistant after installing or updating, then reload the page. Very old browsers cannot show the cards |
 | Family dishes are missing | The admin has not turned them on, or Home Assistant does not see the family visibility. The admin sets that when confirming the code |
 
 **Diagnostics**: Settings, Devices & services, Family Sync, “⋮”, “Download diagnostics”. They show
@@ -649,6 +756,7 @@ Bugs and wishes are welcome as issues here. Tests:
 ```
 pip install -r requirements_test.txt
 python -m pytest
+node --test tests/karten.test.js
 ```
 
 Licence: Apache 2.0.

@@ -38,3 +38,5 @@ jobs:
           python-version: "3.13"
       - run: pip install -r requirements_test.txt
       - run: python -m pytest -q
+      # Regeln der Karten, Node liegt auf ubuntu-latest bereit.
+      - run: node --test tests/karten.test.js

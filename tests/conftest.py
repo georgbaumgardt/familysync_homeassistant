@@ -54,6 +54,8 @@ class FakeServer:
         ]
         self.termine: list[dict[str, Any]] = []
         self.changes: list[dict[str, Any]] = []
+        # Einkauf weiterer Bereiche, je Kennung die Änderungen.
+        self.weitere: dict[str, list[dict[str, Any]]] = {}
         self.pushes: list[list[dict[str, Any]]] = []
         self.push_fehler: list[tuple[int, dict[str, Any]]] = []
         self.status_me = 200
@@ -74,9 +76,10 @@ class FakeServer:
         self.personen_extra: list[dict[str, str]] = []
         self.fg_heute: list[str] = []
 
-    def change(self, table: str, ident: str, feld: str, wert: Any) -> None:
-        ts = f"{1_700_000_000_000 + len(self.changes):015d}-00000-aaaaaaaa"
-        self.changes.append({"table": table, "id": ident, "field": feld, "value": wert, "ts": ts})
+    def change(self, table: str, ident: str, feld: str, wert: Any, space: str = SPACE) -> None:
+        changes = self.changes if space == SPACE else self.weitere.setdefault(space, [])
+        ts = f"{1_700_000_000_000 + len(changes):015d}-00000-aaaaaaaa"
+        changes.append({"table": table, "id": ident, "field": feld, "value": wert, "ts": ts})
 
     def antwort(self, method, url, status, daten):
         return AiohttpClientMockResponse(method, url, status=status, json=daten)
@@ -115,11 +118,13 @@ class FakeServer:
         if pfad == "/v0/haus/termine":
             k = q.get("kalender")
             return self.antwort(method, url, 200, {"termine": [t for t in self.termine if not k or t["kalender"] == k], "stand": "s"})
-        if pfad == f"/v0/einkauf/{SPACE}/pull":
+        space = pfad.split("/")[3] if pfad.startswith("/v0/einkauf/") else ""
+        changes = self.changes if space == SPACE else self.weitere.get(space)
+        if pfad == f"/v0/einkauf/{space}/pull" and changes is not None:
             after = int(q.get("after", "0"))
-            neu = self.changes[after:]
-            return self.antwort(method, url, 200, {"changes": neu, "seq": len(self.changes), "more": False, "now": self.me["now"], "epoch": "e1"})
-        if pfad == f"/v0/einkauf/{SPACE}/push":
+            neu = changes[after:]
+            return self.antwort(method, url, 200, {"changes": neu, "seq": len(changes), "more": False, "now": self.me["now"], "epoch": "e1"})
+        if pfad == f"/v0/einkauf/{space}/push" and changes is not None:
             if self.push_fehler:
                 status, daten = self.push_fehler.pop(0)
                 return self.antwort(method, url, status, daten)
@@ -128,8 +133,8 @@ class FakeServer:
                 self.uhr_abgelehnt += 1
                 return self.antwort(method, url, 409, {"error": "clock", "now": self.me["now"]})
             self.pushes.append(data["changes"])
-            self.changes += data["changes"]
-            return self.antwort(method, url, 200, {"seq": len(self.changes), "now": self.me["now"], "epoch": "e1"})
+            changes += data["changes"]
+            return self.antwort(method, url, 200, {"seq": len(changes), "now": self.me["now"], "epoch": "e1"})
         raise AssertionError(f"unerwartet: {method} {url}")
 
     async def _ping(self, methode: str, pfad: str, q, body) -> tuple[int, Any]:

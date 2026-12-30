@@ -18,7 +18,7 @@ from homeassistant.helpers import intent
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
 from homeassistant.helpers.typing import ConfigType
 
-from . import einkauf, gerichte, ping
+from . import einkauf, gerichte, karten, ping
 from .api import FamilySyncApi, FamilySyncFehler, NichtErreichbar
 from .const import CONF_GRUPPEN, CONF_SERVER, CONF_TOKEN, DOMAIN
 from .coordinator import FamilySyncConfigEntry, FamilySyncKoordinator
@@ -97,6 +97,7 @@ async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
         DOMAIN, AKTION_GERICHT, gericht, schema=SCHEMA_GERICHT, supports_response=SupportsResponse.OPTIONAL
     )
     intent.async_register(hass, gerichte.GerichtIntent())
+    await karten.ausliefern(hass)
     return True
 
 
@@ -197,6 +198,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: FamilySyncConfigEntry) -
     koordinator = FamilySyncKoordinator(hass, entry, api)
     await koordinator.async_config_entry_first_refresh()
     entry.runtime_data = koordinator
+    karten.anmelden(hass)
     await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)
     entry.async_create_background_task(hass, koordinator.warten(), "family_sync_warten")
     return True
@@ -210,6 +212,8 @@ async def async_remove_entry(hass: HomeAssistant, entry: FamilySyncConfigEntry) 
     """Beim Entfernen das Gerät am Server abmelden, damit kein Token zurückbleibt, und den
     Schlüssel von Ping löschen. Eine neue Einrichtung macht einen Neuanfang."""
     await ping.speicher_loeschen(hass, entry.entry_id)
+    if not hass.config_entries.async_entries(DOMAIN):
+        karten.abmelden(hass)
     api = FamilySyncApi(async_get_clientsession(hass), entry.data[CONF_SERVER], entry.data[CONF_TOKEN])
     try:
         await api.abmelden()

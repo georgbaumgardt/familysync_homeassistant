@@ -41,6 +41,10 @@ CONF_JE_STUNDE = "ping_je_stunde"
 JE_STUNDE_VORGABE = 30
 JE_STUNDE_MAX = 120
 
+# Optionen: in welche Liste „Alle Einkäufe“ neue Artikel einträgt, als Kennung der Liste. Beim
+# ersten Mal schreibt die Integration ihre Vorgabe hinein (docs/HOME-ASSISTANT.md 12.2).
+CONF_ZIELLISTE = "zielliste"
+
 # Ereignis je Antwort in Text in einer Unterhaltung von Zuhause (L6).
 EREIGNIS_ANTWORT = "family_sync_ping_antwort"
 # Welche Antworten als Ereignis kommen: "aus" (Vorgabe), "zu_zweit" oder "alle" (L6).

@@ -6,6 +6,9 @@ nach dem letzten, wie DTEND in iCalendar und wie Home Assistant es erwartet.
 
 from __future__ import annotations
 
+import asyncio
+import hashlib
+import time
 from datetime import date, datetime, timedelta
 from typing import Any
 
@@ -14,13 +17,19 @@ from homeassistant.core import HomeAssistant, callback
 from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
 from homeassistant.util import dt as dt_util
 
-from .fehler import fehler
+from . import heute
 from .api import Abgemeldet, FamilySyncFehler, NichtErreichbar
 from .const import FARBEN
 from .coordinator import FamilySyncConfigEntry, FamilySyncKoordinator
 from .entity import FamilySyncEntity
+from .fehler import fehler
 
 PARALLEL_UPDATES = 0
+
+# So lange gilt eine Antwort des Servers, solange sich kein Termin ändert: Mehrere Tabletts fragen
+# nach einer Änderung im selben Augenblick dasselbe.
+MERKEN_SEKUNDEN = 60
+MERKEN_MAX = 8
 
 
 async def async_setup_entry(
@@ -78,6 +87,9 @@ def termin(t: dict[str, Any]) -> CalendarEvent | None:
 class FamilySyncKalender(FamilySyncEntity, CalendarEntity):
     """Ein Kalender aus Family Sync."""
 
+    # Für die Karte (docs/HOME-ASSISTANT.md 12.2), nicht für den Verlauf.
+    _unrecorded_attributes = frozenset({"farbe", "essen", "stand"})
+
     def __init__(self, koordinator: FamilySyncKoordinator, schluessel: str) -> None:
         super().__init__(koordinator)
         self._schluessel = schluessel
@@ -85,6 +97,8 @@ class FamilySyncKalender(FamilySyncEntity, CalendarEntity):
         self._attr_unique_id = f"{entry.unique_id}|kalender|{schluessel}"
         info = self._info() or {}
         self._attr_initial_color = FARBEN.get(info.get("color") or "")
+        self._gemerkt: dict[tuple[Any, ...], tuple[float, list[CalendarEvent]]] = {}
+        self._holen = asyncio.Lock()
 
     def _info(self) -> dict[str, Any] | None:
         return next(
@@ -107,6 +121,14 @@ class FamilySyncKalender(FamilySyncEntity, CalendarEntity):
         return name
 
     @property
+    def extra_state_attributes(self) -> dict[str, Any]:
+        """Farbe und Art für die Karte, dazu eine Marke, die sich mit jeder Änderung an Terminen
+        ändert. Dann liest die Karte neu."""
+        info = self._info() or {}
+        stand = hashlib.sha256((self.coordinator.kalender_stand or "").encode()).hexdigest()[:12]
+        return {"farbe": FARBEN.get(info.get("color") or ""), "essen": heute.ist_essen(info), "stand": stand}
+
+    @property
     def event(self) -> CalendarEvent | None:
         """Der laufende oder nächste Termin aus dem Fenster des Koordinators."""
         jetzt = dt_util.now()
@@ -121,6 +143,21 @@ class FamilySyncKalender(FamilySyncEntity, CalendarEntity):
         return next((e for e in termine if e.end_datetime_local > jetzt), None)
 
     async def async_get_events(
+        self, hass: HomeAssistant, start_date: datetime, end_date: datetime
+    ) -> list[CalendarEvent]:
+        schluessel = (self.coordinator.kalender_stand, start_date, end_date, str(hass.config.time_zone))
+        async with self._holen:
+            jetzt = time.monotonic()
+            gemerkt = self._gemerkt.get(schluessel)
+            if gemerkt and jetzt - gemerkt[0] < MERKEN_SEKUNDEN:
+                return list(gemerkt[1])
+            ergebnis = await self._termine_holen(hass, start_date, end_date)
+            self._gemerkt[schluessel] = (jetzt, ergebnis)
+            while len(self._gemerkt) > MERKEN_MAX:
+                self._gemerkt.pop(next(iter(self._gemerkt)))
+            return list(ergebnis)
+
+    async def _termine_holen(
         self, hass: HomeAssistant, start_date: datetime, end_date: datetime
     ) -> list[CalendarEvent]:
         zone = str(hass.config.time_zone)
